@@ -1,0 +1,76 @@
+using System.Web.Mvc;
+using Unity.AspNet.Mvc;
+using Unity;
+using Unity.Injection;
+using PromPeru.Entities;
+using PromPeru.DataAccess;
+using System.Configuration;
+using System;
+
+namespace PromPeru.Presentation
+{
+    public static class UnityConfig
+    {
+     
+        #region Unity Container
+        private static Lazy<IUnityContainer> container =
+          new Lazy<IUnityContainer>(() =>
+          {
+              var container = new UnityContainer();
+              RegisterTypes(container);
+              return container;
+          });
+
+        /// <summary>
+        /// Configured Unity Container.
+        /// </summary>
+        public static IUnityContainer Container => container.Value;
+        #endregion
+
+        /// <summary>
+        /// Registers the type mappings with the Unity container.
+        /// </summary>
+        /// <param name="container">The unity container to configure.</param>
+        /// <remarks>
+        /// There is no need to register concrete types such as controllers or
+        /// API controllers (unless you want to change the defaults), as Unity
+        /// allows resolving a concrete type even if it was not previously
+        /// registered.
+        /// </remarks>
+        public static void RegisterTypes(IUnityContainer container)
+        {
+            // NOTE: To load from web.config uncomment the line below.
+            // Make sure to add a Unity.Configuration to the using statements.
+            // container.LoadConfiguration();
+            // TODO: Register your type's mappings here.
+            // container.RegisterType<IProductRepository, ProductRepository>();
+            string connectionString = ConfigurationManager.ConnectionStrings["Connection"].ToString();
+            container.RegisterType<IDbFactory, DbFactory>(new InjectionConstructor(connectionString));
+            container.RegisterType<PromPeru.DataAccess.IDataAccessEnterprise, PromPeru.DataAccess.DataAccessEnterprise>(new PerRequestLifetimeManager());
+
+
+            //----------------------[BEGIN DATA-ACCESS CLASS/INTERFACE MAPPING]------------------------------------------------
+            container.RegisterType<PromPeru.DataAccess.IDAUsuarios, PromPeru.DataAccess.DAUsuarios>();
+            container.RegisterType<PromPeru.DataAccess.IDAMenu, PromPeru.DataAccess.DAMenu>();
+            container.RegisterType<PromPeru.DataAccess.IDAPerfil, PromPeru.DataAccess.DAPerfil>();
+            container.RegisterType<PromPeru.DataAccess.IDASubmenu, PromPeru.DataAccess.DASubmenu>();
+            container.RegisterType<PromPeru.DataAccess.IDAIdiomas, PromPeru.DataAccess.DAIdiomas>();
+
+
+            //----------------------[END DATA-ACCESS CLASS/INTERFACE MAPPING]------------------------------------------------
+
+            //----------------------[BEGIN BUSINESS LOGIC CLASS/INTERFACE MAPPING]-------------------------------------------
+            container.RegisterType<PromPeru.BusinessLogic.IBLUsuarios, PromPeru.BusinessLogic.BLUsuarios>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLMenu, PromPeru.BusinessLogic.BLMenu>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLPerfil, PromPeru.BusinessLogic.BLPerfil>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLSubmenu, PromPeru.BusinessLogic.BLSubmenu>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLIdiomas, PromPeru.BusinessLogic.BLIdiomas>();
+
+            //----------------------[END BUSINESS LOGIC CLASS/INTERFACE MAPPING]-------------------------------------------
+
+            container.RegisterType<PromPeru.IServiceProxyClient, PromPeru.ServiceProxyClient>(new PerRequestLifetimeManager());
+        
+        }
+     
+    }
+}

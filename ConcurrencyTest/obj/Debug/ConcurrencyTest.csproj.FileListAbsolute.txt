@@ -1,0 +1,3 @@
+D:\Anglo\WebControlV41\WebControlV41\ConcurrencyTest\obj\Debug\ConcurrencyTest.csproj.AssemblyReference.cache
+D:\Anglo\WebControlV41\WebControlV41\ConcurrencyTest\obj\Debug\ConcurrencyTest.exe.config
+D:\Anglo\WebControlV41\WebControlV41\ConcurrencyTest\obj\Debug\ConcurrencyTest.csproj.CoreCompileInputs.cache

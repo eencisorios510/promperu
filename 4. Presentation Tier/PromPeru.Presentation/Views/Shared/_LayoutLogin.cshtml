@@ -1,0 +1,83 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PromPeru</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Fonts/font-awesome/css/font-awesome.css" rel="stylesheet">
+
+    @if (IsSectionDefined("Styles"))
+    {@RenderSection("Styles", required: false)}
+
+    <link href="~/Content/animate.css" rel="stylesheet">
+    <link href="~/Content/style.css" rel="stylesheet">
+    <style>
+        .carousel-inner > .item {
+            height: 100%;
+            width: 100%;
+        }
+
+        .carousel-item,
+        .carousel-inner,
+        .carousel-inner img {
+            height: 100%;
+            width: 100%;
+        }
+        /* Modal Login IE9 */
+        .center-ie9 {
+            width: 800px \0/IE9 !important;
+        }
+
+        .carousel {
+            height: 100% !important;
+            width: 100% !important;
+        }
+    </style>
+</head>
+<body class="gray-bg">
+    <div class="colorful-page-wrapper">
+        <div class="center-block center-ie9 animated fadeInDown">
+            <div class="login-block">
+                <img src="~/images/promperu2.png" alt="AngloAmerican" class="img-responsive" style="margin:0 auto;" />
+                <div class="login-width">
+                    @RenderBody()
+                </div>
+                <div class="row">
+                    <div class="pull-right" style="padding-right:20px;">
+                        <p class="m-t"> <small>PROMPERÚ &copy; 2022</small></p>
+                    </div>
+                    <div class="pull-left m-t" style="padding-left:20px;">
+                        <ol class="breadcrumb">
+                            <li><img src="~/images/browsers/chrome.png" alt="chrome" width="20" height="20"></li>
+                            <li><img src="~/images/browsers/edge.png" alt="edge" width="20" height="20"></li>
+                            <li><img src="~/images/browsers/maxthon.png" alt="mozilla" width="20" height="20"></li>
+                            <li><img src="~/images/browsers/mozilla.png" alt="chrome" width="20" height="20"></li>
+                            <li><img src="~/images/browsers/opera.png" alt="opera" width="20" height="20"></li>
+                        </ol>
+                    </div>
+                </div>
+                <div>
+                    <center>
+                        <a href="http://www.promperu.gob.pe/">promperu.gob.pe |</a>
+                        <a href="https://exportemos.pe/">exportemos.pe </a>
+                    </center>
+                </div>
+                <div>
+                    <br />
+                </div>
+            </div>
+        </div>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/plugins/validate")
+    @Scripts.Render("~/bundles/knockoutJS")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

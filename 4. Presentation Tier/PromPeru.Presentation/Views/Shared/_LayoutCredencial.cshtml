@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>PromPeru</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700' rel='stylesheet' type='text/css'>
+    <!-- Add local styles, mostly for plugins css file -->
+    @if (IsSectionDefined("Styles"))
+    {@RenderSection("Styles", required: false)}
+
+    <!-- Add jQuery Style direct - used for jQGrid plugin -->
+    <link href="@Url.Content("~/Scripts/plugins/jquery-ui/jquery-ui.min.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Primary Inspinia style -->
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/font-awesome/css")
+    @Styles.Render("~/Media/css")
+</head>
+<body>
+    <style>
+        #invoice {
+            padding: 10px;
+            min-height: 1000px;
+        }
+
+        .footer {
+            width: 100%;
+            text-align: center;
+            color: #777;
+            border-top: 1px solid #aaa;
+            padding: 8px 0;
+            background-color: #FFFFFF;
+            position: relative !important;
+        }
+
+        .invoice {
+            position: relative;
+            background-color: #FFF;
+            min-height: 680px;
+            padding: 0px 20px 0px 20px;
+        }
+
+        .headerMain {
+            padding: 0px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #3989c6
+        }
+
+        .invoice .company-details {
+            text-align: right
+        }
+
+            .invoice .company-details .name {
+                margin-top: 0;
+                margin-bottom: 0
+            }
+
+        .invoice .contacts {
+            margin-bottom: 10px
+        }
+
+        .invoice .invoice-to {
+            text-align: left
+        }
+
+            .invoice .invoice-to .to {
+                margin-top: 0;
+                margin-bottom: 0
+            }
+
+        .invoice .invoice-details {
+            text-align: right
+        }
+
+            .invoice .invoice-details .invoice-id {
+                margin-top: 0;
+                color: #3989c6
+            }
+
+        .invoice main {
+            padding-bottom: 50px
+        }
+
+            .invoice main .thanks {
+                margin-top: -100px;
+                font-size: 2em;
+                margin-bottom: 50px
+            }
+
+            .invoice main .notices {
+                padding-left: 6px;
+                border-left: 6px solid #3989c6
+            }
+
+                .invoice main .notices .notice {
+                    font-size: 1.2em
+                }
+
+        html, body {
+            font-family: 'Open Sans', sans-serif !important;
+            font-size: 13px !important;
+            font-weight: 400 !important;
+            color: #555 !important;
+            background-color: #FFF !important
+        }
+
+        .invoice table tfoot td {
+            border-bottom: none;
+            white-space: nowrap;
+            text-align: right;
+            padding: 0px 8px;
+            border-top: 1px solid #aaa;
+            color: #fff;
+            background: #3989c6;
+        }
+
+            .invoice table tfoot td u a {
+                border-bottom: none;
+                white-space: nowrap;
+                text-align: right;
+                padding: 0px 8px;
+                border-top: 1px solid #aaa;
+                color: #fff;
+                background: #3989c6;
+            }
+
+        .invoice table tfoot tr td:first-child {
+            text-align: center
+        }
+
+        .table-bordered > thead > tr > th, .table-bordered > thead > tr > td {
+            background-color: #247bbe !important;
+            color: white !important;
+            border-bottom-width: 1px;
+        }
+
+        .invoice table tbody td {
+            vertical-align: middle;
+        }
+        .Seguridad {
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        .PieCredencial {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            font-style: normal;
+            font-weight: normal;
+            color: #333333;
+            text-align: center;
+        }
+
+        .Titulo {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10px;
+            font-style: normal;
+            font-weight: bolder;
+            color: #000000;
+        }
+
+        .Contenido {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            font-style: normal;
+            color: #000000;
+        }
+
+        .Proyecto {
+            color: #945929;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+        }
+
+        .Estilo7 {
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        body {
+            margin-left: 0px;
+            margin-top: 0px;
+            margin-right: 0px;
+            margin-bottom: 0px;
+        }
+
+        .Estilo11 {
+            color: #945929;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .Estilo12 {
+            color: #945929;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .Estilo18 {
+            Trebuchet color: #000000;
+            font-weight: bold;
+        }
+
+        .LogoMinera {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .Mandante {
+            font-family: Arial, Geneva, sans-serif;
+            font-size: 12px;
+            color: #FFF;
+            background-color: #002776;
+        }
+
+        .Branding_Copper {
+            font-family: DINPro-Medium;
+            font-size: 8pt;
+            color: #006;
+            text-align: right;
+            vertical-align: bottom;
+            font-weight: bolder;
+            font-weight: bold;
+        }
+
+        .Branding_Unit {
+            font-family: DINPro-Medium;
+            font-size: 8pt;
+            color: #006;
+            text-align: right;
+            vertical-align: top;
+        }
+
+
+        .Nombres {
+            padding-left: 10px;
+            font-family: "Akzidenz Grotesk Bold", "AkzidenzGrotesk";
+            font-size: 11pt;
+            font-weight: bolder;
+            color: #006;
+            text-transform: capitalize;
+        }
+
+        .Apellidos {
+            padding-left: 10px;
+            font-family: "Akzidenz Grotesk Bold", "AkzidenzGrotesk";
+            font-size: 13px;
+            color: #006;
+            text-transform: capitalize;
+        }
+
+        .Datos {
+            padding-left: 10px;
+            font-family: "Akzidenz Grotesk Bold", "AkzidenzGrotesk";
+            font-size: 8pt;
+            color: #006;
+            text-transform: uppercase;
+        }
+
+        .DNI {
+            font-family: DINPro-Bold;
+            font-size: 11px;
+            color: #000;
+            text-align: center;
+        }
+        .Contratista {
+            font-family: "Akzidenz Grotesk Bold", "AkzidenzGrotesk";
+            font-size: 7pt;
+            color: #FFF;
+            text-transform: capitalize;
+            background-color: #F00;
+            font-weight: bold;
+        }
+
+        .Contratista2 {
+            font-family: Arial, Geneva, sans-serif;
+            font-size: 12px;
+            color: #FFF;
+            background-color: #C60C30;
+        }
+        .Mandante {
+            font-family: Arial, Geneva, sans-serif;
+            font-size: 12px;
+            color: #FFF;
+            background-color: #002776;
+        }
+        .CredAAP {
+            width: 8cm;
+            height: 5.5cm;
+        }
+    </style>
+    <div id="invoice">
+        <div class="invoice overflow-auto">
+            <div style="min-width: 600px">
+                <header class="headerMain">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="col-lg-12">
+                                <button id="printReport" class="btn btn-info  dim custom-print-btn"><i class="fa fa-print"></i> Imprimir</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </header>
+                <main>
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+    <!--JQuery-->
+    <!-- End wrapper-->
+    <!-- Section for main scripts render -->
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/knockoutJS")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/plugins/slimScroll")
+    @Scripts.Render("~/bundles/inspinia")
+    @Scripts.Render("~/plugins/utils")
+
+    <!-- Skin config script - only for demo purpose-->
+    @Scripts.Render("~/bundles/skinConfig")
+    @Scripts.Render("~/plugins/excel-export")
+    @Scripts.Render("~/bundles/custom-print")
+    <!-- Handler for local scripts -->
+    @RenderSection("scripts", required: false)
+
+    <script>
+
+
+
+        function invocarPrint() {
+            window.print();
+        }
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

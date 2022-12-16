@@ -1,0 +1,200 @@
+﻿@model PromPeru.Entities.Idiomas
+
+@{
+    ViewBag.Title = "CrearEditar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="idiomas" data-bind="with:idioma">
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-12">
+            <ul class="breadcrumb_links">
+                <li><a href="#"><i class="fa fa-home"></i></a></li>
+                <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+                <li><a href="@Url.Action("Index", "Idiomas", new { Area = "Administrativo" })">@Administrativo.Idiomas.Index.Lnk_Idiomas</a></li>
+                <li class="active">
+                    <div data-bind="if: (ID_IDIOMAS() == 0)">
+                        <span>@Administrativo.Idiomas.CrearEditar.Lbl_CrearIdiomas </span>
+                    </div>
+                    <div data-bind="if: (ID_IDIOMAS() != 0)">
+                        <span>@Administrativo.Idiomas.CrearEditar.Lbl_EditarIdiomas </span><span data-bind="text:ID_IDIOMAS"></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="wrapper wrapper-content animated fadeIn">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-success">
+                    <div class="panel-heading">
+                        <h2>
+                            @Administrativo.Idiomas.CrearEditar.Lbl_CodigoIdioma
+                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
+                            <Lbl>
+                               <span data-bind="text:ID_IDIOMAS == 0?'':ID_IDIOMAS"></span>
+                            </Lbl>
+                        </h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="callout callout-info">
+                            <h4>@Html.Raw(@Administrativo.General.Tabla.Lbl_Informacion)</h4>
+                            <p>@Html.Raw(@Administrativo.General.Tabla.Msg_InformacionObligatoria)</p>
+                        </div>
+                        <form class="form-horizontal" id="form-valide-idiomas" name="form-valide-idiomas">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Idiomas.CrearEditar.Lbl_DescripcionCorta </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input name="DESCRIPCION_CORTO" class="form-control" id="txtDescripcionCorta" data-bind="value:DESCRIPCION_CORTO" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Idiomas.CrearEditar.Lbl_DescripcionLarga </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input name="DESCRIPCION_LARGO" class="form-control" id="txtDescripcionLarga" data-bind="value:DESCRIPCION_LARGO" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <br />
+                            <br />
+                            <div class="form-group">
+                                <div class="col-md-4 col-md-offset-5">
+                                    <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.saveIdioma">
+                                        <i class="fa fa-floppy-o"></i>&nbsp;&nbsp;@Administrativo.Idiomas.CrearEditar.Btn_Guardar
+                                    </button>
+                                    <button class="btn btn-danger" data-bind="click:$root.returnIndex">
+                                        <i class="fa fa-times"></i>&nbsp;&nbsp;@Administrativo.Idiomas.CrearEditar.Btn_Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/plugins/clockpickerSecondStyles")
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/clockpickerSecond")
+    @Scripts.Render("~/plugins/validate")
+
+    <script>
+
+        function Idioma(item) {
+            var self = this;
+            self.ID_IDIOMAS = item.ID_IDIOMAS ? ko.observable(item.ID_IDIOMAS) : ko.observable(0);
+            self.DESCRIPCION_CORTO = item.DESCRIPCION_CORTO ? ko.observable(item.DESCRIPCION_CORTO) : ko.observable();
+            self.DESCRIPCION_LARGO = item.DESCRIPCION_LARGO ? ko.observable(item.DESCRIPCION_LARGO) : ko.observable();
+        };
+
+        function ViewModelIdioma(model) {
+            var self = this;
+            self.idioma = new Idioma(model);
+
+            self.saveIdioma = function () {
+                if ($("#form-valide-idiomas").valid()) {
+                    $.ajax({
+                        global: true,
+                        contentType: 'application/json',
+                        type: 'POST',
+                        url: '@Url.Action("SaveIdioma", "Idiomas", new { Area = "Administrativo" })',
+                        data: ko.toJSON(ko.toJS(self.idioma))
+                    })
+                        .done(self.successSave)
+                        .fail(self.errorSave);
+                }
+            }
+
+            self.successSave = function (result) {
+                if (result) {
+                    swal({
+                        title: "@Administrativo.General.Tabla.Msg_GuardarInformacion",
+                        timer: 3000,
+                        type: "success",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                        url = '@Url.Action("Index", "Idiomas", new { Area = "Administrativo" })';
+                        window.location.href = url;
+                    });
+                } else {
+                    swal({
+                        title: "@Html.Raw(Administrativo.Idiomas.CrearEditar.Msg_GuardadoIdiomaNoFuePosible)",
+                        timer: 3000,
+                        type: "error",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                    });
+                }
+            }
+
+            self.errorSave = function (e) {
+                swal({
+                    title: "@Administrativo.General.Tabla.Msg_Error",
+                    timer: 3000,
+                    type: "error",
+                    showConfirmButton: true,
+                }, function () {
+                    swal.close();
+                });
+            }
+
+            self.returnIndex = function () {
+                var url = '@Url.Action("Index", "Idiomas", new { Area = "Administrativo" })';
+                window.location = url;
+            }
+        };
+
+        var vm = new ViewModelIdioma(@Html.HtmlConvertToJson(Model));
+
+        ko.applyBindings(vm, $('#idiomas')[0]);
+
+        $("#form-valide-idiomas").validate({
+            rules: {
+                "DESCRIPCION_CORTO": {
+                    required: true
+                },
+                "DESCRIPCION_LARGO": {
+                    required: true
+                }
+            },
+            messages: {
+                "DESCRIPCION_CORTO": {
+                    required: "@Administrativo.Idiomas.CrearEditar.Val_NombreCortoRequerido"
+                },
+                "DESCRIPCION_LARGO": {
+                    required: "@Administrativo.Idiomas.CrearEditar.Val_NombreLargoRequerido",
+                }
+            }
+        });
+
+    </script>
+
+}

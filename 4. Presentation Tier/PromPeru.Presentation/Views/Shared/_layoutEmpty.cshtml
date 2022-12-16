@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>PromPeru</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700' rel='stylesheet' type='text/css'>
+    @if (IsSectionDefined("Styles"))
+    {
+        @RenderSection("Styles", required: true)
+    }
+
+    <link href="@Url.Content("~/Scripts/plugins/jquery-ui/jquery-ui.min.css")" rel="stylesheet" type="text/css" />
+
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/font-awesome/css")
+    @Styles.Render("~/plugins/waitMeStyles")
+
+</head>
+<body>
+    @*<main>
+        <div id="page-wrapper"></div>
+        @RenderBody()
+    </main>*@
+
+        <div id="page-wrapper1">
+            @RenderBody()
+
+            @Html.Partial("_Footer")
+
+        </div>
+
+
+
+    @*<footer>
+        @Html.Partial("_Footer")
+    </footer>*@
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/knockoutJS")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/plugins/slimScroll")
+    @Scripts.Render("~/bundles/inspinia")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/validate")
+
+    @Scripts.Render("~/plugins/utils")
+
+    @Scripts.Render("~/bundles/skinConfig")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+<style>
+    footer {
+        position: fixed;
+        height: 100px;
+        bottom: 0;
+        width: 100%;
+    }
+</style>
+<script>
+
+        var CONSTANTES = {
+            WAIT_ME_MSG_LOADING: '@Html.Raw(General.Shared.Msg_WaitMe_Loading)'
+        };
+
+        $(document).ready(function () {
+            $('input').on('input', function () {
+                var a = $(this).val();
+                $(this).val($(this).val().replace(/[-'\\+\\?\\*\\/\\¿\\!\\¡]/gi, ''));
+                var b = $(this).val();
+            });
+        });
+
+</script>

@@ -1,0 +1,15 @@
+﻿@using System.Configuration;
+@{
+    Layout = "~/Views/Shared/_LayoutError.cshtml";
+}
+
+<div class="middle-box text-center animated fadeInDown">
+    <h3 class="font-bold">MANTENIMIENTO DE SISTEMA PROMPERU</h3>
+
+    <div class="error-desc">
+        En estos momentos estamos realizando unas tareas de mantenimiento. Pedimos las disculpas respectivas del caso<br />
+        Estare de vuelta en breve. <br />
+        Intente nuevamente en unos minutos : <br /> 
+        <a href="@Url.Action("Login", "Login")" class="btn btn-primary m-t"> <i class="fa fa-reply-all" aria-hidden="true"></i> Regresar a Login</a>
+    </div>
+</div>

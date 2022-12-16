@@ -1,0 +1,40 @@
+﻿@using System.Configuration;
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>PromPeru | 500 Error</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700' rel='stylesheet' type='text/css'>
+
+    @if (IsSectionDefined("Styles"))
+    {@RenderSection("Styles", required: true)}
+
+    <link href="@Url.Content("~/Scripts/plugins/jquery-ui/jquery-ui.min.css")" rel="stylesheet" type="text/css" />
+
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/font-awesome/css")
+</head>
+<body style="background-color:#ffffff;">
+    <div class="middle-box text-center">
+            <img id="img_informe" src="~/images/angloamerican_informe.png" data-holder-rendered="true" />
+    </div>
+
+    @RenderBody()
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/plugins/slimScroll")
+    @Scripts.Render("~/bundles/inspinia")
+    @Scripts.Render("~/plugins/dataTables")
+
+    @Scripts.Render("~/plugins/utils")
+    @Scripts.Render("~/plugins/global-configs")
+    @Scripts.Render("~/bundles/skinConfig")
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+D:\Anglo\WebControlV41\WebControlV41\4. Presentation Tier\V4mvc.Tests\obj\Debug\V4mvc.Tests.csproj.AssemblyReference.cache
+D:\Anglo\WebControlV41\WebControlV41\4. Presentation Tier\V4mvc.Tests\obj\Debug\V4mvc.Tests.csproj.CoreCompileInputs.cache

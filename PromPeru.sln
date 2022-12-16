@@ -1,0 +1,78 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33103.184
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1. Entities Tier", "1. Entities Tier", "{16710044-1938-42A2-A04D-258C38CAF33F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2. Business Tier", "2. Business Tier", "{DE335A0B-02BF-412B-9EC5-F271821895E4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2.1 DataAccess Layer", "2.1 DataAccess Layer", "{96BCBB1A-2333-4256-8FCF-112D708EEA17}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2.2 BusinessLogic Layer", "2.2 BusinessLogic Layer", "{1B110627-EBED-43BC-86AD-07AFBB71E5C1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3. Service Tier", "3. Service Tier", "{FC48E3A9-3BE5-432F-8A27-940DB23865B5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4. Presentation Tier", "4. Presentation Tier", "{890D8FBF-A484-472A-9D62-861380CC907E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PromPeru.DataAccess", "2. Business Tier\PromPeru.DataAccess\PromPeru.DataAccess.csproj", "{80F27D9F-4360-47D9-BBAD-6A95775A884E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PromPeru.BusinessLogic", "2. Business Tier\PromPeru.BusinessLogic\PromPeru.BusinessLogic.csproj", "{1E332F46-9B78-4BBA-9013-4AB180CF8CC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PromPeru.ServiceClient", "3. Service Tier\PromPeru.ServiceClient\PromPeru.ServiceClient.csproj", "{3322DD9C-5875-47FF-A2A9-D403E7019843}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PromPeru.Tests", "4. Presentation Tier\PromPeru.Tests\PromPeru.Tests.csproj", "{C0E044F7-DBF1-4333-A821-E4F0DFFF0831}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PromPeru.Entities", "1. Entities Tier\PromPeru.Entities\PromPeru.Entities.csproj", "{2B05675C-3FC1-4517-AA68-9A1E2F1AE5DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PromPeru.Presentation", "4. Presentation Tier\PromPeru.Presentation\PromPeru.Presentation.csproj", "{40E46952-C942-46AD-9BE7-DD4C31C754D3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{80F27D9F-4360-47D9-BBAD-6A95775A884E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{80F27D9F-4360-47D9-BBAD-6A95775A884E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{80F27D9F-4360-47D9-BBAD-6A95775A884E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{80F27D9F-4360-47D9-BBAD-6A95775A884E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E332F46-9B78-4BBA-9013-4AB180CF8CC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E332F46-9B78-4BBA-9013-4AB180CF8CC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E332F46-9B78-4BBA-9013-4AB180CF8CC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E332F46-9B78-4BBA-9013-4AB180CF8CC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3322DD9C-5875-47FF-A2A9-D403E7019843}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3322DD9C-5875-47FF-A2A9-D403E7019843}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3322DD9C-5875-47FF-A2A9-D403E7019843}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3322DD9C-5875-47FF-A2A9-D403E7019843}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C0E044F7-DBF1-4333-A821-E4F0DFFF0831}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0E044F7-DBF1-4333-A821-E4F0DFFF0831}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0E044F7-DBF1-4333-A821-E4F0DFFF0831}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0E044F7-DBF1-4333-A821-E4F0DFFF0831}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B05675C-3FC1-4517-AA68-9A1E2F1AE5DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B05675C-3FC1-4517-AA68-9A1E2F1AE5DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B05675C-3FC1-4517-AA68-9A1E2F1AE5DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B05675C-3FC1-4517-AA68-9A1E2F1AE5DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40E46952-C942-46AD-9BE7-DD4C31C754D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40E46952-C942-46AD-9BE7-DD4C31C754D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40E46952-C942-46AD-9BE7-DD4C31C754D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40E46952-C942-46AD-9BE7-DD4C31C754D3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{96BCBB1A-2333-4256-8FCF-112D708EEA17} = {DE335A0B-02BF-412B-9EC5-F271821895E4}
+		{1B110627-EBED-43BC-86AD-07AFBB71E5C1} = {DE335A0B-02BF-412B-9EC5-F271821895E4}
+		{80F27D9F-4360-47D9-BBAD-6A95775A884E} = {96BCBB1A-2333-4256-8FCF-112D708EEA17}
+		{1E332F46-9B78-4BBA-9013-4AB180CF8CC3} = {1B110627-EBED-43BC-86AD-07AFBB71E5C1}
+		{3322DD9C-5875-47FF-A2A9-D403E7019843} = {FC48E3A9-3BE5-432F-8A27-940DB23865B5}
+		{C0E044F7-DBF1-4333-A821-E4F0DFFF0831} = {890D8FBF-A484-472A-9D62-861380CC907E}
+		{2B05675C-3FC1-4517-AA68-9A1E2F1AE5DE} = {16710044-1938-42A2-A04D-258C38CAF33F}
+		{40E46952-C942-46AD-9BE7-DD4C31C754D3} = {890D8FBF-A484-472A-9D62-861380CC907E}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A58925A7-BAEF-4B5F-ACEF-170911CF5769}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+	EndGlobalSection
+EndGlobal
