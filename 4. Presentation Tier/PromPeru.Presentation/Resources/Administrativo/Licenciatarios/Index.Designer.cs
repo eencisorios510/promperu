@@ -160,6 +160,24 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Numero Documento.
+        /// </summary>
+        public static string Phl_Documento {
+            get {
+                return ResourceManager.GetString("Phl_Documento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Razón Social.
+        /// </summary>
+        public static string Phl_RazonSocial {
+            get {
+                return ResourceManager.GetString("Phl_RazonSocial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Editar.
         /// </summary>
         public static string Tblb_Editar {
@@ -228,6 +246,15 @@ namespace Administrativo.Licenciatarios {
         public static string Tblf_TipoInfractor {
             get {
                 return ResourceManager.GetString("Tblf_TipoInfractor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Acciones.
+        /// </summary>
+        public static string Tblh_Accion {
+            get {
+                return ResourceManager.GetString("Tblh_Accion", resourceCulture);
             }
         }
         
@@ -376,11 +403,38 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Nro de Licencia.
+        ///   Busca una cadena traducida similar a Nro Documento.
+        /// </summary>
+        public static string Tblh_NroDocumento {
+            get {
+                return ResourceManager.GetString("Tblh_NroDocumento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a N° Licencia.
         /// </summary>
         public static string Tblh_NroLicencia {
             get {
                 return ResourceManager.GetString("Tblh_NroLicencia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Pais.
+        /// </summary>
+        public static string Tblh_Pais {
+            get {
+                return ResourceManager.GetString("Tblh_Pais", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Renovacion.
+        /// </summary>
+        public static string Tblh_Renovacion {
+            get {
+                return ResourceManager.GetString("Tblh_Renovacion", resourceCulture);
             }
         }
         

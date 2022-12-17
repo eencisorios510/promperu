@@ -24,14 +24,15 @@ namespace PromPeru.DataAccess
                 Instance.DAAgregarParametro("@LENGTH", item.LENGTH, SqlDbType.Int, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@COLUMN", item.COLUMN, SqlDbType.NVarChar, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@DIRECTION", item.DIRECTION, SqlDbType.NVarChar, 4, ParameterDirection.Input);
-
-                Instance.DAAgregarParametro("@NOMBRE_LICENCIATARIO", item.COL1, SqlDbType.NVarChar, 200, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@NRO_DOCUMENTO", item.COL2, SqlDbType.NVarChar, 20, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@ID_GIROS", item.COL3, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@NRO_LICENCIA", item.COL1, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@NOMBRE_LICENCIATARIO", item.COL2, SqlDbType.NVarChar, 200, ParameterDirection.Input);
+                //Instance.DAAgregarParametro("@NRO_DOCUMENTO", item.COL3, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@GIRO", item.COL3, SqlDbType.NVarChar, 20, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@ID_TIPOUSOS", item.COL4, SqlDbType.Int, 4, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@ID_PAISES", item.COL5, SqlDbType.Int, 4, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@FLG_VIGENTES", item.COL6, SqlDbType.Bit, 4, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@FLG_RENOVADOS", item.COL7, SqlDbType.Bit, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@VIGENCIA", item.COL5, SqlDbType.NVarChar, 8, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@PAIS", item.COL6, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_CADUCADAS", item.COL7, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_RENOVADOS", item.COL8, SqlDbType.Int, 4, ParameterDirection.Input);
 
                 using (IDataReader reader = Instance.DAExecuteReader())
                 {

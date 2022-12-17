@@ -38,6 +38,13 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(new { data = proxy.GetListLicenciatarios_Adm(ref model), model.COUNT }, JsonRequestBehavior.AllowGet);
         }
 
+        //public ActionResult BuscarLicenciatario(Licenciatarios model)
+        //{
+        //    model.Instance = InstanceEntity.Delete;
+        //    var result = proxy.DeleteLicenciatario(ref model);
+        //    return Json(result, JsonRequestBehavior.AllowGet);
+        //}
+
         public ActionResult CrearEditar(string ID_LICENCIATARIOS)
         {
             var model = new Licenciatarios();

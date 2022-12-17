@@ -26,40 +26,8 @@
             </div>
             <div class="ibox-content">
                 <div class="row">
-                    <div class="col-md-6">
-                        <input name="col1" class="form-control" id="txtNOMBRE_LICENCIATARIO" data-bind="value:col1" />
-                    </div>
-                    <div class="col-md-4">
-                        <input name="col2" class="form-control" id="txtNRO_DOCUMENTO" data-bind="value:col2" />
-                    </div>
-                    <div class="col-md-2">
-                        <a class="btn btn-danger" data-bind="click:$root.toSearch"><i class="fa fa-search"></i>&nbsp;@Administrativo.Licenciatarios.Index.Lbl_Buscar</a>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-2">
-                        <select class="form-control" id="txtID_GIROS" data-bind="options:$root.listGiros, optionsText: 'name', optionsValue: 'id', value:col3,valueAllowUnset: true"></select>
-                    </div>
-                    <div class="col-md-2">
-                        <select class="form-control" id="txtID_TIPOUSOS" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col4,valueAllowUnset: true"></select>
-                    </div>
-                    <div class="col-md-2">
-                        <select class="form-control" id="txtID_PAISES" data-bind="options:$root.listPaises, optionsText: 'name', optionsValue: 'id', value:col5,valueAllowUnset: true"></select>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="col-md-12 icheck-greensea">
-                            <input id="chkAll" data-bind="checked:col6" type="checkbox">
-                            <label for="chkAll" class="form-check-label">@Administrativo.Licenciatarios.Index.Chk_SoloVigentes</label>
-                        </div>
-                    </div>
-                    <div class="col-md-2">
-                        <div class="col-md-12 icheck-greensea">
-                            <input id="chkAll" data-bind="checked:col7" type="checkbox">
-                            <label for="chkAll" class="form-check-label">@Administrativo.Licenciatarios.Index.Chk_SoloRenovados</label>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
+                    <br />
+                    <br />
                     <div class="form-group">
                         <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Mostrar</label>
                         <div class="col-md-2 col-sm-1">
@@ -72,55 +40,80 @@
                     <table class="table table-hover table-striped dataTable small" width="100%">
                         <thead>
                             <tr>
-                                <th class="text-center">
+                                <th data-bind="click:function(){order('1')}" class="text-center">
                                     @Administrativo.Licenciatarios.Index.Tblh_NroLicencia
-
+                                    <i data-bind="css:sort()=='1'?classOrder:''"></i>
                                 </th>
-                                <th class="text-center">
+                                <th data-bind="click:function(){order('2')}" class="text-center">
                                     @Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario
-
+                                    <i data-bind="css:sort()=='2'?classOrder:''"></i>
                                 </th>
-                                <th class="text-center">
+                                @*<th data-bind="click:function(){order('3')}" class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_NroDocumento
+                                    <i data-bind="css:sort()=='3'?classOrder:''"></i>
+                                </th>*@
+                                <th data-bind="click:function(){order('3')}" class="text-center">
                                     @Administrativo.Licenciatarios.Index.Tblh_Giro
-
+                                    <i data-bind="css:sort()=='4'?classOrder:''"></i>
                                 </th>
-                                <th class="text-center">
+                                <th data-bind="click:function(){order('4')}" class="text-center">
                                     @Administrativo.Licenciatarios.Index.Tblh_TipoUso
-
+                                    <i data-bind="css:sort()=='5'?classOrder:''"></i>
                                 </th>
-                                <th class="text-center">
+                                <th data-bind="click:function(){order('5')}" class="text-center">
                                     @Administrativo.Licenciatarios.Index.Tblh_Vigencia
-
+                                    <i data-bind="css:sort()=='6'?classOrder:''"></i>
                                 </th>
-                                <th class="text-center">
+                                <th data-bind="click:function(){order('6')}" class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_Pais
+                                    <i data-bind="css:sort()=='7'?classOrder:''"></i>
+                                </th>
+                                <th data-bind="click:function(){order('7')}" class="text-center">
                                     @Administrativo.Licenciatarios.Index.Tblh_Caducada
-
+                                    <i data-bind="css:sort()=='8'?classOrder:''"></i>
                                 </th>
-                                <th class="text-center"> @Administrativo.Licenciatarios.Index.Tblh_Editar</th>
-                                <th class="text-center">@Administrativo.Licenciatarios.Index.Tblh_Eliminar</th>
-
+                                <th data-bind="click:function(){order('8')}" class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_Renovacion
+                                    <i data-bind="css:sort()=='9'?classOrder:''"></i>
+                                </th>
+                                <th class="text-center"> @Administrativo.Licenciatarios.Index.Tblh_Accion</th>
                             </tr>
                         </thead>
                         <tbody data-bind="foreach:arrayList">
                             <tr>
                                 <td class="text-center" data-bind="text: NRO_LICENCIA"></td>
-                                <td class="text-center" data-bind="text: FULLLICENCIATARIO"></td>
+                                <td class="text-center" data-bind="text: NOMBRE_LICENCIATARIO"></td>
+                                @*<td class="text-center" data-bind="text: NRO_DOCUMENTO"></td>*@
                                 <td class="text-center" data-bind="text: DESC_GIRO"></td>
                                 <td class="text-center" data-bind="text: DESC_TIPOUSO"></td>
                                 <td class="text-center" data-bind="text: VIGENCIA"></td>
+                                <td class="text-center" data-bind="text: DESC_PAIS"></td>
                                 <td class="text-center" data-bind="text: DESC_CADUCAD"></td>
-                                <td class="text-center">
+                                <td class="text-center" data-bind="text: DESC_RENOVACION"></td>
+                                <td>
                                     <button type="button" data-bind="click:$root.editLicenciatario" class="btn btn-info btn-sm">
                                         <i class='fa fa-pencil'></i>&nbsp; @Administrativo.Licenciatarios.Index.Tblb_Editar
                                     </button>
-                                </td>
-                                <td>
                                     <button type="button" data-bind="click:$root.deleteLicenciatario" class="btn btn-danger btn-sm text-center">
                                         <i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Administrativo.Licenciatarios.Index.Tblh_Eliminar
                                     </button>
                                 </td>
                             </tr>
                         </tbody>
+                        <tfoot>
+                            <tr>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" data-bind="value: col1, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
+                                @*<th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroDocumento" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>*@
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Giro" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>
+                                <th><select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col4,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" data-bind="value: col5, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Pais" data-bind="value: col6, valueUpdate:'afterkeydown'" /></th>
+                                <th><select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id', value:col7,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
+                                <th><select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id', value:col8,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
+                                <th>&nbsp;</th>
+                            </tr>
+                        </tfoot>
                     </table>
                 </div>
                 <div class="row" data-bind="if:count()>0">
@@ -163,25 +156,64 @@
 
             var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListLicenciatarios", "Licenciatarios", new { Area = "Administrativo" })', 0);
 
-            vm.listGiros = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
-                { name: "Cafe", id: "1" },
-                { name: "Chocolate", id: "2" }
-            ]);
 
             vm.listTipoUsos = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" }
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
                 { name: "Evento", id: "1" },
                 { name: "Institucional", id: "2" },
                 { name: "Producto", id: "3" },
                 { name: "Servicio", id: "4" }
             ]);
 
-            vm.listPaises = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" }
-                { name: "Peru", id: "1" },
-                { name: "Ecuador", id: "2" }
+            vm.listCaducadas = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "No Vigentes", id: "1" },
+                { name: "Vigentes", id: "2" }         
             ]);
+
+            vm.listRenovados = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "SI", id: "1" },
+                { name: "NO", id: "0" }
+            ]);
+
+
+
+
+            vm.toSearch = function () {
+            $.ajax({
+                  contentType: 'application/json',
+                  type: 'POST',
+                  url: '@Url.Action("GetListLicenciatarios", "Licenciatarios", new { Area = "Administrativo" })',
+                  data: ko.toJSON(item),
+                  dataType: "json",
+                  success: function (response) {
+                      @*if (response) {
+                          swal({
+                              title: "@Html.Raw(Administrativo.General.Tabla.Msg_EliminacionExitosa)",
+                              timer: 3000,
+                              type: "success",
+                              showConfirmButton: true,
+                          }, function () {
+                              vm.arrayList.remove(item);
+                              vm.reset();
+                              vm.count(vm.count() - 1);
+                              swal.close();
+                          });
+                      }*@
+                  },
+                  error: function () {
+                      swal({
+                          title: "Error",
+                          timer: 3000,
+                          type: "error",
+                          showConfirmButton: true,
+                      }, function () {
+                          swal.close();
+                      });
+                  }
+              });
+            };
 
             vm.newLicenciatario = function () {
                 var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_USUARIOS=' + '';

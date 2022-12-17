@@ -17,11 +17,13 @@ namespace PromPeru.Entities
         public int COUNT { get; set; }
         public string COL1 { get; set; }
         public string COL2 { get; set; }
-        public int COL3 { get; set; }
-        public int COL4 { get; set; }
+        public string COL3 { get; set; }
+        public string COL4 { get; set; }
         public int COL5 { get; set; }
-        public bool COL6 { get; set; }
-        public bool COL7 { get; set; }
+        public string COL6 { get; set; }
+        public string COL7 { get; set; }
+        public int COL8 { get; set; }
+        public int COL9 { get; set; }
         public string ID_LICENCIATARIOS_E
         {
             get { return Utils.Encrypt(ID_LICENCIATARIOS); }
@@ -31,7 +33,9 @@ namespace PromPeru.Entities
         public string DESC_GIRO { get; set; }
         public string DESC_TIPOUSO { get; set; }
         public string DESC_CADUCAD { get; set; }
-        public string FULLLICENCIATARIO { get; set; }
+        public string DESC_RENOVACION { get; set; }
+        public string DESC_PAIS { get; set; }
+
         #endregion
 
         #region [ Propiedades ]

@@ -150,6 +150,12 @@
   <data name="Opt_Todos" xml:space="preserve">
     <value>Todos</value>
   </data>
+  <data name="Phl_Documento" xml:space="preserve">
+    <value>Numero Documento</value>
+  </data>
+  <data name="Phl_RazonSocial" xml:space="preserve">
+    <value>Razón Social</value>
+  </data>
   <data name="Tblb_Editar" xml:space="preserve">
     <value>Editar</value>
   </data>
@@ -173,6 +179,9 @@
   </data>
   <data name="Tblf_TipoInfractor" xml:space="preserve">
     <value>Tipo Infractor</value>
+  </data>
+  <data name="Tblh_Accion" xml:space="preserve">
+    <value>Acciones</value>
   </data>
   <data name="Tblh_Apellido" xml:space="preserve">
     <value>Apellido</value>
@@ -222,8 +231,17 @@
   <data name="Tblh_NombreInfractor" xml:space="preserve">
     <value>Nombre Infractor </value>
   </data>
+  <data name="Tblh_NroDocumento" xml:space="preserve">
+    <value>Nro Documento</value>
+  </data>
   <data name="Tblh_NroLicencia" xml:space="preserve">
-    <value>Nro de Licencia</value>
+    <value>N° Licencia</value>
+  </data>
+  <data name="Tblh_Pais" xml:space="preserve">
+    <value>Pais</value>
+  </data>
+  <data name="Tblh_Renovacion" xml:space="preserve">
+    <value>Renovacion</value>
   </data>
   <data name="Tblh_RutInfractor" xml:space="preserve">
     <value>Rut Infractor </value>
