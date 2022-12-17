@@ -60,6 +60,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
+
         [HttpPost]
         public ActionResult SaveUsuario(Usuarios model)
         {
