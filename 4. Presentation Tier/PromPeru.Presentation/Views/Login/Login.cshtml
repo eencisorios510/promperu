@@ -47,13 +47,13 @@
                     </div>
                 </div>
                 <!--/ko-->
-                <button type="button" id="btnLogin" style="background-color:red !important" class="btn btn-warning block full-width m-b" data-bind="click:$root.checkForm,ladda:$root.isLoading">
+                <button type="button" id="btnLogin" style="background-color: red !important; border-radius: 23px;" class="btn btn-warning block full-width m-b" data-bind="click:$root.checkForm,ladda:$root.isLoading">
                     @General.Login.Btn_Ingreso
                 </button>
                 <div class="form-group">
                     <a data-bind="click:$root.recoverPassword"><small>@General.Login.Lnk_OlvidoContraseña</small></a>
                 </div>
-                <button type="button" style="border-color: red !important; color: red !important " class="btn btn-sm btn-light block full-width m-b" data-bind="click:$root.newEnterprise,ladda:$root.isLoading">@General.Login.Lnk_CrearCuenta</button>
+                <button type="button" style="border-color: red !important; color: red !important; background-color: white !important; border-radius: 23px; " class="btn rounded-pill btn-sm btn-light block full-width m-b" data-bind="click:$root.newEnterprise,ladda:$root.isLoading">@General.Login.Lnk_CrearCuenta</button>
             </fieldset>
         </form>
     </div>
