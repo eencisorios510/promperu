@@ -3,7 +3,6 @@ using PromPeru.Presentation.helpers;
 using System;
 using System.Web.Mvc;
 
-
 namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
     [SessionFilter]
