@@ -205,6 +205,7 @@
     <Compile Include="Areas\Administrativo\Controllers\DashBoardController.cs" />
     <Compile Include="Areas\Administrativo\AdministrativoAreaRegistration.cs" />
     <Compile Include="Areas\Administrativo\Controllers\ErrorController.cs" />
+    <Compile Include="Areas\Administrativo\Controllers\LicenciatariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\UsuariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\IdiomasController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
@@ -238,6 +239,26 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Tabla.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Licenciatarios\CrearEditar.Designer.cs">
+      <DependentUpon>CrearEditar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Licenciatarios\CrearEditar.en.Designer.cs">
+      <DependentUpon>CrearEditar.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Licenciatarios\Index.Designer.cs">
+      <DependentUpon>Index.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Licenciatarios\Index.en.Designer.cs">
+      <DependentUpon>Index.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Resources\Administrativo\Usuarios\CrearEditar.Designer.cs">
       <DependentUpon>CrearEditar.resx</DependentUpon>
@@ -1804,6 +1825,8 @@
     <Content Include="Areas\Administrativo\Views\Idiomas\Index.cshtml" />
     <Content Include="Areas\Administrativo\Views\Usuarios\CrearEditar.cshtml" />
     <Content Include="Areas\Administrativo\Views\Usuarios\Index.cshtml" />
+    <Content Include="Areas\Administrativo\Views\Licenciatarios\CrearEditar.cshtml" />
+    <Content Include="Areas\Administrativo\Views\Licenciatarios\Index.cshtml" />
     <None Include="Properties\PublishProfiles\buses.pubxml" />
     <None Include="Properties\PublishProfiles\ultimodisputa.pubxml" />
     <None Include="Properties\PublishProfiles\correo6.pubxml" />
@@ -1885,6 +1908,26 @@
       <CustomToolNamespace>Administrativo.General</CustomToolNamespace>
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Tabla.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\CrearEditar.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Licenciatarios</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\CrearEditar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Licenciatarios</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\Index.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Licenciatarios</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\Index.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Licenciatarios</CustomToolNamespace>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\Administrativo\Usuarios\CrearEditar.en.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

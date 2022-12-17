@@ -1,0 +1,252 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <ul class="breadcrumb_links">
+            <li><a href="#"><i class="fa fa-home"></i></a></li>
+            <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+            <li class="active">@Administrativo.Licenciatarios.Index.Lbl_ListadoLicenciatarios</li>
+        </ul>
+    </div>
+</div>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h2>
+                    <strong>
+                        @Administrativo.Licenciatarios.Index.Lbl_ProgramaLicenciatarios
+                        <a class="btn btn-danger" data-bind="click:$root.newLicenciatario">@Administrativo.Licenciatarios.Index.Lbl_AnadirLicenciatarios</a>
+                        <a class="btn btn-danger btn-lg pull-right" data-bind="click:$root.toExport"><i class="fa fa-download"></i>&nbsp;@Administrativo.Licenciatarios.Index.Lbl_Exportar</a>
+                    </strong>
+                </h2>
+            </div>
+            <div class="ibox-content">
+                <div class="row">
+                    <div class="col-md-6">
+                        <input name="col1" class="form-control" id="txtNOMBRE_LICENCIATARIO" data-bind="value:col1" />
+                    </div>
+                    <div class="col-md-4">
+                        <input name="col2" class="form-control" id="txtNRO_DOCUMENTO" data-bind="value:col2" />
+                    </div>
+                    <div class="col-md-2">
+                        <a class="btn btn-danger" data-bind="click:$root.toSearch"><i class="fa fa-search"></i>&nbsp;@Administrativo.Licenciatarios.Index.Lbl_Buscar</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <select class="form-control" id="txtID_GIROS" data-bind="options:$root.listGiros, optionsText: 'name', optionsValue: 'id', value:col3,valueAllowUnset: true"></select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" id="txtID_TIPOUSOS" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col4,valueAllowUnset: true"></select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" id="txtID_PAISES" data-bind="options:$root.listPaises, optionsText: 'name', optionsValue: 'id', value:col5,valueAllowUnset: true"></select>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="col-md-12 icheck-greensea">
+                            <input id="chkAll" data-bind="checked:col6" type="checkbox">
+                            <label for="chkAll" class="form-check-label">@Administrativo.Licenciatarios.Index.Chk_SoloVigentes</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="col-md-12 icheck-greensea">
+                            <input id="chkAll" data-bind="checked:col7" type="checkbox">
+                            <label for="chkAll" class="form-check-label">@Administrativo.Licenciatarios.Index.Chk_SoloRenovados</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Mostrar</label>
+                        <div class="col-md-2 col-sm-1">
+                            <select class="form-control" data-bind="options:$root.listLength,value:length"></select>
+                        </div>
+                        <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Registros</label>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="table table-hover table-striped dataTable small" width="100%">
+                        <thead>
+                            <tr>
+                                <th class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_NroLicencia
+
+                                </th>
+                                <th class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario
+
+                                </th>
+                                <th class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_Giro
+
+                                </th>
+                                <th class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_TipoUso
+
+                                </th>
+                                <th class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_Vigencia
+
+                                </th>
+                                <th class="text-center">
+                                    @Administrativo.Licenciatarios.Index.Tblh_Caducada
+
+                                </th>
+                                <th class="text-center"> @Administrativo.Licenciatarios.Index.Tblh_Editar</th>
+                                <th class="text-center">@Administrativo.Licenciatarios.Index.Tblh_Eliminar</th>
+
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach:arrayList">
+                            <tr>
+                                <td class="text-center" data-bind="text: NRO_LICENCIA"></td>
+                                <td class="text-center" data-bind="text: FULLLICENCIATARIO"></td>
+                                <td class="text-center" data-bind="text: DESC_GIRO"></td>
+                                <td class="text-center" data-bind="text: DESC_TIPOUSO"></td>
+                                <td class="text-center" data-bind="text: VIGENCIA"></td>
+                                <td class="text-center" data-bind="text: DESC_CADUCAD"></td>
+                                <td class="text-center">
+                                    <button type="button" data-bind="click:$root.editLicenciatario" class="btn btn-info btn-sm">
+                                        <i class='fa fa-pencil'></i>&nbsp; @Administrativo.Licenciatarios.Index.Tblb_Editar
+                                    </button>
+                                </td>
+                                <td>
+                                    <button type="button" data-bind="click:$root.deleteLicenciatario" class="btn btn-danger btn-sm text-center">
+                                        <i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Administrativo.Licenciatarios.Index.Tblh_Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row" data-bind="if:count()>0">
+                    <div class="form-group">
+                        <div class="col-md-4 pull-left">
+                            @Administrativo.General.Tabla.Lbl_Mostrando <span data-bind="text:(count()==0?0:start()+1)"></span>
+                            @Administrativo.General.Tabla.Lbl_A <span data-bind="text:(registros()>=count())?count():registros()"></span>
+                            @Administrativo.General.Tabla.Lbl_De <span data-bind="text:count()"></span>
+                            @Administrativo.General.Tabla.Lbl_Registros
+                        </div>
+                        <div class="col-md-8">
+                            <ul id="pagination" class="pagination pull-right"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div data-bind="ifnot:count()>0">
+                    @Html.Partial("_NoCoincidenciasBusqueda")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/lazyloading")
+    @Scripts.Render("~/plugins/dataPicker")
+
+<script>
+
+        $(document).ready(function () {
+
+            var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListLicenciatarios", "Licenciatarios", new { Area = "Administrativo" })', 0);
+
+            vm.listGiros = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "Cafe", id: "1" },
+                { name: "Chocolate", id: "2" }
+            ]);
+
+            vm.listTipoUsos = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" }
+                { name: "Evento", id: "1" },
+                { name: "Institucional", id: "2" },
+                { name: "Producto", id: "3" },
+                { name: "Servicio", id: "4" }
+            ]);
+
+            vm.listPaises = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" }
+                { name: "Peru", id: "1" },
+                { name: "Ecuador", id: "2" }
+            ]);
+
+            vm.newLicenciatario = function () {
+                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_USUARIOS=' + '';
+                window.location = url;
+            };
+
+            vm.editLicenciatario = function (item) {
+                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_USUARIOS=' + ko.toJS(item.ID_USUARIOS_E);
+                window.location = url;
+            };
+
+
+            vm.deleteLicenciatario = function (item) {
+                swal({
+                    title: "@Html.Raw(Administrativo.General.Tabla.Msg_SeguroDeseaEliminarReg)",
+                    type: "warning",
+                    showCancelButton: true,
+                    cancelButtonText: "@Administrativo.General.Tabla.Btn_CancelarSwal",
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "@Administrativo.General.Tabla.Btn_EliminarSwal",
+                    closeOnConfirm: true
+                },
+                    function () {
+                        $.ajax({
+                            contentType: 'application/json',
+                            type: 'POST',
+                            url: '@Url.Action("DeleteLicenciatario", "Licenciatarios", new { Area = "Administrativo" })',
+                            data: ko.toJSON(item),
+                            dataType: "json",
+                            success: function (response) {
+                                if (response) {
+                                    swal({
+                                        title: "@Html.Raw(Administrativo.General.Tabla.Msg_EliminacionExitosa)",
+                                        timer: 3000,
+                                        type: "success",
+                                        showConfirmButton: true,
+                                    }, function () {
+                                        vm.arrayList.remove(item);
+                                        vm.reset();
+                                        vm.count(vm.count() - 1);
+                                        swal.close();
+                                    });
+                                }
+                            },
+                            error: function () {
+                                swal({
+                                    title: "Error",
+                                    timer: 3000,
+                                    type: "error",
+                                    showConfirmButton: true,
+                                }, function () {
+                                    swal.close();
+                                });
+                            }
+                        });
+                    }
+                );
+            };
+
+            ko.applyBindings(vm);
+
+        });
+
+</script>
+
+}
+
+

@@ -26,6 +26,7 @@ namespace PromPeru.Entities
             get { return Utils.Encrypt(ID_IDIOMAS); }
         }
         public string USUARIO { get; set; }
+        public string FULLLICENCIATARIO { get; set; }
         #endregion
     }
 }

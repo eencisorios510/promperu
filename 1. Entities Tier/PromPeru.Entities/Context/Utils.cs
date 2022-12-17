@@ -51,7 +51,7 @@ namespace PromPeru.Entities
                 var msg = Convert.ToString(message);
                 ICryptoManager objCM = new CryptoManager();
                 ICryptoContext objContext = objCM.OpenContext("", true, Missing.Value);
-                ICryptoKey objKey = objContext.GenerateKeyFromPassword("webcontrol");
+                ICryptoKey objKey = objContext.GenerateKeyFromPassword("promperu");
                 ICryptoBlob objBlob = objKey.EncryptText(msg);
                 return objBlob.Hex;
             }
@@ -71,7 +71,7 @@ namespace PromPeru.Entities
                 {
                     ICryptoManager objCM = new CryptoManager();
                     ICryptoContext objContext = objCM.OpenContext("", true, Missing.Value);
-                    ICryptoKey objKey = objContext.GenerateKeyFromPassword("webcontrol");
+                    ICryptoKey objKey = objContext.GenerateKeyFromPassword("promperu");
                     ICryptoBlob objBlob = objCM.CreateBlob();
                     objBlob.Hex = message;
                     var a = objKey.DecryptText(objBlob);

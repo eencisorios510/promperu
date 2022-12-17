@@ -60,6 +60,12 @@
     <Compile Include="LazyLoad.cs" />
     <Compile Include="Correo.cs" />
     <Compile Include="JqueryDatatableParam.cs" />
+    <Compile Include="LicenciatariosIdiomas\LicenciatariosIdiomas.cs" />
+    <Compile Include="LicenciatariosIdiomas\LicenciatariosIdiomas.partial.adm.cs" />
+    <Compile Include="LicenciatariosIdiomas\LicenciatariosIdiomas.partial.lnd.cs" />
+    <Compile Include="Licenciatarios\Licenciatarios.cs" />
+    <Compile Include="Licenciatarios\Licenciatarios.partial.adm.cs" />
+    <Compile Include="Licenciatarios\Licenciatarios.partial.lnd.cs" />
     <Compile Include="Menu\Menu.cs" />
     <Compile Include="Menu\Menu.partial.adm.cs" />
     <Compile Include="Menu\Menu.partial.lnd.cs" />

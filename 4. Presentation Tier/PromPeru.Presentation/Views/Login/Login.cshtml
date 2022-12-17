@@ -15,9 +15,12 @@
             </div>
             <fieldset>
                 <div class="form-group">
+                    <h2 class="text-center"><strong style="color:black" >@General.Login.Lbl_IniciarSesion</strong></h2>
+                </div>
+                <div class="form-group">
                     <div class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input type="text" class="form-control" data-bind="textInput:EMAIL" id="txtUsuario" name="EMAIL" placeholder="@General.Login.Phl_IDUsuario">
+                        <input type="text" class="form-control" data-bind="textInput:EMAIL" id="txtUsuario" name="EMAIL" placeholder="@General.Login.Phl_CorreoElectronico">
                     </div>
                 </div>
                 <div class="form-group">
@@ -44,13 +47,13 @@
                     </div>
                 </div>
                 <!--/ko-->
-                <button type="button" id="btnLogin" class="btn btn-primary block full-width m-b" data-bind="click:$root.checkForm,ladda:$root.isLoading">
+                <button type="button" id="btnLogin" style="background-color:red !important" class="btn btn-warning block full-width m-b" data-bind="click:$root.checkForm,ladda:$root.isLoading">
                     @General.Login.Btn_Ingreso
                 </button>
                 <div class="form-group">
                     <a data-bind="click:$root.recoverPassword"><small>@General.Login.Lnk_OlvidoContraseña</small></a>
                 </div>
-                <button type="button" class="btn btn-sm btn-success block full-width m-b" data-bind="click:$root.newEnterprise,ladda:$root.isLoading">@General.Login.Lnk_CrearCuenta</button>
+                <button type="button" style="border-color: red !important; color: red !important " class="btn btn-sm btn-light block full-width m-b" data-bind="click:$root.newEnterprise,ladda:$root.isLoading">@General.Login.Lnk_CrearCuenta</button>
             </fieldset>
         </form>
     </div>

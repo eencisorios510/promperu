@@ -1,0 +1,307 @@
+﻿@model PromPeru.Entities.Usuarios
+
+@{
+    ViewBag.Title = "CrearEditar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="usuarios" data-bind="with:usuario">
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-12">
+            <ul class="breadcrumb_links">
+                <li><a href="#"><i class="fa fa-home"></i></a></li>
+                <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+                <li><a href="@Url.Action("Index", "Usuarios", new { Area = "Administrativo" })">@Administrativo.Usuarios.Index.Lnk_Usuarios</a></li>
+                <li class="active">
+                    <div data-bind="if: (ID_USUARIOS() == 0)">
+                        <span>@Administrativo.Usuarios.CrearEditar.Lbl_CrearUsuarios </span>
+                    </div>
+                    <div data-bind="if: (ID_USUARIOS() != 0)">
+                        <span>@Administrativo.Usuarios.CrearEditar.Lbl_EditarUsuarios </span><span data-bind="text:ID_USUARIOS"></span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="wrapper wrapper-content animated fadeIn">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="panel panel-success">
+                    <div class="panel-heading">
+                        <h2>
+                            @Administrativo.Usuarios.CrearEditar.Lbl_CodigoUsuario
+                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
+                            <Lbl>
+                               <span data-bind="text:ID_USUARIOS == 0?'':ID_USUARIOS"></span>
+                            </Lbl>
+                        </h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="callout callout-info">
+                            <h4>@Html.Raw(@Administrativo.General.Tabla.Lbl_Informacion)</h4>
+                            <p>@Html.Raw(@Administrativo.General.Tabla.Msg_InformacionObligatoria)</p>
+                        </div>
+                        <form class="form-horizontal" id="form-valide-usuarios" name="form-valide-usuarios">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Nombres </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input name="NOMBRES" class="form-control" id="txtNombres" data-bind="value:NOMBRES" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Apellidos </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input name="APELLIDOS" class="form-control" id="txtApellidos" data-bind="value:APELLIDOS" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Email </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input name="EMAIL" class="form-control" id="txtMail" data-bind="value:EMAIL" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Clave </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="password" name="CLAVE" class="form-control" id="txtClave" data-bind="value:CLAVE" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_ConfirmacionClave </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="password" name="CONFIRCLAVE" class="form-control" id="txtConfirClave" data-bind="value:CONFIRCLAVE" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Tipo </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <select name="TIPO" class="form-control" data-bind="options:$root.listTipos, optionsText: 'NOMBRE', optionsValue: 'VALOR', value:TIPO, optionsCaption:'@Administrativo.Usuarios.CrearEditar.Lbl_Tipo'"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
+                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Estado </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <select name="ACTIVO" class="form-control" data-bind="options:$root.listActivos, optionsText: 'NOMBRE', optionsValue: 'VALOR', value:ACTIVO, optionsCaption:'@Administrativo.Usuarios.CrearEditar.Lbl_Estado'"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <br />
+                            <br />
+                            <div class="form-group">
+                                <div class="col-md-4 col-md-offset-5">
+                                    <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.saveUsuario">
+                                        <i class="fa fa-floppy-o"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Guardar
+                                    </button>
+                                    <button class="btn btn-danger" data-bind="click:$root.returnIndex">
+                                        <i class="fa fa-times"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/plugins/clockpickerSecondStyles")
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/clockpickerSecond")
+    @Scripts.Render("~/plugins/validate")
+
+<script>
+
+        function Usuario(item) {
+            var self = this;
+            self.ID_USUARIOS = item.ID_USUARIOS ? ko.observable(item.ID_USUARIOS) : ko.observable(0);
+            self.NOMBRES = item.NOMBRES ? ko.observable(item.NOMBRES) : ko.observable();
+            self.APELLIDOS = item.APELLIDOS ? ko.observable(item.APELLIDOS) : ko.observable();
+            self.EMAIL = item.EMAIL ? ko.observable(item.EMAIL) : ko.observable();
+            self.CLAVE = item.CLAVE ? ko.observable(item.CLAVE) : ko.observable();
+            self.CONFIRCLAVE = item.CONFIRCLAVE ? ko.observable(item.CONFIRCLAVE) : ko.observable();
+            self.TIPO = item.TIPO ? ko.observable(item.TIPO) : ko.observable();
+            self.ACTIVO = item.ACTIVO ? ko.observable(item.ACTIVO) : ko.observable();
+        };
+
+        function ViewModelUsuario(model) {
+            var self = this;
+            self.usuario = new Usuario(model);
+
+            self.listTipos = ko.observableArray([
+                { NOMBRE: "ADMINISTRADOR", VALOR: "ADM" },
+                { NOMBRE: "ESTANDAR", VALOR: "STD" }
+            ]);
+            self.listActivos = ko.observableArray([
+                { NOMBRE: "HABILITADO", VALOR: "SI" },
+                { NOMBRE: "DESHABILITADO", VALOR: "NO" }
+            ]);
+
+            self.saveUsuario = function () {
+                if ($("#form-valide-usuarios").valid()) {
+                    $.ajax({
+                        global: true,
+                        contentType: 'application/json',
+                        type: 'POST',
+                        url: '@Url.Action("SaveUsuario", "Usuarios", new { Area = "Administrativo" })',
+                        data: ko.toJSON(ko.toJS(self.usuario))
+                    })
+                        .done(self.successSave)
+                        .fail(self.errorSave);
+                }
+            }
+
+            self.successSave = function (result) {
+                if (result) {
+                    swal({
+                        title: "@Administrativo.General.Tabla.Msg_GuardarInformacion",
+                        timer: 3000,
+                        type: "success",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                        url = '@Url.Action("Index", "Usuarios", new { Area = "Administrativo" })';
+                        window.location.href = url;
+                    });
+                } else {
+                    swal({
+                        title: "@Html.Raw(Administrativo.Usuarios.CrearEditar.Msg_GuardadoUsuarioNoFuePosible)",
+                        timer: 3000,
+                        type: "error",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                    });
+                }
+            }
+
+            self.errorSave = function (e) {
+                swal({
+                    title: "@Administrativo.General.Tabla.Msg_Error",
+                    timer: 3000,
+                    type: "error",
+                    showConfirmButton: true,
+                }, function () {
+                    swal.close();
+                });
+            }
+
+            self.returnIndex = function () {
+                var url = '@Url.Action("Index", "Usuarios", new { Area = "Administrativo" })';
+                window.location = url;
+            }
+        };
+
+       var vm = new ViewModelUsuario(@Html.HtmlConvertToJson(Model));
+
+        ko.applyBindings(vm, $('#usuarios')[0]);
+
+        $("#form-valide-usuarios").validate({
+            rules: {
+                "NOMBRES": {
+                    required: true
+                },
+                "APELLIDOS": {
+                    required: true
+                },
+                "EMAIL": {
+                    required: true
+                },
+                "CLAVE": {
+                    required: true
+                },
+                "CONFIRCLAVE": {
+                    required: true,
+                    equalTo: "#txtClave",
+                },
+                "TIPO": {
+                    required: true
+                },
+                "ACTIVO": {
+                    required: true
+                }
+            },
+            messages: {
+                "NOMBRES": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_NombreRequerido"
+                },
+                "APELLIDOS": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_ApellidoRequerido",
+                },
+                "EMAIL": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_EmailRequerido"
+                },
+                "CLAVE": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_ClaveRequerido",
+                },
+                "CONFIRCLAVE": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_ConfirmClaveRequerido",
+                    equalTo: '@Html.Raw(Administrativo.Usuarios.CrearEditar.Val_ClavesIguales)',
+                
+                },
+                "TIPO": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_TipoRequerido",
+                },
+                "ACTIVO": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_EstadoRequerido",
+                }
+            }
+        });
+
+</script>
+
+}

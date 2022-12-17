@@ -1,0 +1,58 @@
+using System;
+using System.Linq;
+using System.Text;
+using System.Data;
+using System.Data.SqlClient;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using Microsoft.Practices.EnterpriseLibrary.Data;
+using PromPeru.Entities;
+using Unity;
+
+namespace PromPeru.DataAccess
+{
+	public partial class DALicenciatarios
+	{
+        #region [ Consultas ]
+        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Adm(ref Licenciatarios item)
+        {
+            try
+            {
+                var items = new ObservableCollection<Licenciatarios>();
+                Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_SELECT_LISTALICENCIATARIOS_ADM");
+                Instance.DAAgregarParametro("@START", item.START, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@LENGTH", item.LENGTH, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@COLUMN", item.COLUMN, SqlDbType.NVarChar, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@DIRECTION", item.DIRECTION, SqlDbType.NVarChar, 4, ParameterDirection.Input);
+
+                Instance.DAAgregarParametro("@NOMBRE_LICENCIATARIO", item.COL1, SqlDbType.NVarChar, 200, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@NRO_DOCUMENTO", item.COL2, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_GIROS", item.COL3, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_TIPOUSOS", item.COL4, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_PAISES", item.COL5, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@FLG_VIGENTES", item.COL6, SqlDbType.Bit, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@FLG_RENOVADOS", item.COL7, SqlDbType.Bit, 4, ParameterDirection.Input);
+
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        item = new Licenciatarios();
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                        items.Add(item);
+                    }
+                }
+                item.COUNT = items.Count > 0 ? items[0].COUNT : 0;
+                return items;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        #endregion
+
+        #region [ Metodos ]
+
+        #endregion
+    }
+}

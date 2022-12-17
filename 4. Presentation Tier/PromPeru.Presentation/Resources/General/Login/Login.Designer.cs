@@ -88,6 +88,15 @@ namespace General {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Iniciar Sesión.
+        /// </summary>
+        public static string Lbl_IniciarSesion {
+            get {
+                return ResourceManager.GetString("Lbl_IniciarSesion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Esta acción Ingresará a una sesión en la cual podrá agregar nuevos trabajadores 
         ///a la nómina de su empresa, para posteriormente ser aprobados por un agente 
         ///de Anglo American Chile, y así autorizar su ingreso a faena.
@@ -322,6 +331,15 @@ namespace General {
         public static string Phl_Contraseña {
             get {
                 return ResourceManager.GetString("Phl_Contraseña", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Correo electrónico.
+        /// </summary>
+        public static string Phl_CorreoElectronico {
+            get {
+                return ResourceManager.GetString("Phl_CorreoElectronico", resourceCulture);
             }
         }
         

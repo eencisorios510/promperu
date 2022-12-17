@@ -244,4 +244,10 @@ para ingresar a Faena CONSULTE </value>
   <data name="Lnk_CrearCuenta" xml:space="preserve">
     <value>Crear Cuenta</value>
   </data>
+  <data name="Lbl_IniciarSesion" xml:space="preserve">
+    <value>Iniciar Sesión</value>
+  </data>
+  <data name="Phl_CorreoElectronico" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
 </root>
