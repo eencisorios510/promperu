@@ -308,6 +308,14 @@ __pycache__/
 # tools/**
 # !tools/packages.config
 
+
+*.suo
+*.user
+_ReSharper.*
+bin
+obj
+packages
+
 # Tabs Studio
 *.tss
 

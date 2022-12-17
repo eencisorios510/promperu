@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using System.Web.Routing;
-using PromPeru.Entities;
-using System.Configuration;
+﻿using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
+using System;
+using System.Web.Mvc;
 
 namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
