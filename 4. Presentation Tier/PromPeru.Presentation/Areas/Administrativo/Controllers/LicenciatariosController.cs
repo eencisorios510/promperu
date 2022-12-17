@@ -20,6 +20,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
         #region [ Constructor ]
 
+
         public LicenciatariosController(IServiceProxyClient proxy)
         {
             this.proxy = proxy;
