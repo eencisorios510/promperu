@@ -3,4 +3,5 @@
 _ReSharper.*
 bin/ 
 OBJ/ 
+.vs/
 packages/
