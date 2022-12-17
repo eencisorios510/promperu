@@ -12,6 +12,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
         {
             return View();
         }
+
         public ActionResult Error()
         {
             ErrorDetail model = new ErrorDetail();
