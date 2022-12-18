@@ -49,7 +49,7 @@
                                             <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NombreDeLicenciatario </label>
                                         </div>
                                         <div class="col-md-10">
-                                            <input name="NOMBRE_LICENCIATARIO" class="form-control" id="txtNOMBRE_LICENCIATARIO" data-bind="value:NOMBRE_LICENCIATARIO" />
+                                            <textarea name="NOMBRE_LICENCIATARIO" id="NOMBRE_LICENCIATARIO" data-bind="value:NOMBRE_LICENCIATARIO" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -106,7 +106,8 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_TipoDeUso </label>
                                             </div>
                                             <div class="col-md-9">
-                                                <input name="ID_TIPOUSOS" class="form-control" id="txtID_TIPOUSOS" data-bind="value:ID_TIPOUSOS" />
+                                                <select class="form-control" name="ID_TIPOUSOS" data-bind="options:$root.listTipoUsos, optionsText:'name', optionsValue:'id',value:ID_TIPOUSOS,valueAllowUnset: true,optionsCaption:'SELECCIONE USO'">
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
@@ -118,7 +119,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_AplicaEn </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <input name="APLICAR_EN" class="form-control" id="txtAPLICAR_EN" data-bind="value:APLICAR_EN" />
+                                                <textarea name="APLICAR_EN" id="APLICAR_EN" data-bind="value:APLICAR_EN" class="form-control" rows="3"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -178,7 +179,8 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Caducada </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="ID_CADUCADAS" class="form-control" id="txtID_CADUCADAS" data-bind="value:ID_CADUCADAS" />
+                                                <select class="form-control" name="ID_CADUCADAS" data-bind="options:$root.listCaducadas, optionsText:'name', optionsValue:'id',value:ID_CADUCADAS,valueAllowUnset: true,optionsCaption:'SELECCIONE CADUCADAS'">
+                                                </select>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -186,7 +188,8 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Renovacion </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="RENOVACION" class="form-control" id="txtRENOVACION" data-bind="value:RENOVACION" />
+                                                <select class="form-control" name="RENOVACION" data-bind="options:$root.listRenovados, optionsText:'name', optionsValue:'id',value:RENOVACION,valueAllowUnset: true,optionsCaption:'SELECCIONE RENOVADO'">
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
@@ -231,7 +234,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Domicilio </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <input name="DOMICILIO" class="form-control" id="txtDOMICILIO" data-bind="value:DOMICILIO" />
+                                                <textarea name="DOMICILIO" id="DOMICILIO" data-bind="value:DOMICILIO" class="form-control" rows="3"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -435,25 +438,22 @@
             var self = this;
             self.licenciatario = new Licenciatario(model);
 
-            @*vm.listTipoUsos = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+            self.listTipoUsos = ko.observableArray([
                 { name: "Evento", id: "1" },
                 { name: "Institucional", id: "2" },
                 { name: "Producto", id: "3" },
                 { name: "Servicio", id: "4" }
             ]);
 
-            vm.listCaducadas = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+            self.listCaducadas = ko.observableArray([
                 { name: "No Vigentes", id: "1" },
                 { name: "Vigentes", id: "2" }
             ]);
 
-            vm.listRenovados = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+            self.listRenovados = ko.observableArray([
                 { name: "SI", id: "1" },
                 { name: "NO", id: "0" }
-            ]);*@
+            ]);
 
             self.saveLicenciatario = function () {
                 if ($("#form-valide-licenciatarios").valid()) {
