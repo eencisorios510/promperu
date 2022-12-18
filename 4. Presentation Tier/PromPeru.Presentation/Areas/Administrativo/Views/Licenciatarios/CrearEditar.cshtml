@@ -492,7 +492,8 @@
             }
 
             self.successSave = function (result) {
-                if (result) {
+                debugger;
+                if (result === true) {
                     swal({
                         title: "@Administrativo.General.Tabla.Msg_GuardarInformacion",
                         timer: 3000,
@@ -505,7 +506,7 @@
                     });
                 } else {
                     swal({
-                        title: "@Html.Raw(Administrativo.Licenciatarios.CrearEditar.Msg_GuardadoLicenciatarioNoFuePosible)",
+                        title: "@Administrativo.General.Tabla.Msg_Error",
                         timer: 3000,
                         type: "error",
                         showConfirmButton: true,
@@ -563,12 +564,12 @@
                 "ID_PAISES": {
                     required: true
                 },
-                "ID_DEPARTAMENTOS": {
-                    required: true
-                },
-                "ID_PROVINCIAS": {
-                    required: true
-                },
+                //"ID_DEPARTAMENTOS": {
+                //    required: true
+                //},
+                //"ID_PROVINCIAS": {
+                //    required: true
+                //},
                 "NRO_LICENCIA": {
                     required: true
                 },
@@ -619,12 +620,12 @@
                 "ID_PAISES": {
                     required: "@Administrativo.Licenciatarios.CrearEditar.Val_PaisRequerido"
                 },
-                "ID_DEPARTAMENTOS": {
+                @*"ID_DEPARTAMENTOS": {
                     required: "@Administrativo.Licenciatarios.CrearEditar.Val_DepartamentoRequerido"
                 },
                 "ID_PROVINCIAS": {
                     required: "@Administrativo.Licenciatarios.CrearEditar.Val_ProvinciasRequerido"
-                },
+                },*@
                 "NRO_LICENCIA": {
                     required: "@Administrativo.Licenciatarios.CrearEditar.Val_LicenciaRequerido"
                 },
