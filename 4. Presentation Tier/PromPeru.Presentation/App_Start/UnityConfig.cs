@@ -57,6 +57,10 @@ namespace PromPeru.Presentation
             container.RegisterType<PromPeru.DataAccess.IDAIdiomas, PromPeru.DataAccess.DAIdiomas>();
             container.RegisterType<PromPeru.DataAccess.IDALicenciatarios, PromPeru.DataAccess.DALicenciatarios>();
             container.RegisterType<PromPeru.DataAccess.IDALicenciatariosIdiomas, PromPeru.DataAccess.DALicenciatariosIdiomas>();
+            container.RegisterType<PromPeru.DataAccess.IDADepartamentos, PromPeru.DataAccess.DADepartamentos>();
+            container.RegisterType<PromPeru.DataAccess.IDAProvincias, PromPeru.DataAccess.DAProvincias>();
+            container.RegisterType<PromPeru.DataAccess.IDAPaises, PromPeru.DataAccess.DAPaises>();
+            container.RegisterType<PromPeru.DataAccess.IDAGiros, PromPeru.DataAccess.DAGiros>();
 
 
             //----------------------[END DATA-ACCESS CLASS/INTERFACE MAPPING]------------------------------------------------
@@ -69,6 +73,10 @@ namespace PromPeru.Presentation
             container.RegisterType<PromPeru.BusinessLogic.IBLIdiomas, PromPeru.BusinessLogic.BLIdiomas>();
             container.RegisterType<PromPeru.BusinessLogic.IBLLicenciatarios, PromPeru.BusinessLogic.BLLicenciatarios>();
             container.RegisterType<PromPeru.BusinessLogic.IBLLicenciatariosIdiomas, PromPeru.BusinessLogic.BLLicenciatariosIdiomas>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLDepartamentos, PromPeru.BusinessLogic.BLDepartamentos>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLProvincias, PromPeru.BusinessLogic.BLProvincias>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLPaises, PromPeru.BusinessLogic.BLPaises>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLGiros, PromPeru.BusinessLogic.BLGiros>();
 
             //----------------------[END BUSINESS LOGIC CLASS/INTERFACE MAPPING]-------------------------------------------
 

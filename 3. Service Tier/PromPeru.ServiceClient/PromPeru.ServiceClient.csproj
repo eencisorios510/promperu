@@ -53,6 +53,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Departamentos\IServiceProxyClient.Departamentos.cs" />
+    <Compile Include="Departamentos\IServiceProxyClient.Departamentos.partial.adm.cs" />
+    <Compile Include="Departamentos\IServiceProxyClient.Departamentos.partial.lnd.cs" />
+    <Compile Include="Departamentos\ServiceProxyClient.Departamentos.cs" />
+    <Compile Include="Departamentos\ServiceProxyClient.Departamentos.partial.adm.cs" />
+    <Compile Include="Departamentos\ServiceProxyClient.Departamentos.partial.lnd.cs" />
+    <Compile Include="Giros\IServiceProxyClient.Giros.cs" />
+    <Compile Include="Giros\IServiceProxyClient.Giros.partial.adm.cs" />
+    <Compile Include="Giros\IServiceProxyClient.Giros.partial.lnd.cs" />
+    <Compile Include="Giros\ServiceProxyClient.Giros.cs" />
+    <Compile Include="Giros\ServiceProxyClient.Giros.partial.adm.cs" />
+    <Compile Include="Giros\ServiceProxyClient.Giros.partial.lnd.cs" />
     <Compile Include="Idiomas\IServiceProxyClient.Idiomas.cs" />
     <Compile Include="Idiomas\IServiceProxyClient.Idiomas.partial.adm.cs" />
     <Compile Include="Idiomas\IServiceProxyClient.Idiomas.partial.lnd.cs" />
@@ -77,6 +89,12 @@
     <Compile Include="Menu\ServiceProxyClient.Menu.cs" />
     <Compile Include="Menu\ServiceProxyClient.Menu.partial.adm.cs" />
     <Compile Include="Menu\ServiceProxyClient.Menu.partial.lnd.cs" />
+    <Compile Include="Paises\IServiceProxyClient.Paises.cs" />
+    <Compile Include="Paises\IServiceProxyClient.Paises.partial.adm.cs" />
+    <Compile Include="Paises\IServiceProxyClient.Paises.partial.lnd.cs" />
+    <Compile Include="Paises\ServiceProxyClient.Paises.cs" />
+    <Compile Include="Paises\ServiceProxyClient.Paises.partial.adm.cs" />
+    <Compile Include="Paises\ServiceProxyClient.Paises.partial.lnd.cs" />
     <Compile Include="Perfil\IServiceProxyClient.Perfil.cs" />
     <Compile Include="Perfil\IServiceProxyClient.Perfil.partial.adm.cs" />
     <Compile Include="Perfil\IServiceProxyClient.Perfil.partial.lnd.cs" />
@@ -84,6 +102,12 @@
     <Compile Include="Perfil\ServiceProxyClient.Perfil.partial.adm.cs" />
     <Compile Include="Perfil\ServiceProxyClient.Perfil.partial.lnd.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provincias\IServiceProxyClient.Provincias.cs" />
+    <Compile Include="Provincias\IServiceProxyClient.Provincias.partial.adm.cs" />
+    <Compile Include="Provincias\IServiceProxyClient.Provincias.partial.lnd.cs" />
+    <Compile Include="Provincias\ServiceProxyClient.Provincias.cs" />
+    <Compile Include="Provincias\ServiceProxyClient.Provincias.partial.adm.cs" />
+    <Compile Include="Provincias\ServiceProxyClient.Provincias.partial.lnd.cs" />
     <Compile Include="Submenu\IServiceProxyClient.Submenu.cs" />
     <Compile Include="Submenu\IServiceProxyClient.Submenu.partial.adm.cs" />
     <Compile Include="Submenu\IServiceProxyClient.Submenu.partial.lnd.cs" />

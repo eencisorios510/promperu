@@ -81,7 +81,9 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Giro </label>
                                             </div>
                                             <div class="col-md-9">
-                                                <input name="ID_GIROS" class="form-control" id="txtID_GIROS" data-bind="value:ID_GIROS" />
+                                                @*<input name="ID_GIROS" class="form-control" id="txtID_GIROS" data-bind="value:ID_GIROS" />*@
+                                                <select class="form-control" name="ID_GIROS" data-bind="options:listGiros, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_GIROS',value:ID_GIROS,valueAllowUnset: true,optionsCaption:'SELECCIONE GIRO'">
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
@@ -206,15 +208,19 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Pais </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="ID_PAISES" class="form-control" id="txtID_PAISES" data-bind="value:ID_PAISES" />
+                                                @*<input name="ID_PAISES" class="form-control" id="txtID_PAISES" data-bind="value:ID_PAISES" />*@
+                                                <select class="form-control" name="ID_PAISES" data-bind="options:listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',value:ID_PAISES,valueAllowUnset: true,optionsCaption:'SELECCIONE PAIS'">
+                                                </select>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="col-md-4">
-                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Departamento </label>
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Departamento </label>                                    
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="ID_DEPARTAMENTOS" class="form-control" id="txtID_DEPARTAMENTOS" data-bind="value:ID_DEPARTAMENTOS" />
+                                                @*<input name="ID_DEPARTAMENTOS" class="form-control" id="txtID_DEPARTAMENTOS" data-bind="value:ID_DEPARTAMENTOS" />*@
+                                                <select class="form-control" name="ID_DEPARTAMENTOS" data-bind="options:listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',value:ID_DEPARTAMENTOS,valueAllowUnset: true,optionsCaption:'SELECCIONE DEPARTAMENTO'">
+                                                </select>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -222,7 +228,9 @@
                                                 <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Provincia </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="ID_PROVINCIAS" class="form-control" id="txtID_PROVINCIAS" data-bind="value:ID_PROVINCIAS" />
+                                                @*<input name="ID_PROVINCIAS" class="form-control" id="txtID_PROVINCIAS" data-bind="value:ID_PROVINCIAS" />*@
+                                                <select class="form-control" name="ID_PROVINCIAS" data-bind="options:listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',value:ID_PROVINCIAS,valueAllowUnset: true,optionsCaption:'SELECCIONE PROVINCIA'">
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
@@ -431,6 +439,10 @@
             self.RS_INSTAGRAM = item.RS_INSTAGRAM ? ko.observable(item.RS_INSTAGRAM) : ko.observable();
             self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();            
             self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();  
+            self.listDepartamentos = item.ListDepartamentos;
+            self.listProvincias = item.ListProvincias;
+            self.listPaises = item.ListPaises;
+            self.listGiros = item.ListGiros;
             
         };
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -35,7 +36,10 @@ namespace PromPeru.Entities
         public string DESC_CADUCAD { get; set; }
         public string DESC_RENOVACION { get; set; }
         public string DESC_PAIS { get; set; }
-
+        public ObservableCollection<Departamentos> ListDepartamentos { get; set; }
+        public ObservableCollection<Provincias> ListProvincias { get; set; }
+        public ObservableCollection<Paises> ListPaises{ get; set; }
+        public ObservableCollection<Giros> ListGiros { get; set; }
         #endregion
 
         #region [ Propiedades ]

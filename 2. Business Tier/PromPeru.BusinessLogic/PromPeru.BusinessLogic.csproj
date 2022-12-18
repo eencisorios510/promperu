@@ -58,6 +58,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Departamentos\BLDepartamentos.cs" />
+    <Compile Include="Departamentos\BLDepartamentos.partial.adm.cs" />
+    <Compile Include="Departamentos\BLDepartamentos.partial.lnd.cs" />
+    <Compile Include="Departamentos\IBLDepartamentos.cs" />
+    <Compile Include="Departamentos\IBLDepartamentos.partial.adm.cs" />
+    <Compile Include="Departamentos\IBLDepartamentos.partial.lnd.cs" />
+    <Compile Include="Giros\BLGiros.cs" />
+    <Compile Include="Giros\BLGiros.partial.adm.cs" />
+    <Compile Include="Giros\BLGiros.partial.lnd.cs" />
+    <Compile Include="Giros\IBLGiros.cs" />
+    <Compile Include="Giros\IBLGiros.partial.adm.cs" />
+    <Compile Include="Giros\IBLGiros.partial.lnd.cs" />
     <Compile Include="Idiomas\BLIdiomas.cs" />
     <Compile Include="Idiomas\BLIdiomas.partial.adm.cs" />
     <Compile Include="Idiomas\BLIdiomas.partial.lnd.cs" />
@@ -82,6 +94,12 @@
     <Compile Include="Menu\IBLMenu.cs" />
     <Compile Include="Menu\IBLMenu.partial.adm.cs" />
     <Compile Include="Menu\IBLMenu.partial.lnd.cs" />
+    <Compile Include="Paises\BLPaises.cs" />
+    <Compile Include="Paises\BLPaises.partial.adm.cs" />
+    <Compile Include="Paises\BLPaises.partial.lnd.cs" />
+    <Compile Include="Paises\IBLPaises.cs" />
+    <Compile Include="Paises\IBLPaises.partial.adm.cs" />
+    <Compile Include="Paises\IBLPaises.partial.lnd.cs" />
     <Compile Include="Perfil\BLPerfil.cs" />
     <Compile Include="Perfil\BLPerfil.partial.adm.cs" />
     <Compile Include="Perfil\BLPerfil.partial.lnd.cs" />
@@ -89,6 +107,12 @@
     <Compile Include="Perfil\IBLPerfil.partial.adm.cs" />
     <Compile Include="Perfil\IBLPerfil.partial.lnd.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Provincias\BLProvincias.cs" />
+    <Compile Include="Provincias\BLProvincias.partial.adm.cs" />
+    <Compile Include="Provincias\BLProvincias.partial.lnd.cs" />
+    <Compile Include="Provincias\IBLProvincias.cs" />
+    <Compile Include="Provincias\IBLProvincias.partial.adm.cs" />
+    <Compile Include="Provincias\IBLProvincias.partial.lnd.cs" />
     <Compile Include="Submenu\BLSubmenu.cs" />
     <Compile Include="Submenu\BLSubmenu.partial.adm.cs" />
     <Compile Include="Submenu\BLSubmenu.partial.lnd.cs" />

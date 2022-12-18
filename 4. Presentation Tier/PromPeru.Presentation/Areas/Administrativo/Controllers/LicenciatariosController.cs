@@ -38,13 +38,6 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(new { data = proxy.GetListLicenciatarios_Adm(ref model), model.COUNT }, JsonRequestBehavior.AllowGet);
         }
 
-        //public ActionResult BuscarLicenciatario(Licenciatarios model)
-        //{
-        //    model.Instance = InstanceEntity.Delete;
-        //    var result = proxy.DeleteLicenciatario(ref model);
-        //    return Json(result, JsonRequestBehavior.AllowGet);
-        //}
-
         public ActionResult CrearEditar(string ID_LICENCIATARIOS)
         {
             var model = new Licenciatarios();
@@ -53,6 +46,10 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
                 int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
                 model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
             }
+            model.ListDepartamentos = proxy.GetAllDepartamentos();
+            model.ListProvincias = proxy.GetAllProvincias();
+            model.ListPaises = proxy.GetAllPaiss();
+            model.ListGiros = proxy.GetAllGiros();
             return View(model);
         }
 
