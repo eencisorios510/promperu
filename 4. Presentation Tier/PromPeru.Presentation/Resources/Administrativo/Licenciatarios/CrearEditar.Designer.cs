@@ -79,6 +79,24 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Ambito.
+        /// </summary>
+        public static string Lbl_Ambito {
+            get {
+                return ResourceManager.GetString("Lbl_Ambito", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Año.
+        /// </summary>
+        public static string Lbl_Anio {
+            get {
+                return ResourceManager.GetString("Lbl_Anio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Apellidos.
         /// </summary>
         public static string Lbl_Apellidos {
@@ -93,6 +111,24 @@ namespace Administrativo.Licenciatarios {
         public static string Lbl_ApellidosDenunciante {
             get {
                 return ResourceManager.GetString("Lbl_ApellidosDenunciante", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Aplica En.
+        /// </summary>
+        public static string Lbl_AplicaEn {
+            get {
+                return ResourceManager.GetString("Lbl_AplicaEn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Caducada.
+        /// </summary>
+        public static string Lbl_Caducada {
+            get {
+                return ResourceManager.GetString("Lbl_Caducada", resourceCulture);
             }
         }
         
@@ -115,11 +151,20 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Código de Usuario.
+        ///   Busca una cadena traducida similar a Código de Licenciatario.
         /// </summary>
-        public static string Lbl_CodigoUsuario {
+        public static string Lbl_CodigoLicenciatario {
             get {
-                return ResourceManager.GetString("Lbl_CodigoUsuario", resourceCulture);
+                return ResourceManager.GetString("Lbl_CodigoLicenciatario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Cod Postal.
+        /// </summary>
+        public static string Lbl_CodigoPos {
+            get {
+                return ResourceManager.GetString("Lbl_CodigoPos", resourceCulture);
             }
         }
         
@@ -133,11 +178,20 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Crear Usuario.
+        ///   Busca una cadena traducida similar a Crear Licenciatario.
         /// </summary>
-        public static string Lbl_CrearUsuarios {
+        public static string Lbl_CrearLicenciatarios {
             get {
-                return ResourceManager.GetString("Lbl_CrearUsuarios", resourceCulture);
+                return ResourceManager.GetString("Lbl_CrearLicenciatarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Departamento.
+        /// </summary>
+        public static string Lbl_Departamento {
+            get {
+                return ResourceManager.GetString("Lbl_Departamento", resourceCulture);
             }
         }
         
@@ -160,11 +214,20 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Editar Usuario.
+        ///   Busca una cadena traducida similar a Domicilio.
         /// </summary>
-        public static string Lbl_EditarUsuarios {
+        public static string Lbl_Domicilio {
             get {
-                return ResourceManager.GetString("Lbl_EditarUsuarios", resourceCulture);
+                return ResourceManager.GetString("Lbl_Domicilio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Editar Licenciatario.
+        /// </summary>
+        public static string Lbl_EditarLicenciatarios {
+            get {
+                return ResourceManager.GetString("Lbl_EditarLicenciatarios", resourceCulture);
             }
         }
         
@@ -187,6 +250,24 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Facebook.
+        /// </summary>
+        public static string Lbl_Facebook {
+            get {
+                return ResourceManager.GetString("Lbl_Facebook", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Giro.
+        /// </summary>
+        public static string Lbl_Giro {
+            get {
+                return ResourceManager.GetString("Lbl_Giro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Hora.
         /// </summary>
         public static string Lbl_Hora {
@@ -196,11 +277,47 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Instagram.
+        /// </summary>
+        public static string Lbl_Instagram {
+            get {
+                return ResourceManager.GetString("Lbl_Instagram", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Licencia.
+        /// </summary>
+        public static string Lbl_Licencia {
+            get {
+                return ResourceManager.GetString("Lbl_Licencia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Linkedin.
+        /// </summary>
+        public static string Lbl_Linkedin {
+            get {
+                return ResourceManager.GetString("Lbl_Linkedin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Lugar.
         /// </summary>
         public static string Lbl_Lugar {
             get {
                 return ResourceManager.GetString("Lbl_Lugar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Marca Solicitada.
+        /// </summary>
+        public static string Lbl_MarcaSolicitada {
+            get {
+                return ResourceManager.GetString("Lbl_MarcaSolicitada", resourceCulture);
             }
         }
         
@@ -232,6 +349,15 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Nombre del Licenciatario.
+        /// </summary>
+        public static string Lbl_NombreDeLicenciatario {
+            get {
+                return ResourceManager.GetString("Lbl_NombreDeLicenciatario", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Nombres Infractor.
         /// </summary>
         public static string Lbl_NombreInfractor {
@@ -259,6 +385,69 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Nro Comite.
+        /// </summary>
+        public static string Lbl_NroComite {
+            get {
+                return ResourceManager.GetString("Lbl_NroComite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nro de Documento.
+        /// </summary>
+        public static string Lbl_NroDocumento {
+            get {
+                return ResourceManager.GetString("Lbl_NroDocumento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nro de Licencia.
+        /// </summary>
+        public static string Lbl_NroLicencia {
+            get {
+                return ResourceManager.GetString("Lbl_NroLicencia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Pagina Web.
+        /// </summary>
+        public static string Lbl_PaginaWeb {
+            get {
+                return ResourceManager.GetString("Lbl_PaginaWeb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Pais.
+        /// </summary>
+        public static string Lbl_Pais {
+            get {
+                return ResourceManager.GetString("Lbl_Pais", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Provincia.
+        /// </summary>
+        public static string Lbl_Provincia {
+            get {
+                return ResourceManager.GetString("Lbl_Provincia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Renovacion.
+        /// </summary>
+        public static string Lbl_Renovacion {
+            get {
+                return ResourceManager.GetString("Lbl_Renovacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Rut Denunciante.
         /// </summary>
         public static string Lbl_RutDenunciante {
@@ -277,11 +466,29 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Telefono.
+        /// </summary>
+        public static string Lbl_Telefono {
+            get {
+                return ResourceManager.GetString("Lbl_Telefono", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Tipo.
         /// </summary>
         public static string Lbl_Tipo {
             get {
                 return ResourceManager.GetString("Lbl_Tipo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Tipo de Uso.
+        /// </summary>
+        public static string Lbl_TipoDeUso {
+            get {
+                return ResourceManager.GetString("Lbl_TipoDeUso", resourceCulture);
             }
         }
         
@@ -295,6 +502,15 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Twitter.
+        /// </summary>
+        public static string Lbl_Twitter {
+            get {
+                return ResourceManager.GetString("Lbl_Twitter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Vehículo.
         /// </summary>
         public static string Lbl_Vehiculo {
@@ -304,11 +520,38 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a El guardado del usuario no fue posible, puede que ya exista.
+        ///   Busca una cadena traducida similar a Vigencia.
         /// </summary>
-        public static string Msg_GuardadoUsuarioNoFuePosible {
+        public static string Lbl_Vigencia {
             get {
-                return ResourceManager.GetString("Msg_GuardadoUsuarioNoFuePosible", resourceCulture);
+                return ResourceManager.GetString("Lbl_Vigencia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a YouTube.
+        /// </summary>
+        public static string Lbl_Youtube {
+            get {
+                return ResourceManager.GetString("Lbl_Youtube", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Lista de Licenciatarios.
+        /// </summary>
+        public static string Lnk_Licenciatarios {
+            get {
+                return ResourceManager.GetString("Lnk_Licenciatarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El guardado del Licenciatario no fue posible, puede que ya exista.
+        /// </summary>
+        public static string Msg_GuardadoLicenciatarioNoFuePosible {
+            get {
+                return ResourceManager.GetString("Msg_GuardadoLicenciatarioNoFuePosible", resourceCulture);
             }
         }
         

@@ -1,23 +1,23 @@
-﻿@model PromPeru.Entities.Usuarios
+﻿@model PromPeru.Entities.Licenciatarios
 
 @{
     ViewBag.Title = "CrearEditar";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div id="usuarios" data-bind="with:usuario">
+<div id="licenciatarios" data-bind="with:licenciatario">
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-12">
             <ul class="breadcrumb_links">
                 <li><a href="#"><i class="fa fa-home"></i></a></li>
                 <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
-                <li><a href="@Url.Action("Index", "Usuarios", new { Area = "Administrativo" })">@Administrativo.Usuarios.Index.Lnk_Usuarios</a></li>
+                <li><a href="@Url.Action("Index", "Licenciatarios", new { Area = "Administrativo" })">@Administrativo.Licenciatarios.Index.Lbl_ListadoLicenciatarios</a></li>
                 <li class="active">
-                    <div data-bind="if: (ID_USUARIOS() == 0)">
-                        <span>@Administrativo.Usuarios.CrearEditar.Lbl_CrearUsuarios </span>
+                    <div data-bind="if: (ID_LICENCIATARIOS() == 0)">
+                        <span>@Administrativo.Licenciatarios.CrearEditar.Lbl_CrearLicenciatarios </span>
                     </div>
-                    <div data-bind="if: (ID_USUARIOS() != 0)">
-                        <span>@Administrativo.Usuarios.CrearEditar.Lbl_EditarUsuarios </span><span data-bind="text:ID_USUARIOS"></span>
+                    <div data-bind="if: (ID_LICENCIATARIOS() != 0)">
+                        <span>@Administrativo.Licenciatarios.CrearEditar.Lbl_EditarLicenciatarios </span><span data-bind="text:ID_LICENCIATARIOS"></span>
                     </div>
                 </li>
             </ul>
@@ -29,10 +29,10 @@
                 <div class="panel panel-success">
                     <div class="panel-heading">
                         <h2>
-                            @Administrativo.Usuarios.CrearEditar.Lbl_CodigoUsuario
+                            @Administrativo.Licenciatarios.CrearEditar.Lbl_CodigoLicenciatario
                             &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
                             <Lbl>
-                               <span data-bind="text:ID_USUARIOS == 0?'':ID_USUARIOS"></span>
+                               <span data-bind="text:ID_LICENCIATARIOS == 0?'':ID_LICENCIATARIOS"></span>
                             </Lbl>
                         </h2>
                     </div>
@@ -41,102 +41,332 @@
                             <h4>@Html.Raw(@Administrativo.General.Tabla.Lbl_Informacion)</h4>
                             <p>@Html.Raw(@Administrativo.General.Tabla.Msg_InformacionObligatoria)</p>
                         </div>
-                        <form class="form-horizontal" id="form-valide-usuarios" name="form-valide-usuarios">
+                        <form class="form-horizontal" id="form-valide-licenciatarios" name="form-valide-licenciatarios">
                             <div class="form-group">
                                 <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-md-6">
-                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Nombres </label>
+                                    <div class="col-md-12">
+                                        <div class="col-md-2">
+                                            <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NombreDeLicenciatario </label>
                                         </div>
-                                        <div class="col-md-6">
-                                            <input name="NOMBRES" class="form-control" id="txtNombres" data-bind="value:NOMBRES" />
+                                        <div class="col-md-10">
+                                            <input name="NOMBRE_LICENCIATARIO" class="form-control" id="txtNOMBRE_LICENCIATARIO" data-bind="value:NOMBRE_LICENCIATARIO" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-md-6">
-                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Apellidos </label>
+                            <br />
+                            <br />
+                            <fieldset>
+                                <legend>Información</legend>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NroLicencia </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="NRO_LICENCIA" class="form-control" id="txtNRO_LICENCIA" data-bind="value:NRO_LICENCIA" />
+                                            </div>
                                         </div>
-                                        <div class="col-md-6">
-                                            <input name="APELLIDOS" class="form-control" id="txtApellidos" data-bind="value:APELLIDOS" />
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NroDocumento </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="NRO_DOCUMENTO" class="form-control" id="txtNRO_DOCUMENTO" data-bind="value:NRO_DOCUMENTO" />
+                                            </div>
                                         </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-md-6">
-                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Email </label>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <input name="EMAIL" class="form-control" id="txtMail" data-bind="value:EMAIL" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-md-6">
-                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Clave </label>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <input type="password" name="CLAVE" class="form-control" id="txtClave" data-bind="value:CLAVE" />
+                                        <div class="col-md-4">
+                                            <div class="col-md-3">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Giro </label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <input name="ID_GIROS" class="form-control" id="txtID_GIROS" data-bind="value:ID_GIROS" />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-md-6">
+                            </fieldset>
+                            <br />
+                            <br />
+                            <fieldset>
+                                <legend>Detalle de Licencia</legend>
+                                <div class="form-group">
+                                    <div class="row">
                                         <div class="col-md-6">
-                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_ConfirmacionClave </label>
+                                            <div class="col-md-3">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_MarcaSolicitada </label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <input name="MARCA_SOLICITADA" class="form-control" id="txtMARCA_SOLICITADA" data-bind="value:MARCA_SOLICITADA" />
+                                            </div>
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="password" name="CONFIRCLAVE" class="form-control" id="txtConfirClave" data-bind="value:CONFIRCLAVE" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-md-6">
-                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Tipo </label>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <select name="TIPO" class="form-control" data-bind="options:$root.listTipos, optionsText: 'NOMBRE', optionsValue: 'VALOR', value:TIPO, optionsCaption:'@Administrativo.Usuarios.CrearEditar.Lbl_Tipo'"></select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="col-md-6">
-                                            <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Estado </label>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <select name="ACTIVO" class="form-control" data-bind="options:$root.listActivos, optionsText: 'NOMBRE', optionsValue: 'VALOR', value:ACTIVO, optionsCaption:'@Administrativo.Usuarios.CrearEditar.Lbl_Estado'"></select>
+                                            <div class="col-md-3">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_TipoDeUso </label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <input name="ID_TIPOUSOS" class="form-control" id="txtID_TIPOUSOS" data-bind="value:ID_TIPOUSOS" />
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-2">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_AplicaEn </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="APLICAR_EN" class="form-control" id="txtAPLICAR_EN" data-bind="value:APLICAR_EN" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Ambito </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="ID_AMBITOS" class="form-control" id="txtID_AMBITOS" data-bind="value:ID_AMBITOS" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Vigencia </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="VIGENCIA" class="form-control" id="txtVIGENCIA" data-bind="value:VIGENCIA" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Licencia </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="LICENCIA" class="form-control" id="txtLICENCIA" data-bind="value:LICENCIA" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Anio </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="ANIO" class="form-control" id="txtANIO" data-bind="value:ANIO" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NroComite </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="NRO_COMITE" class="form-control" id="txtNRO_COMITE" data-bind="value:NRO_COMITE" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Caducada </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="ID_CADUCADAS" class="form-control" id="txtID_CADUCADAS" data-bind="value:ID_CADUCADAS" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Renovacion </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="RENOVACION" class="form-control" id="txtRENOVACION" data-bind="value:RENOVACION" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <br />
+                            <br />
+                            <fieldset>
+                                <legend>Dirección</legend>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Pais </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="ID_PAISES" class="form-control" id="txtID_PAISES" data-bind="value:ID_PAISES" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Departamento </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="ID_DEPARTAMENTOS" class="form-control" id="txtID_DEPARTAMENTOS" data-bind="value:ID_DEPARTAMENTOS" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Provincia </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="ID_PROVINCIAS" class="form-control" id="txtID_PROVINCIAS" data-bind="value:ID_PROVINCIAS" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-2">
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Domicilio </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="DOMICILIO" class="form-control" id="txtDOMICILIO" data-bind="value:DOMICILIO" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <br />
+                            <br />
+                            <fieldset>
+                                <legend>Datos del Contacto</legend>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <div class="col-md-5">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_CodigoPos </label>
+                                            </div>
+                                            <div class="col-md-7">
+                                                <input name="CODIGO_POSTAL1" class="form-control" id="txtCODIGO_POSTAL1" data-bind="value:CODIGO_POSTAL1" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Telefono </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="NRO_TELEFONO1" class="form-control" id="txtNRO_TELEFONO1" data-bind="value:NRO_TELEFONO1" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="col-md-5">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_CodigoPos </label>
+                                            </div>
+                                            <div class="col-md-7">
+                                                <input name="CODIGO_POSTAL2" class="form-control" id="txtCODIGO_POSTAL2" data-bind="value:CODIGO_POSTAL2" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="col-md-4">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Telefono </label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <input name="NRO_TELEFONO2" class="form-control" id="txtNRO_TELEFONO2" data-bind="value:NRO_TELEFONO2" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Email </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="EMAIL" class="form-control" id="txtEMAIL" data-bind="value:EMAIL" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_PaginaWeb </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="PAGINA_WEB" class="form-control" id="txtPAGINA_WEB" data-bind="value:PAGINA_WEB" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <br />
+                            <br />
+                            <fieldset>
+                                <legend>Redes Sociales</legend>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Facebook </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="RS_FACEBOOK" class="form-control" id="txtRS_FACEBOOK" data-bind="value:RS_FACEBOOK" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Twitter </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="RS_TWITTER" class="form-control" id="txtRS_TWITTER" data-bind="value:RS_TWITTER" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Instagram </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="RS_INSTAGRAM" class="form-control" id="txtRS_INSTAGRAM" data-bind="value:RS_INSTAGRAM" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Youtube </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="RS_YOUTUBE" class="form-control" id="txtRS_YOUTUBE" data-bind="value:RS_YOUTUBE" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="col-md-2">
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Linkedin </label>
+                                            </div>
+                                            <div class="col-md-10">
+                                                <input name="RS_LINKEDIN" class="form-control" id="txtRS_LINKEDIN" data-bind="value:RS_LINKEDIN" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
 
 
                             <br />
                             <br />
                             <div class="form-group">
                                 <div class="col-md-4 col-md-offset-5">
-                                    <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.saveUsuario">
-                                        <i class="fa fa-floppy-o"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Guardar
+                                    <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.saveLicenciatario">
+                                        <i class="fa fa-floppy-o"></i>&nbsp;&nbsp;@Administrativo.Licenciatarios.CrearEditar.Btn_Guardar
                                     </button>
                                     <button class="btn btn-danger" data-bind="click:$root.returnIndex">
-                                        <i class="fa fa-times"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Cancelar
+                                        <i class="fa fa-times"></i>&nbsp;&nbsp;@Administrativo.Licenciatarios.CrearEditar.Btn_Cancelar
                                     </button>
                                 </div>
                             </div>
@@ -166,39 +396,73 @@
 
 <script>
 
-        function Usuario(item) {
+        function Licenciatario(item) {
             var self = this;
-            self.ID_USUARIOS = item.ID_USUARIOS ? ko.observable(item.ID_USUARIOS) : ko.observable(0);
-            self.NOMBRES = item.NOMBRES ? ko.observable(item.NOMBRES) : ko.observable();
-            self.APELLIDOS = item.APELLIDOS ? ko.observable(item.APELLIDOS) : ko.observable();
+            self.ID_LICENCIATARIOS = item.ID_LICENCIATARIOS ? ko.observable(item.ID_LICENCIATARIOS) : ko.observable(0);
+            self.NOMBRE_LICENCIATARIO = item.NOMBRE_LICENCIATARIO ? ko.observable(item.NOMBRE_LICENCIATARIO) : ko.observable();
+            self.NRO_LICENCIA = item.NRO_LICENCIA ? ko.observable(item.NRO_LICENCIA) : ko.observable();
+            self.NRO_DOCUMENTO = item.NRO_DOCUMENTO ? ko.observable(item.NRO_DOCUMENTO) : ko.observable();
+            self.ID_GIROS = item.ID_GIROS ? ko.observable(item.ID_GIROS) : ko.observable();
+            self.MARCA_SOLICITADA = item.MARCA_SOLICITADA ? ko.observable(item.MARCA_SOLICITADA) : ko.observable();
+            self.ID_TIPOUSOS = item.ID_TIPOUSOS ? ko.observable(item.ID_TIPOUSOS) : ko.observable();
+            self.APLICAR_EN = item.APLICAR_EN ? ko.observable(item.APLICAR_EN) : ko.observable();
+            self.ID_AMBITOS = item.ID_AMBITOS ? ko.observable(item.ID_AMBITOS) : ko.observable();
+            self.VIGENCIA = item.VIGENCIA ? ko.observable(item.VIGENCIA) : ko.observable();
+            self.LICENCIA = item.LICENCIA ? ko.observable(item.LICENCIA) : ko.observable();
+            self.ANIO = item.ANIO ? ko.observable(item.ANIO) : ko.observable();
+            self.NRO_COMITE = item.NRO_COMITE ? ko.observable(item.NRO_COMITE) : ko.observable();
+            self.ID_CADUCADAS = item.ID_CADUCADAS ? ko.observable(item.ID_CADUCADAS) : ko.observable();
+            self.RENOVACION = item.RENOVACION ? ko.observable(item.RENOVACION) : ko.observable();
+            self.ID_PAISES = item.ID_PAISES ? ko.observable(item.ID_PAISES) : ko.observable();
+            self.ID_DEPARTAMENTOS = item.ID_DEPARTAMENTOS ? ko.observable(item.ID_DEPARTAMENTOS) : ko.observable();
+            self.ID_PROVINCIAS = item.ID_PROVINCIAS ? ko.observable(item.ID_PROVINCIAS) : ko.observable();
+            self.DOMICILIO = item.DOMICILIO ? ko.observable(item.DOMICILIO) : ko.observable();
+            self.CODIGO_POSTAL1 = item.CODIGO_POSTAL1 ? ko.observable(item.CODIGO_POSTAL1) : ko.observable();
+            self.NRO_TELEFONO1 = item.NRO_TELEFONO1 ? ko.observable(item.NRO_TELEFONO1) : ko.observable();
+            self.CODIGO_POSTAL2 = item.CODIGO_POSTAL2 ? ko.observable(item.CODIGO_POSTAL2) : ko.observable();            
+            self.NRO_TELEFONO2 = item.NRO_TELEFONO2 ? ko.observable(item.NRO_TELEFONO2) : ko.observable();
             self.EMAIL = item.EMAIL ? ko.observable(item.EMAIL) : ko.observable();
-            self.CLAVE = item.CLAVE ? ko.observable(item.CLAVE) : ko.observable();
-            self.CONFIRCLAVE = item.CONFIRCLAVE ? ko.observable(item.CONFIRCLAVE) : ko.observable();
-            self.TIPO = item.TIPO ? ko.observable(item.TIPO) : ko.observable();
-            self.ACTIVO = item.ACTIVO ? ko.observable(item.ACTIVO) : ko.observable();
+            self.PAGINA_WEB = item.PAGINA_WEB ? ko.observable(item.PAGINA_WEB) : ko.observable();
+            self.RS_FACEBOOK = item.RS_FACEBOOK ? ko.observable(item.RS_FACEBOOK) : ko.observable();
+            self.RS_TWITTER = item.RS_TWITTER ? ko.observable(item.RS_TWITTER) : ko.observable();
+            self.RS_INSTAGRAM = item.RS_INSTAGRAM ? ko.observable(item.RS_INSTAGRAM) : ko.observable();
+            self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();            
+            self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();  
+            
         };
 
-        function ViewModelUsuario(model) {
+        function ViewModelLicenciatario(model) {
             var self = this;
-            self.usuario = new Usuario(model);
+            self.licenciatario = new Licenciatario(model);
 
-            self.listTipos = ko.observableArray([
-                { NOMBRE: "ADMINISTRADOR", VALOR: "ADM" },
-                { NOMBRE: "ESTANDAR", VALOR: "STD" }
-            ]);
-            self.listActivos = ko.observableArray([
-                { NOMBRE: "HABILITADO", VALOR: "SI" },
-                { NOMBRE: "DESHABILITADO", VALOR: "NO" }
+            @*vm.listTipoUsos = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "Evento", id: "1" },
+                { name: "Institucional", id: "2" },
+                { name: "Producto", id: "3" },
+                { name: "Servicio", id: "4" }
             ]);
 
-            self.saveUsuario = function () {
-                if ($("#form-valide-usuarios").valid()) {
+            vm.listCaducadas = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "No Vigentes", id: "1" },
+                { name: "Vigentes", id: "2" }
+            ]);
+
+            vm.listRenovados = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "SI", id: "1" },
+                { name: "NO", id: "0" }
+            ]);*@
+
+            self.saveLicenciatario = function () {
+                if ($("#form-valide-licenciatarios").valid()) {
                     $.ajax({
                         global: true,
                         contentType: 'application/json',
                         type: 'POST',
-                        url: '@Url.Action("SaveUsuario", "Usuarios", new { Area = "Administrativo" })',
-                        data: ko.toJSON(ko.toJS(self.usuario))
+                        url: '@Url.Action("SaveLicenciatario", "Licenciatarios", new { Area = "Administrativo" })',
+                        data: ko.toJSON(ko.toJS(self.licenciatario))
                     })
                         .done(self.successSave)
                         .fail(self.errorSave);
@@ -214,12 +478,12 @@
                         showConfirmButton: true,
                     }, function () {
                         swal.close();
-                        url = '@Url.Action("Index", "Usuarios", new { Area = "Administrativo" })';
+                        url = '@Url.Action("Index", "Licenciatarios", new { Area = "Administrativo" })';
                         window.location.href = url;
                     });
                 } else {
                     swal({
-                        title: "@Html.Raw(Administrativo.Usuarios.CrearEditar.Msg_GuardadoUsuarioNoFuePosible)",
+                        title: "@Html.Raw(Administrativo.Licenciatarios.CrearEditar.Msg_GuardadoLicenciatarioNoFuePosible)",
                         timer: 3000,
                         type: "error",
                         showConfirmButton: true,
@@ -241,16 +505,16 @@
             }
 
             self.returnIndex = function () {
-                var url = '@Url.Action("Index", "Usuarios", new { Area = "Administrativo" })';
+                var url = '@Url.Action("Index", "Licenciatarios", new { Area = "Administrativo" })';
                 window.location = url;
             }
         };
 
-       var vm = new ViewModelUsuario(@Html.HtmlConvertToJson(Model));
+       var vm = new ViewModelLicenciatario(@Html.HtmlConvertToJson(Model));
 
-        ko.applyBindings(vm, $('#usuarios')[0]);
+        ko.applyBindings(vm, $('#licenciatarios')[0]);
 
-        $("#form-valide-usuarios").validate({
+        $("#form-valide-licenciatarios").validate({
             rules: {
                 "NOMBRES": {
                     required: true
@@ -277,27 +541,27 @@
             },
             messages: {
                 "NOMBRES": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_NombreRequerido"
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_NombreRequerido"
                 },
                 "APELLIDOS": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_ApellidoRequerido",
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ApellidoRequerido",
                 },
                 "EMAIL": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_EmailRequerido"
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_EmailRequerido"
                 },
                 "CLAVE": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_ClaveRequerido",
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ClaveRequerido",
                 },
                 "CONFIRCLAVE": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_ConfirmClaveRequerido",
-                    equalTo: '@Html.Raw(Administrativo.Usuarios.CrearEditar.Val_ClavesIguales)',
-                
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ConfirmClaveRequerido",
+                    equalTo: '@Html.Raw(Administrativo.Licenciatarios.CrearEditar.Val_ClavesIguales)',
+
                 },
                 "TIPO": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_TipoRequerido",
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_TipoRequerido",
                 },
                 "ACTIVO": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_EstadoRequerido",
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_EstadoRequerido",
                 }
             }
         });

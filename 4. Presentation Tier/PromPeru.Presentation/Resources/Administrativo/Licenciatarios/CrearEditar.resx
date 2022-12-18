@@ -123,11 +123,11 @@
   <data name="Btn_Guardar" xml:space="preserve">
     <value>Guardar</value>
   </data>
-  <data name="Msg_GuardadoUsuarioNoFuePosible" xml:space="preserve">
-    <value>El guardado del usuario no fue posible, puede que ya exista</value>
+  <data name="Msg_GuardadoLicenciatarioNoFuePosible" xml:space="preserve">
+    <value>El guardado del Licenciatario no fue posible, puede que ya exista</value>
   </data>
-  <data name="Lbl_EditarUsuarios" xml:space="preserve">
-    <value>Editar Usuario</value>
+  <data name="Lbl_EditarLicenciatarios" xml:space="preserve">
+    <value>Editar Licenciatario</value>
   </data>
   <data name="Plh_IdPartesCursados" xml:space="preserve">
     <value>ID Partes Cursados</value>
@@ -150,11 +150,11 @@
   <data name="Lbl_CargoDenunciante" xml:space="preserve">
     <value>Cargo Denunciante</value>
   </data>
-  <data name="Lbl_CodigoUsuario" xml:space="preserve">
-    <value>Código de Usuario</value>
+  <data name="Lbl_CodigoLicenciatario" xml:space="preserve">
+    <value>Código de Licenciatario</value>
   </data>
-  <data name="Lbl_CrearUsuarios" xml:space="preserve">
-    <value>Crear Usuario</value>
+  <data name="Lbl_CrearLicenciatarios" xml:space="preserve">
+    <value>Crear Licenciatario</value>
   </data>
   <data name="Lbl_Hora" xml:space="preserve">
     <value>Hora</value>
@@ -266,5 +266,86 @@
   </data>
   <data name="Val_TipoRequerido" xml:space="preserve">
     <value>Tipo es requerido</value>
+  </data>
+  <data name="Lbl_Ambito" xml:space="preserve">
+    <value>Ambito</value>
+  </data>
+  <data name="Lbl_Anio" xml:space="preserve">
+    <value>Año</value>
+  </data>
+  <data name="Lbl_AplicaEn" xml:space="preserve">
+    <value>Aplica En</value>
+  </data>
+  <data name="Lbl_Caducada" xml:space="preserve">
+    <value>Caducada</value>
+  </data>
+  <data name="Lbl_CodigoPos" xml:space="preserve">
+    <value>Cod Postal</value>
+  </data>
+  <data name="Lbl_Departamento" xml:space="preserve">
+    <value>Departamento</value>
+  </data>
+  <data name="Lbl_Domicilio" xml:space="preserve">
+    <value>Domicilio</value>
+  </data>
+  <data name="Lbl_Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="Lbl_Giro" xml:space="preserve">
+    <value>Giro</value>
+  </data>
+  <data name="Lbl_Instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="Lbl_Licencia" xml:space="preserve">
+    <value>Licencia</value>
+  </data>
+  <data name="Lbl_Linkedin" xml:space="preserve">
+    <value>Linkedin</value>
+  </data>
+  <data name="Lbl_MarcaSolicitada" xml:space="preserve">
+    <value>Marca Solicitada</value>
+  </data>
+  <data name="Lbl_NombreDeLicenciatario" xml:space="preserve">
+    <value>Nombre del Licenciatario</value>
+  </data>
+  <data name="Lbl_NroComite" xml:space="preserve">
+    <value>Nro Comite</value>
+  </data>
+  <data name="Lbl_NroDocumento" xml:space="preserve">
+    <value>Nro de Documento</value>
+  </data>
+  <data name="Lbl_NroLicencia" xml:space="preserve">
+    <value>Nro de Licencia</value>
+  </data>
+  <data name="Lbl_PaginaWeb" xml:space="preserve">
+    <value>Pagina Web</value>
+  </data>
+  <data name="Lbl_Pais" xml:space="preserve">
+    <value>Pais</value>
+  </data>
+  <data name="Lbl_Provincia" xml:space="preserve">
+    <value>Provincia</value>
+  </data>
+  <data name="Lbl_Renovacion" xml:space="preserve">
+    <value>Renovacion</value>
+  </data>
+  <data name="Lbl_Telefono" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="Lbl_TipoDeUso" xml:space="preserve">
+    <value>Tipo de Uso</value>
+  </data>
+  <data name="Lbl_Twitter" xml:space="preserve">
+    <value>Twitter</value>
+  </data>
+  <data name="Lbl_Vigencia" xml:space="preserve">
+    <value>Vigencia</value>
+  </data>
+  <data name="Lbl_Youtube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="Lnk_Licenciatarios" xml:space="preserve">
+    <value>Lista de Licenciatarios</value>
   </data>
 </root>

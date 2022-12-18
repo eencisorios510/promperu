@@ -178,50 +178,13 @@
             ]);
 
 
-
-
-            vm.toSearch = function () {
-            $.ajax({
-                  contentType: 'application/json',
-                  type: 'POST',
-                  url: '@Url.Action("GetListLicenciatarios", "Licenciatarios", new { Area = "Administrativo" })',
-                  data: ko.toJSON(item),
-                  dataType: "json",
-                  success: function (response) {
-                      @*if (response) {
-                          swal({
-                              title: "@Html.Raw(Administrativo.General.Tabla.Msg_EliminacionExitosa)",
-                              timer: 3000,
-                              type: "success",
-                              showConfirmButton: true,
-                          }, function () {
-                              vm.arrayList.remove(item);
-                              vm.reset();
-                              vm.count(vm.count() - 1);
-                              swal.close();
-                          });
-                      }*@
-                  },
-                  error: function () {
-                      swal({
-                          title: "Error",
-                          timer: 3000,
-                          type: "error",
-                          showConfirmButton: true,
-                      }, function () {
-                          swal.close();
-                      });
-                  }
-              });
-            };
-
             vm.newLicenciatario = function () {
-                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_USUARIOS=' + '';
+                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_LICENCIATARIOS=' + '';
                 window.location = url;
             };
 
             vm.editLicenciatario = function (item) {
-                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_USUARIOS=' + ko.toJS(item.ID_USUARIOS_E);
+                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS_E);
                 window.location = url;
             };
 

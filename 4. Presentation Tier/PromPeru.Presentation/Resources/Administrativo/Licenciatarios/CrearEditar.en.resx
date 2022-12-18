@@ -123,11 +123,23 @@
   <data name="Btn_Guardar" xml:space="preserve">
     <value>Save</value>
   </data>
+  <data name="Lbl_Ambito" xml:space="preserve">
+    <value>Ambit</value>
+  </data>
+  <data name="Lbl_Anio" xml:space="preserve">
+    <value>Year</value>
+  </data>
   <data name="Lbl_Apellidos" xml:space="preserve">
     <value>Last Name</value>
   </data>
   <data name="Lbl_ApellidosDenunciante" xml:space="preserve">
     <value>LastName Complainant</value>
+  </data>
+  <data name="Lbl_AplicaEn" xml:space="preserve">
+    <value>Apply in</value>
+  </data>
+  <data name="Lbl_Caducada" xml:space="preserve">
+    <value>expired</value>
   </data>
   <data name="Lbl_CargoDenunciante" xml:space="preserve">
     <value>Complainant position</value>
@@ -135,14 +147,20 @@
   <data name="Lbl_Clave" xml:space="preserve">
     <value>Password</value>
   </data>
-  <data name="Lbl_CodigoUsuario" xml:space="preserve">
-    <value>Code of User</value>
+  <data name="Lbl_CodigoLicenciatario" xml:space="preserve">
+    <value>Code of Licensees</value>
+  </data>
+  <data name="Lbl_CodigoPos" xml:space="preserve">
+    <value>Postal Code</value>
   </data>
   <data name="Lbl_ConfirmacionClave" xml:space="preserve">
     <value>Confirm Password</value>
   </data>
-  <data name="Lbl_CrearUsuarios" xml:space="preserve">
-    <value>Create User</value>
+  <data name="Lbl_CrearLicenciatarios" xml:space="preserve">
+    <value>Create Licensee</value>
+  </data>
+  <data name="Lbl_Departamento" xml:space="preserve">
+    <value>Department</value>
   </data>
   <data name="Lbl_DescripcionCorta" xml:space="preserve">
     <value>Short description</value>
@@ -150,8 +168,11 @@
   <data name="Lbl_DescripcionLarga" xml:space="preserve">
     <value>Long description</value>
   </data>
-  <data name="Lbl_EditarUsuarios" xml:space="preserve">
-    <value>Edit User</value>
+  <data name="Lbl_Domicilio" xml:space="preserve">
+    <value>Adress</value>
+  </data>
+  <data name="Lbl_EditarLicenciatarios" xml:space="preserve">
+    <value>Edit Licensee</value>
   </data>
   <data name="Lbl_Email" xml:space="preserve">
     <value>Email</value>
@@ -159,11 +180,29 @@
   <data name="Lbl_Estado" xml:space="preserve">
     <value>State</value>
   </data>
+  <data name="Lbl_Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="Lbl_Giro" xml:space="preserve">
+    <value>Turn</value>
+  </data>
   <data name="Lbl_Hora" xml:space="preserve">
     <value>Hour</value>
   </data>
+  <data name="Lbl_Instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="Lbl_Licencia" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="Lbl_Linkedin" xml:space="preserve">
+    <value>Linkedin</value>
+  </data>
   <data name="Lbl_Lugar" xml:space="preserve">
     <value>Place</value>
+  </data>
+  <data name="Lbl_MarcaSolicitada" xml:space="preserve">
+    <value>Requested Brand</value>
   </data>
   <data name="Lbl_MarcaVehiculo" xml:space="preserve">
     <value>Brand Car</value>
@@ -174,6 +213,9 @@
   <data name="Lbl_Motivo" xml:space="preserve">
     <value>Motive</value>
   </data>
+  <data name="Lbl_NombreDeLicenciatario" xml:space="preserve">
+    <value>Licensee Name</value>
+  </data>
   <data name="Lbl_NombreInfractor" xml:space="preserve">
     <value>Name offender</value>
   </data>
@@ -183,23 +225,62 @@
   <data name="Lbl_NombresDenunciante" xml:space="preserve">
     <value>Name Complainant</value>
   </data>
+  <data name="Lbl_NroComite" xml:space="preserve">
+    <value>Committee No.</value>
+  </data>
+  <data name="Lbl_NroDocumento" xml:space="preserve">
+    <value>Document No.</value>
+  </data>
+  <data name="Lbl_NroLicencia" xml:space="preserve">
+    <value>License No.</value>
+  </data>
+  <data name="Lbl_PaginaWeb" xml:space="preserve">
+    <value>Web page</value>
+  </data>
+  <data name="Lbl_Pais" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="Lbl_Provincia" xml:space="preserve">
+    <value>Province</value>
+  </data>
+  <data name="Lbl_Renovacion" xml:space="preserve">
+    <value>Renewal</value>
+  </data>
   <data name="Lbl_RutDenunciante" xml:space="preserve">
     <value>Rut Complainant</value>
   </data>
   <data name="Lbl_RutInfractor" xml:space="preserve">
     <value>RUT offender</value>
   </data>
+  <data name="Lbl_Telefono" xml:space="preserve">
+    <value>Phone</value>
+  </data>
   <data name="Lbl_Tipo" xml:space="preserve">
     <value>Type</value>
+  </data>
+  <data name="Lbl_TipoDeUso" xml:space="preserve">
+    <value>Type of Use</value>
   </data>
   <data name="Lbl_TipoInfractor" xml:space="preserve">
     <value>Type offender</value>
   </data>
+  <data name="Lbl_Twitter" xml:space="preserve">
+    <value>Twitter</value>
+  </data>
   <data name="Lbl_Vehiculo" xml:space="preserve">
     <value>Car</value>
   </data>
-  <data name="Msg_GuardadoUsuarioNoFuePosible" xml:space="preserve">
-    <value>The saving of the user was not possible, it may already exist</value>
+  <data name="Lbl_Vigencia" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="Lbl_Youtube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="Lnk_Licenciatarios" xml:space="preserve">
+    <value>List of Licensees</value>
+  </data>
+  <data name="Msg_GuardadoLicenciatarioNoFuePosible" xml:space="preserve">
+    <value>The saving of the licensse was not possible, it may already exist</value>
   </data>
   <data name="Plh_CodigoIdioma" xml:space="preserve">
     <value>Code of Lenguage</value>
