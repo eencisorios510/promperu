@@ -81,7 +81,6 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Giro </label>
                                             </div>
                                             <div class="col-md-9">
-                                                @*<input name="ID_GIROS" class="form-control" id="txtID_GIROS" data-bind="value:ID_GIROS" />*@
                                                 <select class="form-control" name="ID_GIROS" data-bind="options:listGiros, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_GIROS',value:ID_GIROS,valueAllowUnset: true,optionsCaption:'SELECCIONE GIRO'">
                                                 </select>
                                             </div>
@@ -133,7 +132,8 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Ambito </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <input name="ID_AMBITOS" class="form-control" id="txtID_AMBITOS" data-bind="value:ID_AMBITOS" />
+                                                <select class="form-control" name="ID_AMBITOS" data-bind="options:$root.listAmbitos, optionsText:'name', optionsValue:'id',value:ID_AMBITOS,valueAllowUnset: true,optionsCaption:'SELECCIONE AMBITO'">
+                                                </select>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -190,8 +190,10 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Renovacion </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <select class="form-control" name="RENOVACION" data-bind="options:$root.listRenovados, optionsText:'name', optionsValue:'id',value:RENOVACION,valueAllowUnset: true,optionsCaption:'SELECCIONE RENOVADO'">
-                                                </select>
+                                                <div class="icheck-greensea col-md-2">
+                                                    <input type="checkbox" data-bind="checked:RENOVACION" class="radio" id="chkEMPIEZANOCHEA" />
+                                                    <label data-bind="attr:{for:'chkEMPIEZANOCHEA'}">Renovar</label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -208,7 +210,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Pais </label>
                                             </div>
                                             <div class="col-md-8">
-                                                @*<input name="ID_PAISES" class="form-control" id="txtID_PAISES" data-bind="value:ID_PAISES" />*@
+                                              
                                                 <select class="form-control" name="ID_PAISES" data-bind="options:listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',value:ID_PAISES,valueAllowUnset: true,optionsCaption:'SELECCIONE PAIS'">
                                                 </select>
                                             </div>
@@ -218,7 +220,7 @@
                                                 <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Departamento </label>                                    
                                             </div>
                                             <div class="col-md-8">
-                                                @*<input name="ID_DEPARTAMENTOS" class="form-control" id="txtID_DEPARTAMENTOS" data-bind="value:ID_DEPARTAMENTOS" />*@
+                                               
                                                 <select class="form-control" name="ID_DEPARTAMENTOS" data-bind="options:listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',value:ID_DEPARTAMENTOS,valueAllowUnset: true,optionsCaption:'SELECCIONE DEPARTAMENTO'">
                                                 </select>
                                             </div>
@@ -228,7 +230,7 @@
                                                 <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Provincia </label>
                                             </div>
                                             <div class="col-md-8">
-                                                @*<input name="ID_PROVINCIAS" class="form-control" id="txtID_PROVINCIAS" data-bind="value:ID_PROVINCIAS" />*@
+                                               
                                                 <select class="form-control" name="ID_PROVINCIAS" data-bind="options:listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',value:ID_PROVINCIAS,valueAllowUnset: true,optionsCaption:'SELECCIONE PROVINCIA'">
                                                 </select>
                                             </div>
@@ -462,9 +464,10 @@
                 { name: "Vigentes", id: "2" }
             ]);
 
-            self.listRenovados = ko.observableArray([
-                { name: "SI", id: "1" },
-                { name: "NO", id: "0" }
+            self.listAmbitos = ko.observableArray([
+                { name: "Nacional", id: "1" },
+                { name: "Internacional", id: "2" },
+                { name: "Nacional e Internacional", id: "3" }
             ]);
 
             self.saveLicenciatario = function () {
