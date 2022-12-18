@@ -115,11 +115,11 @@ namespace PromPeru.DataAccess
 						Instance.DAAgregarParametro("@NRO_DOCUMENTO", item.NRO_DOCUMENTO, SqlDbType.NVarChar, 40, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@MARCA_SOLICITADA", item.MARCA_SOLICITADA, SqlDbType.NVarChar, 200, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@APLICAR_EN", item.APLICAR_EN, SqlDbType.NVarChar, 500, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@VIGENCIA", item.VIGENCIA, SqlDbType.NVarChar, 8, ParameterDirection.Input);
+						Instance.DAAgregarParametro("@VIGENCIA", item.VIGENCIA_EDIT_BD, SqlDbType.NVarChar, 8, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@LICENCIA", item.LICENCIA, SqlDbType.NVarChar, 200, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@ANIO", item.ANIO, SqlDbType.NVarChar, 4, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@NRO_COMITE", item.NRO_COMITE, SqlDbType.NVarChar, 20, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@RENOVACION", item.RENOVACION.Value, SqlDbType.Bit, 1, ParameterDirection.Input);
+						Instance.DAAgregarParametro("@RENOVACION", item.RENOVACION, SqlDbType.Bit, 1, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@DOMICILIO", item.DOMICILIO, SqlDbType.NVarChar, 200, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@CODIGO_POSTAL1", item.CODIGO_POSTAL1, SqlDbType.NVarChar, 10, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@NRO_TELEFONO1", item.NRO_TELEFONO1, SqlDbType.NVarChar, 20, ParameterDirection.Input);

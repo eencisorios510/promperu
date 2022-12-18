@@ -141,7 +141,10 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Vigencia </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <input name="VIGENCIA" class="form-control" id="txtVIGENCIA" data-bind="value:VIGENCIA" />
+                                                <div class="input-group date">
+                                                    <input class="form-control input-sm date-picker" name="VIGENCIA_EDIT" data-bind="value:VIGENCIA_EDIT" id="txtVIGENCIA_EDIT" readonly>
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -425,6 +428,7 @@
             self.ANIO = item.ANIO ? ko.observable(item.ANIO) : ko.observable();
             self.NRO_COMITE = item.NRO_COMITE ? ko.observable(item.NRO_COMITE) : ko.observable();
             self.ID_CADUCADAS = item.ID_CADUCADAS ? ko.observable(item.ID_CADUCADAS) : ko.observable();
+
             self.RENOVACION = item.RENOVACION ? ko.observable(item.RENOVACION) : ko.observable();
             self.ID_PAISES = item.ID_PAISES ? ko.observable(item.ID_PAISES) : ko.observable();
             self.ID_DEPARTAMENTOS = item.ID_DEPARTAMENTOS ? ko.observable(item.ID_DEPARTAMENTOS) : ko.observable();
@@ -432,20 +436,23 @@
             self.DOMICILIO = item.DOMICILIO ? ko.observable(item.DOMICILIO) : ko.observable();
             self.CODIGO_POSTAL1 = item.CODIGO_POSTAL1 ? ko.observable(item.CODIGO_POSTAL1) : ko.observable();
             self.NRO_TELEFONO1 = item.NRO_TELEFONO1 ? ko.observable(item.NRO_TELEFONO1) : ko.observable();
-            self.CODIGO_POSTAL2 = item.CODIGO_POSTAL2 ? ko.observable(item.CODIGO_POSTAL2) : ko.observable();            
+            self.CODIGO_POSTAL2 = item.CODIGO_POSTAL2 ? ko.observable(item.CODIGO_POSTAL2) : ko.observable();
             self.NRO_TELEFONO2 = item.NRO_TELEFONO2 ? ko.observable(item.NRO_TELEFONO2) : ko.observable();
             self.EMAIL = item.EMAIL ? ko.observable(item.EMAIL) : ko.observable();
             self.PAGINA_WEB = item.PAGINA_WEB ? ko.observable(item.PAGINA_WEB) : ko.observable();
             self.RS_FACEBOOK = item.RS_FACEBOOK ? ko.observable(item.RS_FACEBOOK) : ko.observable();
             self.RS_TWITTER = item.RS_TWITTER ? ko.observable(item.RS_TWITTER) : ko.observable();
             self.RS_INSTAGRAM = item.RS_INSTAGRAM ? ko.observable(item.RS_INSTAGRAM) : ko.observable();
-            self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();            
-            self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();  
+            self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();
+            self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();
+            self.VIGENCIA_EDIT = item.VIGENCIA_EDIT ? ko.observable(item.VIGENCIA_G) : ko.observable();
+
+
             self.listDepartamentos = item.ListDepartamentos;
             self.listProvincias = item.ListProvincias;
             self.listPaises = item.ListPaises;
             self.listGiros = item.ListGiros;
-            
+
         };
 
         function ViewModelLicenciatario(model) {
@@ -527,56 +534,129 @@
 
        var vm = new ViewModelLicenciatario(@Html.HtmlConvertToJson(Model));
 
-        ko.applyBindings(vm, $('#licenciatarios')[0]);
+    ko.applyBindings(vm, $('#licenciatarios')[0]);
+
+            $('.date').datepicker({
+                language: '@Request.UserLanguages[0]',
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true,
+                format: 'yyyy-mm-dd',
+            });
 
         $("#form-valide-licenciatarios").validate({
             rules: {
-                "NOMBRES": {
+                "ID_GIROS": {
                     required: true
                 },
-                "APELLIDOS": {
+                "ID_TIPOUSOS": {
                     required: true
                 },
-                "EMAIL": {
+                "ID_AMBITOS": {
                     required: true
                 },
-                "CLAVE": {
+                "ID_CADUCADAS": {
                     required: true
                 },
-                "CONFIRCLAVE": {
-                    required: true,
-                    equalTo: "#txtClave",
-                },
-                "TIPO": {
+                "ID_PAISES": {
                     required: true
                 },
-                "ACTIVO": {
+                "ID_DEPARTAMENTOS": {
+                    required: true
+                },
+                "ID_PROVINCIAS": {
+                    required: true
+                },
+                "NRO_LICENCIA": {
+                    required: true
+                },
+                "NOMBRE_LICENCIATARIO": {
+                    required: true
+                },
+                "NRO_DOCUMENTO": {
+                    required: true
+                },
+                "MARCA_SOLICITADA": {
+                    required: true
+                },
+                "APLICAR_EN": {
+                    required: true
+                },
+                "VIGENCIA": {
+                    required: true
+                },
+                "LICENCIA": {
+                    required: true
+                },
+                "ANIO": {
+                    required: true
+                },
+                "NRO_COMITE": {
+                    required: true
+                },
+                "RENOVACION": {
+                    required: true
+                },
+                "DOMICILIO": {
                     required: true
                 }
             },
             messages: {
-                "NOMBRES": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_NombreRequerido"
+                "ID_GIROS": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_GiroRequerido"
                 },
-                "APELLIDOS": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ApellidoRequerido",
+                "ID_TIPOUSOS": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_TipoUsoRequerido"
                 },
-                "EMAIL": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_EmailRequerido"
+                "ID_AMBITOS": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_AmbitoRequerido"
                 },
-                "CLAVE": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ClaveRequerido",
+                "ID_CADUCADAS": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_CaducadaRequerido"
                 },
-                "CONFIRCLAVE": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ConfirmClaveRequerido",
-                    equalTo: '@Html.Raw(Administrativo.Licenciatarios.CrearEditar.Val_ClavesIguales)',
-
+                "ID_PAISES": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_PaisRequerido"
                 },
-                "TIPO": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_TipoRequerido",
+                "ID_DEPARTAMENTOS": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_DepartamentoRequerido"
                 },
-                "ACTIVO": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_EstadoRequerido",
+                "ID_PROVINCIAS": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ProvinciasRequerido"
+                },
+                "NRO_LICENCIA": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_LicenciaRequerido"
+                },
+                "NOMBRE_LICENCIATARIO": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_LicenciatarioRequerido"
+                },
+                "NRO_DOCUMENTO": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_NroDocumentoRequerido"
+                },
+                "MARCA_SOLICITADA": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_MarcaSolicitadaRequerido"
+                },
+                "APLICAR_EN": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_AplicaEnRequerido"
+                },
+                "VIGENCIA": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_VigenciaRequerido"
+                },
+                "LICENCIA": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_LicenciaRequerido"
+                },
+                "ANIO": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_AnioRequerido"
+                },
+                "NRO_COMITE": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_NroComiteRequerido"
+                },
+                "RENOVACION": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_RenovacionRequerido"
+                },
+                "DOMICILIO": {
+                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_DomicilioRequerido"
                 }
             }
         });

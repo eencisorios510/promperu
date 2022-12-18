@@ -35,6 +35,7 @@ namespace PromPeru.Entities
         public string DESC_CADUCAD { get; set; }
         public string DESC_RENOVACION { get; set; }
         public string DESC_PAIS { get; set; }
+        public string VIGENCIA_EDIT { get; set; }
         public ObservableCollection<Departamentos> ListDepartamentos { get; set; }
         public ObservableCollection<Provincias> ListProvincias { get; set; }
         public ObservableCollection<Paises> ListPaises{ get; set; }
@@ -55,6 +56,14 @@ namespace PromPeru.Entities
                 return Utils.Fec_User(VIGENCIA, Utils.Formato_Fecha.Guion);
             }
         }
+        public string VIGENCIA_EDIT_BD
+        {
+            get
+            {
+                return Utils.Fec_User(VIGENCIA_EDIT, Utils.Formato_Fecha.BaseDatos);
+            }
+        }
+        
         #endregion
 
         #region [ Propiedades ]

@@ -348,4 +348,55 @@
   <data name="Lnk_Licenciatarios" xml:space="preserve">
     <value>Lista de Licenciatarios</value>
   </data>
+  <data name="Val_AmbitoRequerido" xml:space="preserve">
+    <value>Ambito es requerido</value>
+  </data>
+  <data name="Val_AnioRequerido" xml:space="preserve">
+    <value>Año es requerido</value>
+  </data>
+  <data name="Val_AplicaEnRequerido" xml:space="preserve">
+    <value>Aplica En es requerido</value>
+  </data>
+  <data name="Val_CaducadaRequerido" xml:space="preserve">
+    <value>Caducada es requerido</value>
+  </data>
+  <data name="Val_DepartamentoRequerido" xml:space="preserve">
+    <value>Departamento es requerido</value>
+  </data>
+  <data name="Val_DomicilioRequerido" xml:space="preserve">
+    <value>Domicilio es requerido</value>
+  </data>
+  <data name="Val_GiroRequerido" xml:space="preserve">
+    <value>Giro es requerido</value>
+  </data>
+  <data name="Val_LicenciaRequerido" xml:space="preserve">
+    <value>Licencia es requerido</value>
+  </data>
+  <data name="Val_LicenciatarioRequerido" xml:space="preserve">
+    <value>Nombre Licenciatario es requerido</value>
+  </data>
+  <data name="Val_MarcaSolicitadaRequerido" xml:space="preserve">
+    <value>Marca Solicitada es requerido</value>
+  </data>
+  <data name="Val_NroComiteRequerido" xml:space="preserve">
+    <value>Nro Comite es requerido</value>
+  </data>
+  <data name="Val_NroDocumentoRequerido" xml:space="preserve">
+    <value>Nro Documento es requerido</value>
+  </data>
+  <data name="Val_PaisRequerido" xml:space="preserve">
+    <value>Pais es requerido</value>
+  </data>
+  <data name="Val_ProvinciasRequerido" xml:space="preserve">
+    <value>Provincia es requerido</value>
+  </data>
+  <data name="Val_RenovacionRequerido" xml:space="preserve">
+    <value>Renovacion es requerido</value>
+  </data>
+  <data name="Val_TipoUsoRequerido" xml:space="preserve">
+    <value>Tipo Uso es requerido</value>
+  </data>
+  <data name="Val_VigenciaRequerido" xml:space="preserve">
+    <value>Vigencia es requerido</value>
+  </data>
 </root>

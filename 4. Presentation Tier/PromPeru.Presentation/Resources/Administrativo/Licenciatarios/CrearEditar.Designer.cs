@@ -664,11 +664,47 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Ambito es requerido.
+        /// </summary>
+        public static string Val_AmbitoRequerido {
+            get {
+                return ResourceManager.GetString("Val_AmbitoRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Año es requerido.
+        /// </summary>
+        public static string Val_AnioRequerido {
+            get {
+                return ResourceManager.GetString("Val_AnioRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Apellido es requerido.
         /// </summary>
         public static string Val_ApellidoRequerido {
             get {
                 return ResourceManager.GetString("Val_ApellidoRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Aplica En es requerido.
+        /// </summary>
+        public static string Val_AplicaEnRequerido {
+            get {
+                return ResourceManager.GetString("Val_AplicaEnRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Caducada es requerido.
+        /// </summary>
+        public static string Val_CaducadaRequerido {
+            get {
+                return ResourceManager.GetString("Val_CaducadaRequerido", resourceCulture);
             }
         }
         
@@ -700,6 +736,24 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Departamento es requerido.
+        /// </summary>
+        public static string Val_DepartamentoRequerido {
+            get {
+                return ResourceManager.GetString("Val_DepartamentoRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Domicilio es requerido.
+        /// </summary>
+        public static string Val_DomicilioRequerido {
+            get {
+                return ResourceManager.GetString("Val_DomicilioRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Correo es requerido.
         /// </summary>
         public static string Val_EmailRequerido {
@@ -714,6 +768,42 @@ namespace Administrativo.Licenciatarios {
         public static string Val_EstadoRequerido {
             get {
                 return ResourceManager.GetString("Val_EstadoRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Giro es requerido.
+        /// </summary>
+        public static string Val_GiroRequerido {
+            get {
+                return ResourceManager.GetString("Val_GiroRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Licencia es requerido.
+        /// </summary>
+        public static string Val_LicenciaRequerido {
+            get {
+                return ResourceManager.GetString("Val_LicenciaRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nombre Licenciatario es requerido.
+        /// </summary>
+        public static string Val_LicenciatarioRequerido {
+            get {
+                return ResourceManager.GetString("Val_LicenciatarioRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Marca Solicitada es requerido.
+        /// </summary>
+        public static string Val_MarcaSolicitadaRequerido {
+            get {
+                return ResourceManager.GetString("Val_MarcaSolicitadaRequerido", resourceCulture);
             }
         }
         
@@ -745,11 +835,74 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Nro Comite es requerido.
+        /// </summary>
+        public static string Val_NroComiteRequerido {
+            get {
+                return ResourceManager.GetString("Val_NroComiteRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Nro Documento es requerido.
+        /// </summary>
+        public static string Val_NroDocumentoRequerido {
+            get {
+                return ResourceManager.GetString("Val_NroDocumentoRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Pais es requerido.
+        /// </summary>
+        public static string Val_PaisRequerido {
+            get {
+                return ResourceManager.GetString("Val_PaisRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Provincia es requerido.
+        /// </summary>
+        public static string Val_ProvinciasRequerido {
+            get {
+                return ResourceManager.GetString("Val_ProvinciasRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Renovacion es requerido.
+        /// </summary>
+        public static string Val_RenovacionRequerido {
+            get {
+                return ResourceManager.GetString("Val_RenovacionRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Tipo es requerido.
         /// </summary>
         public static string Val_TipoRequerido {
             get {
                 return ResourceManager.GetString("Val_TipoRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Tipo Uso es requerido.
+        /// </summary>
+        public static string Val_TipoUsoRequerido {
+            get {
+                return ResourceManager.GetString("Val_TipoUsoRequerido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Vigencia es requerido.
+        /// </summary>
+        public static string Val_VigenciaRequerido {
+            get {
+                return ResourceManager.GetString("Val_VigenciaRequerido", resourceCulture);
             }
         }
     }

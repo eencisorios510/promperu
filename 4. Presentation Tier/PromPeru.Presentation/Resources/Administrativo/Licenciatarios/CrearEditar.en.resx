@@ -318,8 +318,20 @@
   <data name="Rdo_Persona" xml:space="preserve">
     <value>Person</value>
   </data>
+  <data name="Val_AmbitoRequerido" xml:space="preserve">
+    <value>scope is required</value>
+  </data>
+  <data name="Val_AnioRequerido" xml:space="preserve">
+    <value>year is required</value>
+  </data>
   <data name="Val_ApellidoRequerido" xml:space="preserve">
     <value>Last Name is required</value>
+  </data>
+  <data name="Val_AplicaEnRequerido" xml:space="preserve">
+    <value>Apply In is required</value>
+  </data>
+  <data name="Val_CaducadaRequerido" xml:space="preserve">
+    <value>expired is required</value>
   </data>
   <data name="Val_ClaveRequerido" xml:space="preserve">
     <value>Password is required</value>
@@ -330,11 +342,29 @@
   <data name="Val_ConfirmClaveRequerido" xml:space="preserve">
     <value>Password Confirm is required</value>
   </data>
+  <data name="Val_DepartamentoRequerido" xml:space="preserve">
+    <value>department is required</value>
+  </data>
+  <data name="Val_DomicilioRequerido" xml:space="preserve">
+    <value>address is required</value>
+  </data>
   <data name="Val_EmailRequerido" xml:space="preserve">
     <value>Email is required</value>
   </data>
   <data name="Val_EstadoRequerido" xml:space="preserve">
     <value>State is required</value>
+  </data>
+  <data name="Val_GiroRequerido" xml:space="preserve">
+    <value>turn is required</value>
+  </data>
+  <data name="Val_LicenciaRequerido" xml:space="preserve">
+    <value>license is required</value>
+  </data>
+  <data name="Val_LicenciatarioRequerido" xml:space="preserve">
+    <value>Licensee name is required</value>
+  </data>
+  <data name="Val_MarcaSolicitadaRequerido" xml:space="preserve">
+    <value>Requested Mark is required</value>
   </data>
   <data name="Val_NombreCortoRequerido" xml:space="preserve">
     <value>Short Description is required</value>
@@ -345,7 +375,28 @@
   <data name="Val_NombreRequerido" xml:space="preserve">
     <value>Name is required</value>
   </data>
+  <data name="Val_NroComiteRequerido" xml:space="preserve">
+    <value>No. Committee is required</value>
+  </data>
+  <data name="Val_NroDocumentoRequerido" xml:space="preserve">
+    <value>Document No. is required</value>
+  </data>
+  <data name="Val_PaisRequerido" xml:space="preserve">
+    <value>Country is required</value>
+  </data>
+  <data name="Val_ProvinciasRequerido" xml:space="preserve">
+    <value>Province is required</value>
+  </data>
+  <data name="Val_RenovacionRequerido" xml:space="preserve">
+    <value>renewal is required</value>
+  </data>
   <data name="Val_TipoRequerido" xml:space="preserve">
     <value>Type is required</value>
+  </data>
+  <data name="Val_TipoUsoRequerido" xml:space="preserve">
+    <value>Type Use is required</value>
+  </data>
+  <data name="Val_VigenciaRequerido" xml:space="preserve">
+    <value>Validity is required</value>
   </data>
 </root>
