@@ -48,10 +48,6 @@
                                     @Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario
                                     <i data-bind="css:sort()=='2'?classOrder:''"></i>
                                 </th>
-                                @*<th data-bind="click:function(){order('3')}" class="text-center">
-                                    @Administrativo.Licenciatarios.Index.Tblh_NroDocumento
-                                    <i data-bind="css:sort()=='3'?classOrder:''"></i>
-                                </th>*@
                                 <th data-bind="click:function(){order('3')}" class="text-center">
                                     @Administrativo.Licenciatarios.Index.Tblh_Giro
                                     <i data-bind="css:sort()=='4'?classOrder:''"></i>
@@ -83,10 +79,9 @@
                             <tr>
                                 <td class="text-center" data-bind="text: NRO_LICENCIA"></td>
                                 <td class="text-center" data-bind="text: NOMBRE_LICENCIATARIO"></td>
-                                @*<td class="text-center" data-bind="text: NRO_DOCUMENTO"></td>*@
                                 <td class="text-center" data-bind="text: DESC_GIRO"></td>
                                 <td class="text-center" data-bind="text: DESC_TIPOUSO"></td>
-                                <td class="text-center" data-bind="text: VIGENCIA"></td>
+                                <td class="text-center" data-bind="text: VIGENCIA_G"></td>
                                 <td class="text-center" data-bind="text: DESC_PAIS"></td>
                                 <td class="text-center" data-bind="text: DESC_CADUCAD"></td>
                                 <td class="text-center" data-bind="text: DESC_RENOVACION"></td>
@@ -104,10 +99,20 @@
                             <tr>
                                 <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" data-bind="value: col1, valueUpdate:'afterkeydown'" /></th>
                                 <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
-                                @*<th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroDocumento" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>*@
                                 <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Giro" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>
                                 <th><select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col4,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" data-bind="value: col5, valueUpdate:'afterkeydown'" /></th>
+                                @*<th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" data-bind="value: col5, valueUpdate:'afterkeydown'" /></th>*@
+                                <th>
+                                    <div class="input-group">
+                                        <input class="form-control input-sm date" readonly="readonly" data-bind="value:col5, valueUpdate:'afterkeydown'" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
+                                        <span class="input-group-addon">
+                                            <i class="icon-append fa fa-calendar"></i>
+                                        </span>
+                                        <span class="input-group-addon">
+                                            <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearVigencia()}"></a>
+                                        </span>
+                                    </div>
+                                </th>
                                 <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Pais" data-bind="value: col6, valueUpdate:'afterkeydown'" /></th>
                                 <th><select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id', value:col7,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
                                 <th><select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id', value:col8,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
@@ -165,10 +170,14 @@
                 { name: "Servicio", id: "4" }
             ]);
 
+            vm.clearVigencia = function () {
+                vm.col5('');
+            };
+
             vm.listCaducadas = ko.observableArray([
                 { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
                 { name: "No Vigentes", id: "1" },
-                { name: "Vigentes", id: "2" }         
+                { name: "Vigentes", id: "2" }
             ]);
 
             vm.listRenovados = ko.observableArray([
@@ -238,6 +247,15 @@
 
             ko.applyBindings(vm);
 
+            $('.date').datepicker({
+                language: '@Request.UserLanguages[0]',
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true,
+                format: 'yyyy-mm-dd',
+            });
         });
 
 </script>

@@ -70,7 +70,7 @@ namespace PromPeru.BusinessLogic
 		{
 			try
 			{
-				return this.Repository.Save(ref item);
+				return this.Repository.Delete(ref item);
 			}
 			catch (Exception ex)
 			{ throw ex; }

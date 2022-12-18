@@ -19,12 +19,11 @@ namespace PromPeru.Entities
         public string COL1 { get; set; }
         public string COL2 { get; set; }
         public string COL3 { get; set; }
-        public string COL4 { get; set; }
-        public int COL5 { get; set; }
+        public int COL4 { get; set; }
+        public string COL5 { get; set; }
         public string COL6 { get; set; }
-        public string COL7 { get; set; }
+        public int COL7 { get; set; }
         public int COL8 { get; set; }
-        public int COL9 { get; set; }
         public string ID_LICENCIATARIOS_E
         {
             get { return Utils.Encrypt(ID_LICENCIATARIOS); }
@@ -40,6 +39,22 @@ namespace PromPeru.Entities
         public ObservableCollection<Provincias> ListProvincias { get; set; }
         public ObservableCollection<Paises> ListPaises{ get; set; }
         public ObservableCollection<Giros> ListGiros { get; set; }
+
+        public string COL5_BD
+        {
+            get
+            {
+                return Utils.Fec_User(COL5, Utils.Formato_Fecha.BaseDatos);
+            }
+        }
+
+        public string VIGENCIA_G
+        {
+            get
+            {
+                return Utils.Fec_User(VIGENCIA, Utils.Formato_Fecha.Guion);
+            }
+        }
         #endregion
 
         #region [ Propiedades ]
