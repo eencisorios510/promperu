@@ -67,10 +67,10 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
         public ActionResult SaveLicenciatario(Licenciatarios model)
         {
             model.USUARIO = Session["ID_USUARIOS"].ToString();
-            //if (model.RENOVACION == null)
-            //{
-            //    model.RENOVACION = false;
-            //}
+            if (model.RENOVACION == null)
+            {
+                model.RENOVACION = false;
+            }
             model.Instance = model.ID_LICENCIATARIOS > 0 ? InstanceEntity.Modify : InstanceEntity.New;
             bool result = proxy.SaveLicenciatario(ref model);
             return Json(result, JsonRequestBehavior.AllowGet);
