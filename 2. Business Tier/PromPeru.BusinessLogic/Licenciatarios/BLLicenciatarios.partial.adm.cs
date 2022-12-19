@@ -20,6 +20,15 @@ namespace PromPeru.BusinessLogic
             catch (Exception ex)
             { throw ex; }
         }
+        public ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm(Licenciatarios item)
+        {
+            try
+            {
+                return this.Repository.GetListLicenciatariosAll_Adm(item);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

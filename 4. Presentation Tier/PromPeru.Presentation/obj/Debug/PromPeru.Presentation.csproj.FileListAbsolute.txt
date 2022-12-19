@@ -135,3 +135,8 @@ D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromP
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.Index.resources
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.CrearEditar.en.resources
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.Index.en.resources
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\bin\NPOI.dll
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\bin\NPOI.OOXML.dll
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\bin\ICSharpCode.SharpZipLib.dll
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\bin\NPOI.OpenXmlFormats.dll
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\bin\NPOI.OpenXml4Net.dll

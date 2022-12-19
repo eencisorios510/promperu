@@ -1,7 +1,10 @@
-﻿using PromPeru.Entities;
+﻿using Newtonsoft.Json;
+using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
+using PromPeru.Presentation.helpers.Excel;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Configuration;
 using System.IO;
 using System.Web;
@@ -39,9 +42,49 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
         }
         public ActionResult GetListLicenciatarios(Licenciatarios model)
         {
+            var listLicenciatariosAll = proxy.GetListLicenciatariosAll_Adm(model);
+
+            Session["LISTEXPORT1"] = listLicenciatariosAll;
+
             return Json(new { data = proxy.GetListLicenciatarios_Adm(ref model), model.COUNT }, JsonRequestBehavior.AllowGet);
         }
 
+
+        [HttpGet]
+        public FileResult ExportarGridLicenciatarios()
+        {
+       
+            MemoryStream resultado = null;
+            try
+            {
+                resultado = this.ExportarGridLicenciatariosMemory();
+                return File(resultado.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Licenciatarios" + DateTime.Now.ToShortDateString() + ".xlsx");
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+        public MemoryStream ExportarGridLicenciatariosMemory()
+        {
+            try
+            {
+                MemoryStream exportacion = null;
+
+                var resultado = Session["LISTEXPORT1"] as ObservableCollection<Licenciatarios>;
+
+                exportacion = ExportacionExcel.Exportar(resultado);
+
+                return exportacion;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+
+        }
         public ActionResult CrearEditar(string ID_LICENCIATARIOS)
         {
             var model = new Licenciatarios();

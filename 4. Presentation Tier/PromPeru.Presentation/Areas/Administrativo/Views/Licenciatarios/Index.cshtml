@@ -20,7 +20,7 @@
                     <strong>
                         @Administrativo.Licenciatarios.Index.Lbl_ProgramaLicenciatarios
                         <a class="btn btn-danger" data-bind="click:$root.newLicenciatario">@Administrativo.Licenciatarios.Index.Lbl_AnadirLicenciatarios</a>
-                        <a class="btn btn-danger btn-lg pull-right" data-bind="click:$root.toExport"><i class="fa fa-download"></i>&nbsp;@Administrativo.Licenciatarios.Index.Lbl_Exportar</a>
+                        <a class="btn btn-danger btn-lg pull-right" data-bind="attr:{href: '@Url.Action("ExportarGridLicenciatarios","Licenciatarios", new { Area = "Administrativo" })'}"><i class="fa fa-download"></i>&nbsp;@Administrativo.Licenciatarios.Index.Lbl_Exportar</a>
                     </strong>
                 </h2>
             </div>
@@ -101,7 +101,6 @@
                                 <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
                                 <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Giro" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>
                                 <th><select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col4,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
-                                @*<th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" data-bind="value: col5, valueUpdate:'afterkeydown'" /></th>*@
                                 <th>
                                     <div class="input-group">
                                         <input class="form-control input-sm date" readonly="readonly" data-bind="value:col5, valueUpdate:'afterkeydown'" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />

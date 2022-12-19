@@ -12,6 +12,7 @@ namespace PromPeru.DataAccess
 	{
         #region [ Consultas ]
         ObservableCollection<Licenciatarios> GetListLicenciatarios_Adm(ref Licenciatarios item);
+        ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm( Licenciatarios item);
         #endregion
 
         #region [ Metodos ]

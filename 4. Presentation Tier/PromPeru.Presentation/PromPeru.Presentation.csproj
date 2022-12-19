@@ -95,6 +95,12 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\packages\Newtonsoft.Json.12.0.3\lib\net20\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="NPOI">
+      <HintPath>..\..\packages\Npoi\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML">
+      <HintPath>..\..\packages\Npoi\NPOI.OOXML.dll</HintPath>
+    </Reference>
     <Reference Include="Owin">
       <HintPath>..\..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
     </Reference>
@@ -217,6 +223,19 @@
     </Compile>
     <Compile Include="helpers\Constants.cs" />
     <Compile Include="helpers\AuthorizeUserFilterAttribute.cs" />
+    <Compile Include="helpers\Excel\AtributosExportacionExcel.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleCabecera.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleCentro.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleDecimal.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleDerecha.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleFecha.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleIDMovimiento.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleIzquierda.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\CellStylePersonalizado.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\FabricaEstilos.cs" />
+    <Compile Include="helpers\Excel\CellStyleFactory\IEstilo.cs" />
+    <Compile Include="helpers\Excel\ExportacionExcel.cs" />
+    <Compile Include="helpers\Excel\ModelExportLicenciatarios.cs" />
     <Compile Include="helpers\MemoryPostedFile .cs" />
     <Compile Include="helpers\SessionFilterAttribute.cs" />
     <Compile Include="helpers\ErrorFilterAttribute.cs" />
@@ -1443,6 +1462,8 @@
     <Content Include="Scripts\custom-print.js" />
     <Content Include="Scripts\excel-export.js" />
     <Content Include="Scripts\global-configs.js" />
+    <None Include="Scripts\jquery-2.1.1.intellisense.js" />
+    <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />
     <Content Include="Scripts\jquery-3.1.1.min.js" />
     <Content Include="Scripts\jquery.base64.js" />
@@ -1451,6 +1472,7 @@
     <Content Include="Scripts\knockout.mapping.min.js" />
     <Content Include="Scripts\lazyload.js" />
     <Content Include="Scripts\lazyloading.js" />
+    <Content Include="Scripts\nugetexample.js" />
     <Content Include="Scripts\plugins\blueimp\jquery.blueimp-gallery.min.js" />
     <Content Include="Scripts\plugins\bootstrap-markdown\bootstrap-markdown.js" />
     <Content Include="Scripts\plugins\bootstrap-markdown\markdown.js" />
@@ -1887,6 +1909,7 @@
     <Content Include="Views\Error\Error403.cshtml" />
     <Content Include="Views\Login\LogOff.cshtml" />
     <Content Include="Views\Shared\_NoCoincidenciasBusqueda.cshtml" />
+    <Content Include="Scripts\jquery-2.1.1.min.map" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
