@@ -133,8 +133,10 @@ namespace PromPeru.DataAccess
 						Instance.DAAgregarParametro("@RS_YOUTUBE", item.RS_YOUTUBE, SqlDbType.NVarChar, 100, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@RS_LINKEDIN", item.RS_LINKEDIN, SqlDbType.NVarChar, 100, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@USUARIO", item.USUARIO, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                        Instance.DAAgregarParametro("@ARCHIVO_LOGO", item.ARCHIVO_LOGO, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                        
 
-					}
+                    }
 
 					if (Instance.DAExecuteNonQuery() > 0)
 					{

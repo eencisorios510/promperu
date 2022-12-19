@@ -51,6 +51,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Archivos\Archivos.cs" />
+    <Compile Include="Archivos\Archivos.partial.cs" />
     <Compile Include="Context\ErrorDetail.cs" />
     <Compile Include="Context\InstanceEntity.cs" />
     <Compile Include="Context\Utils.cs" />

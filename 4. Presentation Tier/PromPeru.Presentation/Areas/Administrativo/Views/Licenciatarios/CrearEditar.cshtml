@@ -32,7 +32,7 @@
                             @Administrativo.Licenciatarios.CrearEditar.Lbl_CodigoLicenciatario
                             &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
                             <Lbl>
-                               <span data-bind="text:ID_LICENCIATARIOS == 0?'':ID_LICENCIATARIOS"></span>
+                                <span data-bind="text:ID_LICENCIATARIOS == 0?'':ID_LICENCIATARIOS"></span>
                             </Lbl>
                         </h2>
                     </div>
@@ -213,17 +213,17 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Pais </label>
                                             </div>
                                             <div class="col-md-8">
-                                              
+
                                                 <select class="form-control" name="ID_PAISES" data-bind="options:listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',value:ID_PAISES,valueAllowUnset: true,optionsCaption:'SELECCIONE PAIS'">
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="col-md-4">
-                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Departamento </label>                                    
+                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Departamento </label>
                                             </div>
                                             <div class="col-md-8">
-                                               
+
                                                 <select class="form-control" name="ID_DEPARTAMENTOS" data-bind="options:listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',value:ID_DEPARTAMENTOS,valueAllowUnset: true,optionsCaption:'SELECCIONE DEPARTAMENTO'">
                                                 </select>
                                             </div>
@@ -233,7 +233,7 @@
                                                 <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Provincia </label>
                                             </div>
                                             <div class="col-md-8">
-                                               
+
                                                 <select class="form-control" name="ID_PROVINCIAS" data-bind="options:listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',value:ID_PROVINCIAS,valueAllowUnset: true,optionsCaption:'SELECCIONE PROVINCIA'">
                                                 </select>
                                             </div>
@@ -371,7 +371,27 @@
                                     </div>
                                 </div>
                             </fieldset>
-
+                            <br />
+                            <br />
+                            <div class="form-group">
+                                <div class="col-md-2">
+                                    <p><strong>Logo</strong></p>
+                                    <label class="label label-danger" style="text-align:center"><span id="txtExtensiones">.PNG(Fondo Transparente)</span></label>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="dropzone" id="dropzoneForm">
+                                        <div class="fallback">
+                                            <input type="file" id="fileDoc" name="file" />
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="ARCHIVO" id="hdArchivo" />
+                                </div>
+                                <div class="col-md-6" data-bind="if: (ID_LICENCIATARIOS() != 0)">
+                                    <a data-bind="attr:{href: '@Url.Action("DownLoadFile_Logo","Home", new { Area = "Administrativo" })?doc=' + ARCHIVO_LOGO()}">
+                                        <i class="fa fa-download"></i>
+                                    </a>
+                                </div>
+                            </div>
 
 
                             <br />
@@ -401,6 +421,7 @@
     @Styles.Render("~/plugins/dataPickerStyles")
     @Styles.Render("~/plugins/clockpickerSecondStyles")
     @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+    @Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
 }
 
 @section Scripts {
@@ -409,9 +430,10 @@
     @Scripts.Render("~/plugins/dataPicker")
     @Scripts.Render("~/plugins/clockpickerSecond")
     @Scripts.Render("~/plugins/validate")
+    @Scripts.Render("~/plugins/dropZone")
 
 <script>
-
+    Dropzone.autoDiscover = false;
         function Licenciatario(item) {
             var self = this;
             self.ID_LICENCIATARIOS = item.ID_LICENCIATARIOS ? ko.observable(item.ID_LICENCIATARIOS) : ko.observable(0);
@@ -446,7 +468,8 @@
             self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();
             self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();
             self.VIGENCIA_EDIT = item.VIGENCIA_EDIT ? ko.observable(item.VIGENCIA_G) : ko.observable();
-
+            self.ARCHIVO_LOGO = item.ARCHIVO_LOGO ? ko.observable(item.ARCHIVO_LOGO) : ko.observable();
+            
 
             self.listDepartamentos = item.ListDepartamentos;
             self.listProvincias = item.ListProvincias;
@@ -546,6 +569,46 @@
                 autoclose: true,
                 format: 'yyyy-mm-dd',
             });
+
+        var uploadFiles = $("div#dropzoneForm").dropzone({
+            url: '@Url.Content("~/helpers/UploadFiles.ashx?")',
+            paramName: "file,-1",
+            maxFilesize: @System.Configuration.ConfigurationManager.AppSettings["Dropzone_MaxFileSize_MB"],
+            maxFiles: 1,
+            uploadMultiple: false,
+            addRemoveLinks: true,
+            removedfile: function (file) {
+                file.previewElement.parentNode.removeChild(file.previewElement)
+                if (file.status == 'success') {
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("RemoveFiles", "Home", new { Area = "Administrativo" })',
+                        data: { id: "-1" }
+                    });
+                    $('#hdArchivo').val('');
+                    $('#hdArchivo').valid();
+                }
+            },
+            dictRemoveFile: "@General.Dropzone.Msg_Eliminar",
+            dictFileTooBig: "@Html.Raw(General.Dropzone.Msg_TamañoArchivo)",
+            maxfilesexceeded: function (file) {
+                this.removeAllFiles();
+                this.addFile(file);
+            },
+            accept: function (file, done) {
+                if ($('#txtExtensiones').text().toLowerCase().search(file.name.toLowerCase().trim().split('.').pop()) > 0) {
+                    if (file.name.length > 45) {
+                        done("@General.Dropzone.Msg_ExedeCaracteresNombreArchivo");
+                    } else {
+                        $('#hdArchivo').val(file.name);
+                        $('#hdArchivo').valid();
+                        done();
+                    }
+                }
+                else { done("@General.Dropzone.Msg_ExtencionNoPermitida"); }
+            },
+            dictDefaultMessage: "<strong>@General.Dropzone.Msg_SubirArchivosAqui</strong></br>"
+        });
 
         $("#form-valide-licenciatarios").validate({
             rules: {

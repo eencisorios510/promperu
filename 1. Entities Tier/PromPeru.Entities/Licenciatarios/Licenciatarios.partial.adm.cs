@@ -63,6 +63,7 @@ namespace PromPeru.Entities
                 return Utils.Fec_User(VIGENCIA_EDIT, Utils.Formato_Fecha.BaseDatos);
             }
         }
+        public string ARCHIVO_LOGO { get; set; }
         
         #endregion
 

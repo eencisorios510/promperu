@@ -88,7 +88,7 @@ namespace General {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Suelta los archivos aquí o haz clic para subirlos.
+        ///   Busca una cadena traducida similar a Suelta el archivo(s) aquí o haz clic para subirlos.
         /// </summary>
         public static string Msg_SubirArchivosAqui {
             get {

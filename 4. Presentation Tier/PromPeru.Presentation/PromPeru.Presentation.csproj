@@ -205,6 +205,7 @@
     <Compile Include="Areas\Administrativo\Controllers\DashBoardController.cs" />
     <Compile Include="Areas\Administrativo\AdministrativoAreaRegistration.cs" />
     <Compile Include="Areas\Administrativo\Controllers\ErrorController.cs" />
+    <Compile Include="Areas\Administrativo\Controllers\HomeController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\LicenciatariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\UsuariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\IdiomasController.cs" />
@@ -216,6 +217,7 @@
     </Compile>
     <Compile Include="helpers\Constants.cs" />
     <Compile Include="helpers\AuthorizeUserFilterAttribute.cs" />
+    <Compile Include="helpers\MemoryPostedFile .cs" />
     <Compile Include="helpers\SessionFilterAttribute.cs" />
     <Compile Include="helpers\ErrorFilterAttribute.cs" />
     <Compile Include="helpers\Helpers.cs" />
@@ -224,6 +226,9 @@
     <Compile Include="helpers\SendNotification.cs" />
     <Compile Include="helpers\SOAP.cs" />
     <Compile Include="helpers\StreamExtensions.cs" />
+    <Compile Include="helpers\UploadFiles.ashx.cs">
+      <DependentUpon>UploadFiles.ashx</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -1827,6 +1832,7 @@
     <Content Include="Areas\Administrativo\Views\Usuarios\Index.cshtml" />
     <Content Include="Areas\Administrativo\Views\Licenciatarios\CrearEditar.cshtml" />
     <Content Include="Areas\Administrativo\Views\Licenciatarios\Index.cshtml" />
+    <Content Include="helpers\UploadFiles.ashx" />
     <None Include="Properties\PublishProfiles\buses.pubxml" />
     <None Include="Properties\PublishProfiles\ultimodisputa.pubxml" />
     <None Include="Properties\PublishProfiles\correo6.pubxml" />
@@ -1887,6 +1893,7 @@
     <Folder Include="Areas\Landing\" />
     <Folder Include="Models\" />
     <Folder Include="Resources\Landing\" />
+    <Folder Include="Upload\" />
     <Folder Include="Views\Default\" />
   </ItemGroup>
   <ItemGroup>

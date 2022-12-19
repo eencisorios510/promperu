@@ -130,6 +130,6 @@
     <value>File extension is not allowed </value>
   </data>
   <data name="Msg_SubirArchivosAqui" xml:space="preserve">
-    <value>Drop files here or click to upload</value>
+    <value>Drop file(s) here or click to upload</value>
   </data>
 </root>
