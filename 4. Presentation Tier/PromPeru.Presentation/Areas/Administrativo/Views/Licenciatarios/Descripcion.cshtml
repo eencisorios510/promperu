@@ -1,0 +1,509 @@
+﻿@model PromPeru.Entities.LicenciatariosIdiomas
+
+@{
+    ViewBag.Title = "Detalle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <ul class="breadcrumb_links">
+            <li><a href="#"><i class="fa fa-home"></i></a></li>
+            <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+            <li><a href="@Url.Action("Index", "Licenciatarios", new { Area = "Administrativo" })">@Administrativo.Licenciatarios.Index.Lbl_ListadoLicenciatarios</a></li>
+            <li class="active">
+                <div>
+                    <span>@Administrativo.Licenciatarios.Descripcion.Lbl_AdministrarDescripcion </span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeIn" id="index">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h2>
+                        @Administrativo.Licenciatarios.CrearEditar.Lbl_CodigoLicenciatario
+                        &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
+                        <Lbl>
+                            <span data-bind="text:ID_LICENCIATARIOS"></span>
+                        </Lbl>
+                    </h2>
+                </div>
+            </div>
+            <div class="panel-body" data-bind="with:CheckList">
+                <fieldset>
+                    <legend>Registro Descripcion</legend>
+                    <div class="callout callout-info">
+                        <h4>@Html.Raw(@Administrativo.General.Tabla.Lbl_Informacion)</h4>
+                        <p>@Html.Raw(@Administrativo.General.Tabla.Msg_InformacionObligatoria)</p>
+                    </div>
+                    <form class="form-horizontal" id="form-valide-licenciatarios" name="form-valide-licenciatarios">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-md-6">
+                                        <label>* @Administrativo.Licenciatarios.Descripcion.Lbl_Idioma </label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select class="form-control" name="ID_IDIOMAS" data-bind="options:listIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-2">
+                                        <label>* @Administrativo.Licenciatarios.Descripcion.Lbl_Descripcion </label>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <textarea name="DESCRIPCION" id="DESCRIPCION" data-bind="value:DESCRIPCION" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br />
+                        <br />
+                        <div class="form-group">
+                            <div class="col-md-4 col-md-offset-5">
+                                <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.saveLicenciatario">
+                                    <i class="fa fa-floppy-o"></i>&nbsp;&nbsp;@Administrativo.Licenciatarios.CrearEditar.Btn_Guardar
+                                </button>
+                                <button class="btn btn-danger" data-bind="click:$root.returnIndex">
+                                    <i class="fa fa-times"></i>&nbsp;&nbsp;@Administrativo.Licenciatarios.CrearEditar.Btn_Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </fieldset>
+
+                <fieldset>
+                    <legend>
+                        @Mandante.Check.Detalle.Lnk_DetalleCheckList
+                        <span class="pull-right">
+                            <a class="btn btn-primary" data-bind="click:$root.addCheckListDetail"><i class="fa fa-plus"></i>&nbsp; @Mandante.Check.Detalle.Btn_Agregar</a>
+                        </span>
+                    </legend>
+                    <div class="col-md-12" style="overflow-x: auto;">
+                        <table id="itemTable" style="width: 100%" class="table table-responsive table-striped dataTable">
+                            <thead>
+                                <tr>
+                                    <th class="text-center" style="display:none;">@Mandante.Check.Detalle.Tblh_Item</th>
+                                    <th class="text-center" style="display:none;">@Mandante.Check.Detalle.Tblh_Item</th>
+                                    <th class="text-center" style="display:none;">@Mandante.Check.Detalle.Tblh_Item</th>
+                                    <th class="text-center">@Mandante.Check.Detalle.Tblh_Item</th>
+                                    <th class="text-center">@Mandante.Check.Detalle.Tblh_Descripcion</th>
+                                    <th class="text-center">@Mandante.Check.Detalle.Tblh_Grupo</th>
+                                    <th class="text-center">@Mandante.Check.Detalle.Tblh_Orden</th>
+                                    <th class="text-center">@Mandante.Check.Detalle.Tblh_Check_Editar</th>
+                                    <th class="text-center">@Mandante.Check.Detalle.Tblh_Check_Eliminar</th>
+
+                                </tr>
+                            </thead>
+                            <tbody data-bind="foreach:ListCheckDetail">
+                                <tr>
+                                    <td class="text-center" data-bind="text:ID_CHECK" style="display:none;"></td>
+                                    <td class="text-center" data-bind="text:ID_TIPO" style="display:none;"></td>
+                                    <td class="text-center" data-bind="text:ID_CHECKDET" style="display:none;"></td>
+                                    <td class="text-center" data-bind="text:NOMBRE"></td>
+                                    <td class="text-center" data-bind="text:DESCRIPCION"></td>
+                                    <td class="text-center" data-bind="text:NOM_GRUPO"></td>
+                                    <td class="text-center" data-bind="text:ORDEN"></td>
+                                    <td class="text-center">
+                                        <button type="button" data-bind="click:$root.editCheckListDetail" class="btn btn-info btn-sm"><i class='fa fa-pencil'></i>&nbsp;&nbsp;@Mandante.Check.Detalle.Tblb_Check_Btn_Editar</button>
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" data-bind="click:$root.delCheckListDetail" class="btn btn-danger btn-sm"><i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Mandante.Check.Detalle.Tblb_Check_Btn_Eliminar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="add-new-checklist-detail" class="modal inmodal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" style="min-width:1300px;min-height:1000px">
+        <div class="modal-content">
+            <form class="form-horizontal" id="form-checklist-detalle">
+                <div class="modal-header modal-header-primary">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <label data-bind="ESTADO"></label>
+                    <div data-bind="if:$root.ESTADO">
+                        <h4 class="modal-title">@Mandante.Check.Detalle.Lbl_NuevoItem</h4>
+                    </div>
+                    <div data-bind="ifnot:$root.ESTADO">
+                        <h4 class="modal-title">@Mandante.Check.Detalle.Tblh_Check_Editar</h4>
+                    </div>
+                </div>
+                <div class="modal-body" data-bind="with:newCheckListDetail">
+                    <div class="callout callout-info">
+                        <h4>@Mandante.Check.Detalle.Mdl_Item_Lbl_Informacion</h4>
+                        <p>@Mandante.Check.Detalle.Mdl_Item_Msg_CamposAsterisco</p>
+                    </div>
+
+                    <div class="form-group">
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_Item</strong></p>
+                        <div class="col-md-4">
+                            <input name="ITEM" data-bind="value:NOMBRE,valueUpdate:'afterkeydown'" style="text-transform:uppercase" class="form-control" placeholder="@Mandante.Check.Detalle.Mdl_Item_Lbl_Item" />
+                        </div>
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_Descripcion</strong></p>
+                        <div class="col-md-4">
+                            <input name="ITEMDESC" data-bind="value:DESCRIPCION,valueUpdate:'afterkeydown'" style="text-transform:uppercase" class="form-control" placeholder="@Mandante.Check.Detalle.Mdl_Item_Lbl_Descripcion" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_ReqFoto</strong></p>
+                        <div class="col-md-4">
+                            <div class="radio icheck-greensea col-md-3">
+                                <input type="radio" data-bind="value:'SI',checked:REQFOTO" name="REQFOTO" id="REQFOTO_SI" />
+                                <label for="REQFOTO_SI">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_Si</label>
+                            </div>
+                            <div class="radio icheck-greensea col-md-4">
+                                <input type="radio" data-bind="value:'NO',checked:REQFOTO" name="REQFOTO" id="REQFOTO_NO" />
+                                <label for="REQFOTO_NO">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_No</label>
+                            </div>
+                        </div>
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_ReqCodBarra</strong></p>
+                        <div class="col-md-4">
+                            <div class="radio icheck-greensea col-md-3">
+                                <input type="radio" data-bind="value:'SI',checked:REQCODBARRA" name="REQCODBARRA" id="REQCODBARRA_SI" />
+                                <label for="REQCODBARRA_SI">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_Si</label>
+                            </div>
+                            <div class="radio icheck-greensea col-md-4">
+                                <input type="radio" data-bind="value:'NO',checked:REQCODBARRA" name="REQCODBARRA" id="REQCODBARRA_NO" />
+                                <label for="REQCODBARRA_NO">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_ReqDocumento</strong></p>
+                        <div class="col-md-4">
+                            <div class="radio icheck-greensea col-md-3">
+                                <input type="radio" data-bind="value:'SI',checked:REQDOCUMENTO" name="REQDOCUMENTO" id="REQDOCUMENTO_SI" />
+                                <label for="REQDOCUMENTO_SI">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_Si</label>
+                            </div>
+                            <div class="radio icheck-greensea col-md-4">
+                                <input type="radio" data-bind="value:'NO',checked:REQDOCUMENTO" name="REQDOCUMENTO" id="REQDOCUMENTO_NO" />
+                                <label for="REQDOCUMENTO_NO">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_No</label>
+                            </div>
+                        </div>
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_ReqVideo</strong></p>
+                        <div class="col-md-4">
+                            <div class="radio icheck-greensea col-md-3">
+                                <input type="radio" data-bind="value:'SI',checked:REQVIDEO" name="REQVIDEO" id="REQVIDEO_SI" />
+                                <label for="REQVIDEO_SI">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_Si</label>
+                            </div>
+                            <div class="radio icheck-greensea col-md-4">
+                                <input type="radio" data-bind="value:'NO',checked:REQVIDEO" name="REQVIDEO" id="REQVIDEO_NO" />
+                                <label for="REQVIDEO_NO">&nbsp; &nbsp;@Mandante.Check.Detalle.Chk_No</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_Orden</strong></p>
+                        <div class="col-md-4">
+                            <select name="ORDEN" class="form-control"
+                                    data-bind="options:$root.listOrden,optionsText:'name',optionsValue:'id',value:ORDEN">
+                            </select>
+                        </div>
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_Grupo</strong></p>
+                        <div class="col-md-4">
+                            <select name="NOM_GRUPO" class="form-control"
+                                    data-bind="options:$root.ListCheckGroup,optionsText:'NOMBRE',optionsValue:'ID_CHECKGROUP',value:ID_CHECKGROUP,optionsCaption:'@Mandante.Check.Detalle.Opt_SeleccioneGrupo'">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_Opcion</strong></p>
+                        <div class="col-md-4">
+                            <select name="TIPO" class="form-control" id="TIPOCD"
+                                    data-bind="options:$root.listTipoNew,optionsText:'name',optionsValue:'id',value:TIPO">
+                            </select>
+                        </div>
+                        <div id="VALTIPO" data-bind="visible:$root.TIPOEST">
+                            <p class="col-md-2"><strong>* @Mandante.Check.Detalle.Mdl_Item_Lbl_Opciones</strong></p>
+                            <div class="col-md-4">
+                                <input name="VALORMULT" data-bind="value:VALORMULT,valueUpdate:'afterkeydown'" style="text-transform:uppercase" class="form-control" placeholder="@Mandante.Check.Detalle.Mdl_Item_Lbl_Opciones" s/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" >
+                    <div class="text-center">
+                        <button type="button" class="btn btn-success" data-bind="click:($root.ESTADO()?$root.addCheckListDetailConfirmed:editCheckListDetailConfirmed)"><i class="fa fa-floppy-o"></i>&nbsp; @Mandante.Pases.DatosPase.Mdl_Funcionario_Btn_Guardar</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal"><i class="fa fa-times"></i>&nbsp; @Mandante.Pases.DatosPase.Mdl_Funcionario_Btn_Cancelar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/lazyloading")
+    @Scripts.Render("~/plugins/sweetAlert")
+
+<script>
+
+    function CheckListDetail(data) {
+        var self = this;
+        self.ID_CHECK = data ? ko.observable(data.ID_CHECK) : ko.observable();
+        self.ID_TIPO = data ? ko.observable(data.ID_TIPO) : ko.observable();
+        self.ID_CHECKDET = data ? ko.observable(data.ID_CHECKDET) : ko.observable();
+        self.NOMBRE = data ? ko.observable(data.NOMBRE) : ko.observable();
+        self.DESCRIPCION = data ? ko.observable(data.DESCRIPCION) : ko.observable();
+        self.ORDEN = data ? ko.observable(data.ORDEN) : ko.observable();
+        self.NOMBRECHK = data ? ko.observable(data.NOMBRECHK) : ko.observable();
+        self.TIPOCHK = data ? ko.observable(data.TIPOCHK) : ko.observable();
+        self.TIPO = data ? ko.observable(data.TIPO) : ko.observable();
+        self.ID_CHECKGROUP = data ? ko.observable(data.ID_CHECKGROUP) : ko.observable();
+        self.NOM_GRUPO = data ? ko.observable(data.NOM_GRUPO) : ko.observable();
+        self.COUNT = data ? ko.observable(data.COUNT) : ko.observable();
+        self.REQFOTO = data ? ko.observable(data.REQFOTO) : ko.observable('NO');
+        self.REQCODBARRA = data ? ko.observable(data.REQCODBARRA) : ko.observable('NO');
+        self.REQDOCUMENTO = data ? ko.observable(data.REQDOCUMENTO) : ko.observable('NO');
+        self.REQVIDEO = data ? ko.observable(data.REQVIDEO) : ko.observable('NO');
+        self.VALORMULT = data ? ko.observable(data.VALORMULT) : ko.observable();
+
+        self.TIPO.subscribe(function (value) {
+            if (value == "N" || value == "TXT" || value == "" || value == null) {
+                $("#VALTIPO").hide();
+            }
+            else {
+                $("#VALTIPO").show();
+            }
+        });
+    }
+
+    function ViewModelDatosCheckList(model) {
+        var self = this;
+        self.CheckList = model;
+        self.ListCheckDetail = ko.observableArray();
+        self.item = ko.observable();
+        self.tituloItem = ko.observable();
+        self.itemEditPointer = null;
+        self.CheckDetailOrden = model.CheckDetailOrden;
+        self.ListCheckGroup = model.ListCheckGroup;
+        self.listTipoNew = ko.observableArray([
+            { name: "@Mandante.Check.Detalle.Cmb_Seleccione", id: "" },
+            { name: "@Mandante.Check.Detalle.Cmb_NORMAL", id: "N" },
+            { name: "@Mandante.Check.Detalle.Cmb_MULTIPLE", id: "OM" },
+            { name: "@Mandante.Check.Detalle.Cmb_TEXTO", id: "TXT" }
+        ]);
+        self.listOrden = ko.observableArray([
+            { name: " @Mandante.Check.Detalle.Opt_SeleccioneOrden", id: "" },
+        ]);
+        for (var i = model.CheckDetailOrden.MINIMO; i <= model.CheckDetailOrden.MAXIMO; i++) {
+            self.listOrden.push({ name: i, id: i });
+        }
+        self.ESTADO = ko.observable(false);
+        self.selectedCheckListDetail = ko.observable();
+        self.newCheckListDetail = ko.observable();
+        self.selectedCheckListDetailPointer = null;
+        self.BoxVisible = ko.observable();
+        self.TIPOEST = ko.observable();
+
+        for (var key in model.ListCheckDetail){
+            self.ListCheckDetail.push(ko.toJS(new CheckListDetail(model.ListCheckDetail[key])));
+        }
+
+        self.addCheckListDetail = function () {
+            var checkListDetail = new CheckListDetail();
+            self.newCheckListDetail(ko.toJS(checkListDetail));
+            self.newCheckListDetail().ID_CHECK = model.ID_CHECK;
+            self.newCheckListDetail().ID_TIPO = model.ID_TIPO;
+            self.ESTADO(true);
+            $('#add-new-checklist-detail').modal('show');
+        }
+
+        self.addCheckListDetailConfirmed = function () {
+            if ($('#form-checklist-detalle').valid()) {
+                $.ajax({
+                    global: true,
+                    contentType: 'application/json',
+                    type: 'POST',
+                    url: '@Url.Action("SaveCheckDetail", "Check", new { Area = "Mandante" })',
+                    data: ko.toJSON(self.newCheckListDetail),
+                })
+                    .done(self.successSave)
+                    .fail(self.errorSave);
+            }
+        }
+
+        self.editCheckListDetail = function (item) {
+            self.selectedCheckListDetailPointer = item;
+            self.newCheckListDetail(new CheckListDetail(ko.toJS(item)));
+            self.ESTADO(false);
+            self.TIPOEST(item.TIPO == "OM" ? true : false);
+            $('#add-new-checklist-detail').modal('show');
+        }
+
+        self.editCheckListDetailConfirmed = function () {
+            if ($('#form-checklist-detalle').valid()) {
+                $.ajax({
+                    global: true,
+                    contentType: 'application/json',
+                    type: 'POST',
+                    url: '@Url.Action("SaveCheckDetail", "Check", new { Area = "Mandante" })',
+                    data: ko.toJSON(self.newCheckListDetail),
+                })
+                    .done(self.successSave)
+                    .fail(self.errorSave);
+            }
+        }
+
+         self.successSave = function (result) {
+            if (result) {
+                swal({
+                    title: "@Mandante.General.Tabla.Msg_GuardarInformacion",
+                    timer: 3000,
+                    type: "success",
+                    showConfirmButton: true,
+                }, function () {
+                    swal.close();
+                    if (self.ESTADO())
+                        self.ListCheckDetail.push(new CheckListDetail(ko.toJS(self.newCheckListDetail)));
+                    else
+                    self.ListCheckDetail.replace(self.selectedCheckListDetailPointer, new CheckListDetail(ko.toJS(self.newCheckListDetail)));
+
+                    $('#add-new-checklist-detail').modal('hide');
+
+                    var url = '@Url.Action("Detalle", "Check", new { Area = "Mandante" })?ID_CHECK=' + ko.toJS(model.ID_CHECK_E) + '&ID_TIPO=' + ko.toJS(model.ID_TIPO_E);
+                    window.location = url;
+                });
+            }
+        }
+
+        self.errorSave = function (e) {
+            swal({
+                title: "@Mandante.General.Tabla.Msg_Error",
+                timer: 3000,
+                type: "error",
+                showConfirmButton: true,
+            }, function () {
+                swal.close();
+            });
+        }
+
+        self.delCheckListDetail = function (elemento) {
+            swal({
+                    title: "@Html.Raw(Mandante.Check.Detalle.Msg_Eliminar_Item)",
+                    type: "warning",
+                    showCancelButton: true,
+                    cancelButtonText: "@Mandante.Check.Detalle.Msg_Cancelar",
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "@Mandante.Check.Detalle.Msg_ConfirmarEliminar",
+                    closeOnConfirm: true
+            },
+            function () {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("DeleteCheckDetail", "Check", new { Area = "Mandante" })",
+                    data: JSON.stringify(elemento),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json",
+                    success: function (result) {
+                        if (result) {
+                            swal({
+                                title: "@Html.Raw(@Mandante.Check.Index.Msg_EliminacionCorrecta)",
+                                timer: 3000,
+                                type: "success",
+                                showConfirmButton: true,
+                            }, function () {
+                                //self.ListCheckDetail.remove(elemento);
+                                swal.close();
+                                var url = '@Url.Action("Detalle", "Check", new { Area = "Mandante" })?ID_CHECK=' + ko.toJS(model.ID_CHECK_E) + '&ID_TIPO=' + ko.toJS(model.ID_TIPO_E);
+                                window.location = url;
+                            });
+                        }
+                        else {
+                            swal({
+                                title: "@Html.Raw(@Mandante.Check.Index.Msg_GuardarInformacionError)",
+                                timer: 3000,
+                                type: "error",
+                                showConfirmButton: true,
+                            }, function () {
+                                swal.close();
+                            });
+                        }
+                    },
+                    error: function (error) {
+                        swal({
+                            title: "@Html.Raw(@Mandante.Check.Index.Msg_GuardarInformacionError)",
+                            timer: 3000,
+                            type: "error",
+                            showConfirmButton: true,
+                        }, function () {
+                            swal.close();
+                        });
+                    }
+                });
+            });
+        }
+
+
+    }
+
+    $(document).ready(function () {
+
+        var model = @Html.HtmlConvertToJson(Model);
+        var vm = new ViewModelDatosCheckList(model);
+
+        ko.applyBindings(vm);
+
+        $('#form-checklist-detalle').validate({
+            ignore: [],
+            errorPlacement: function (error, element) {
+                if ($(element).parent().hasClass("input-group")) {
+                    error.insertAfter(element.parent());
+                } else {
+                    error.insertAfter(element);
+                }
+            },
+            rules: {
+                "ITEM": {
+                    required: true,
+                },
+                "ITEMDESC": {
+                    required: true,
+                },
+                "ORDEN": {
+                    required: true,
+                },
+            },
+            messages: {
+                "ITEM": {
+                    required: "@Mandante.TiempoCheckList.CrearEditar.Val_Required_Descripcion"
+                },
+                "ITEMDESC": {
+                    required: "@Mandante.TiempoCheckList.CrearEditar.Val_Required_Activo"
+                },
+                "ORDEN": {
+                    required: true,
+                },
+            }
+        });
+
+
+    });
+
+
+</script>
+}

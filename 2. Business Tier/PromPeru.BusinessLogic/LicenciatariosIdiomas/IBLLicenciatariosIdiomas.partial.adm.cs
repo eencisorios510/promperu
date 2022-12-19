@@ -10,12 +10,12 @@ namespace PromPeru.BusinessLogic
 {
 	public partial interface IBLLicenciatariosIdiomas
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
+        ObservableCollection<LicenciatariosIdiomas> GetLicenciatarioIdiomaByIdLicenciatario(int ID_LICENCIATARIOS);
+        #endregion
 
-		#endregion
+        #region [ Metodos ]
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #endregion
+    }
 }

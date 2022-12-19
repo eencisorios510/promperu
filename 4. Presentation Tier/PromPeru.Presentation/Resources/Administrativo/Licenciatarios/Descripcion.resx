@@ -1,0 +1,405 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Btn_Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Btn_Guardar" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Msg_GuardadoLicenciatarioNoFuePosible" xml:space="preserve">
+    <value>El guardado del Licenciatario no fue posible, puede que ya exista</value>
+  </data>
+  <data name="Lbl_EditarLicenciatarios" xml:space="preserve">
+    <value>Editar Licenciatario</value>
+  </data>
+  <data name="Plh_IdPartesCursados" xml:space="preserve">
+    <value>ID Partes Cursados</value>
+  </data>
+  <data name="Plh_Nombre" xml:space="preserve">
+    <value>NOMBRE</value>
+  </data>
+  <data name="Rdo_Persona" xml:space="preserve">
+    <value>PERSONA</value>
+  </data>
+  <data name="Rdo_Empresa" xml:space="preserve">
+    <value>EMPRESA</value>
+  </data>
+  <data name="Lbl_DescripcionLarga" xml:space="preserve">
+    <value>Descripcion Larga</value>
+  </data>
+  <data name="Lbl_ApellidosDenunciante" xml:space="preserve">
+    <value>Apellidos Denunciante</value>
+  </data>
+  <data name="Lbl_CargoDenunciante" xml:space="preserve">
+    <value>Cargo Denunciante</value>
+  </data>
+  <data name="Lbl_CodigoLicenciatario" xml:space="preserve">
+    <value>Código de Licenciatario</value>
+  </data>
+  <data name="Lbl_CrearLicenciatarios" xml:space="preserve">
+    <value>Crear Licenciatario</value>
+  </data>
+  <data name="Lbl_Hora" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="Lbl_Lugar" xml:space="preserve">
+    <value>Lugar</value>
+  </data>
+  <data name="Lbl_MarcaVehiculo" xml:space="preserve">
+    <value>Marca Vehiculo</value>
+  </data>
+  <data name="Lbl_ModeloVehiculo" xml:space="preserve">
+    <value>Modelo Vehiculo</value>
+  </data>
+  <data name="Lbl_Motivo" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="Lbl_NombreInfractor" xml:space="preserve">
+    <value>Nombres Infractor</value>
+  </data>
+  <data name="Lbl_NombresDenunciante" xml:space="preserve">
+    <value>Nombres Denunciante</value>
+  </data>
+  <data name="Lbl_RutDenunciante" xml:space="preserve">
+    <value>Rut Denunciante</value>
+  </data>
+  <data name="Lbl_RutInfractor" xml:space="preserve">
+    <value>Rut Infractor</value>
+  </data>
+  <data name="Lbl_TipoInfractor" xml:space="preserve">
+    <value>Tipo Infractor</value>
+  </data>
+  <data name="Lbl_Vehiculo" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="Plh_CodigoIdioma" xml:space="preserve">
+    <value>Código de Idioma</value>
+  </data>
+  <data name="Plh_Hora" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="Plh_Lugar" xml:space="preserve">
+    <value>Lugar</value>
+  </data>
+  <data name="Plh_Motivo" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="Plh_RutDenunciante" xml:space="preserve">
+    <value>Rut Denunciante</value>
+  </data>
+  <data name="Plh_TipoInfractor" xml:space="preserve">
+    <value>Tipo Infractor</value>
+  </data>
+  <data name="Plh_Vehiculo" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="Plh_RutInfractor" xml:space="preserve">
+    <value>Rut Infractor</value>
+  </data>
+  <data name="Lbl_DescripcionCorta" xml:space="preserve">
+    <value>Descripcion Corta</value>
+  </data>
+  <data name="Val_NombreCortoRequerido" xml:space="preserve">
+    <value>Descripcion Corta es requerido</value>
+  </data>
+  <data name="Val_NombreLargoRequerido" xml:space="preserve">
+    <value>Descripcion  Larga es requerido</value>
+  </data>
+  <data name="Lbl_Apellidos" xml:space="preserve">
+    <value>Apellidos</value>
+  </data>
+  <data name="Lbl_Clave" xml:space="preserve">
+    <value>Clave</value>
+  </data>
+  <data name="Lbl_ConfirmacionClave" xml:space="preserve">
+    <value>Confirmar Clave</value>
+  </data>
+  <data name="Lbl_Email" xml:space="preserve">
+    <value>Correo</value>
+  </data>
+  <data name="Lbl_Estado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Lbl_Nombres" xml:space="preserve">
+    <value>Nombres</value>
+  </data>
+  <data name="Lbl_Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Val_ApellidoRequerido" xml:space="preserve">
+    <value>Apellido es requerido</value>
+  </data>
+  <data name="Val_ClaveRequerido" xml:space="preserve">
+    <value>Clave es requerida</value>
+  </data>
+  <data name="Val_ClavesIguales" xml:space="preserve">
+    <value>Las Claves tienen que ser iguales</value>
+  </data>
+  <data name="Val_ConfirmClaveRequerido" xml:space="preserve">
+    <value>Confirmacion de Clave es requerida</value>
+  </data>
+  <data name="Val_EmailRequerido" xml:space="preserve">
+    <value>Correo es requerido</value>
+  </data>
+  <data name="Val_EstadoRequerido" xml:space="preserve">
+    <value>Estado es requerido</value>
+  </data>
+  <data name="Val_NombreRequerido" xml:space="preserve">
+    <value>Nombre es requerido</value>
+  </data>
+  <data name="Val_TipoRequerido" xml:space="preserve">
+    <value>Tipo es requerido</value>
+  </data>
+  <data name="Lbl_Ambito" xml:space="preserve">
+    <value>Ambito</value>
+  </data>
+  <data name="Lbl_Anio" xml:space="preserve">
+    <value>Año</value>
+  </data>
+  <data name="Lbl_AplicaEn" xml:space="preserve">
+    <value>Aplica En</value>
+  </data>
+  <data name="Lbl_Caducada" xml:space="preserve">
+    <value>Caducada</value>
+  </data>
+  <data name="Lbl_CodigoPos" xml:space="preserve">
+    <value>Cod Postal</value>
+  </data>
+  <data name="Lbl_Departamento" xml:space="preserve">
+    <value>Departamento</value>
+  </data>
+  <data name="Lbl_Domicilio" xml:space="preserve">
+    <value>Domicilio</value>
+  </data>
+  <data name="Lbl_Facebook" xml:space="preserve">
+    <value>Facebook</value>
+  </data>
+  <data name="Lbl_Giro" xml:space="preserve">
+    <value>Giro</value>
+  </data>
+  <data name="Lbl_Instagram" xml:space="preserve">
+    <value>Instagram</value>
+  </data>
+  <data name="Lbl_Licencia" xml:space="preserve">
+    <value>Licencia</value>
+  </data>
+  <data name="Lbl_Linkedin" xml:space="preserve">
+    <value>Linkedin</value>
+  </data>
+  <data name="Lbl_MarcaSolicitada" xml:space="preserve">
+    <value>Marca Solicitada</value>
+  </data>
+  <data name="Lbl_NombreDeLicenciatario" xml:space="preserve">
+    <value>Nombre del Licenciatario</value>
+  </data>
+  <data name="Lbl_NroComite" xml:space="preserve">
+    <value>Nro Comite</value>
+  </data>
+  <data name="Lbl_NroDocumento" xml:space="preserve">
+    <value>Nro de Documento</value>
+  </data>
+  <data name="Lbl_NroLicencia" xml:space="preserve">
+    <value>Nro de Licencia</value>
+  </data>
+  <data name="Lbl_PaginaWeb" xml:space="preserve">
+    <value>Pagina Web</value>
+  </data>
+  <data name="Lbl_Pais" xml:space="preserve">
+    <value>Pais</value>
+  </data>
+  <data name="Lbl_Provincia" xml:space="preserve">
+    <value>Provincia</value>
+  </data>
+  <data name="Lbl_Renovacion" xml:space="preserve">
+    <value>Renovacion</value>
+  </data>
+  <data name="Lbl_Telefono" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="Lbl_TipoDeUso" xml:space="preserve">
+    <value>Tipo de Uso</value>
+  </data>
+  <data name="Lbl_Twitter" xml:space="preserve">
+    <value>Twitter</value>
+  </data>
+  <data name="Lbl_Vigencia" xml:space="preserve">
+    <value>Vigencia</value>
+  </data>
+  <data name="Lbl_Youtube" xml:space="preserve">
+    <value>YouTube</value>
+  </data>
+  <data name="Lnk_Licenciatarios" xml:space="preserve">
+    <value>Lista de Licenciatarios</value>
+  </data>
+  <data name="Val_AmbitoRequerido" xml:space="preserve">
+    <value>Ambito es requerido</value>
+  </data>
+  <data name="Val_AnioRequerido" xml:space="preserve">
+    <value>Año es requerido</value>
+  </data>
+  <data name="Val_AplicaEnRequerido" xml:space="preserve">
+    <value>Aplica En es requerido</value>
+  </data>
+  <data name="Val_CaducadaRequerido" xml:space="preserve">
+    <value>Caducada es requerido</value>
+  </data>
+  <data name="Val_DepartamentoRequerido" xml:space="preserve">
+    <value>Departamento es requerido</value>
+  </data>
+  <data name="Val_DomicilioRequerido" xml:space="preserve">
+    <value>Domicilio es requerido</value>
+  </data>
+  <data name="Val_GiroRequerido" xml:space="preserve">
+    <value>Giro es requerido</value>
+  </data>
+  <data name="Val_LicenciaRequerido" xml:space="preserve">
+    <value>Licencia es requerido</value>
+  </data>
+  <data name="Val_LicenciatarioRequerido" xml:space="preserve">
+    <value>Nombre Licenciatario es requerido</value>
+  </data>
+  <data name="Val_MarcaSolicitadaRequerido" xml:space="preserve">
+    <value>Marca Solicitada es requerido</value>
+  </data>
+  <data name="Val_NroComiteRequerido" xml:space="preserve">
+    <value>Nro Comite es requerido</value>
+  </data>
+  <data name="Val_NroDocumentoRequerido" xml:space="preserve">
+    <value>Nro Documento es requerido</value>
+  </data>
+  <data name="Val_PaisRequerido" xml:space="preserve">
+    <value>Pais es requerido</value>
+  </data>
+  <data name="Val_ProvinciasRequerido" xml:space="preserve">
+    <value>Provincia es requerido</value>
+  </data>
+  <data name="Val_RenovacionRequerido" xml:space="preserve">
+    <value>Renovacion es requerido</value>
+  </data>
+  <data name="Val_TipoUsoRequerido" xml:space="preserve">
+    <value>Tipo Uso es requerido</value>
+  </data>
+  <data name="Val_VigenciaRequerido" xml:space="preserve">
+    <value>Vigencia es requerido</value>
+  </data>
+  <data name="Lbl_AdministrarDescripcion" xml:space="preserve">
+    <value>Administrar Descripcion</value>
+  </data>
+</root>

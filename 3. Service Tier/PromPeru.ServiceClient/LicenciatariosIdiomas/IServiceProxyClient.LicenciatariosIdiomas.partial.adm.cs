@@ -13,13 +13,13 @@ namespace PromPeru
 	public partial interface IServiceProxyClient
 	{
 
-		#region [ Consultas ]
+        #region [ Consultas ]
+        ObservableCollection<LicenciatariosIdiomas> GetLicenciatarioIdiomaByIdLicenciatario(int ID_LICENCIATARIOS);
+        #endregion
 
-		#endregion
+        #region [ Metodos ]
 
-		#region [ Metodos ]
+        #endregion
 
-		#endregion
-
-	}
+    }
 }

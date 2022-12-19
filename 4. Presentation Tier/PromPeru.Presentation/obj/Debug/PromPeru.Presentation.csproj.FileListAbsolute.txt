@@ -135,3 +135,5 @@ D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromP
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.Index.resources
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.CrearEditar.en.resources
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.Index.en.resources
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.Descripcion.resources
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.Licenciatarios.Descripcion.en.resources

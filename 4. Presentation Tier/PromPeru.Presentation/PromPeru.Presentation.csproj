@@ -246,8 +246,18 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Tabla.en.resx</DependentUpon>
     </Compile>
+    <Compile Include="Resources\Administrativo\Licenciatarios\Descripcion.Designer.cs">
+      <DependentUpon>Descripcion.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Resources\Administrativo\Licenciatarios\CrearEditar.Designer.cs">
       <DependentUpon>CrearEditar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Licenciatarios\Descripcion.en.Designer.cs">
+      <DependentUpon>Descripcion.en.resx</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
@@ -1920,6 +1930,16 @@
       <CustomToolNamespace>Administrativo.General</CustomToolNamespace>
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Tabla.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\Descripcion.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Descripcion.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Licenciatarios</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\Descripcion.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Descripcion.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Licenciatarios</CustomToolNamespace>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\CrearEditar.en.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

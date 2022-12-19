@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,7 +15,10 @@ namespace PromPeru.Entities
 		#endregion
 
 		#region [ Propiedades ]
-
-		#endregion
-	}
+		public string DESC_IDIOMA { get; set; }
+		public ObservableCollection<LicenciatariosIdiomas> ListDescricionIdioma { get; set; }
+        public ObservableCollection<Idiomas> ListIdiomas { get; set; }
+        
+        #endregion
+    }
 }

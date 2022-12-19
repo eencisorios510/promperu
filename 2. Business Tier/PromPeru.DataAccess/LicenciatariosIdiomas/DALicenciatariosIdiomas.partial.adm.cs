@@ -13,12 +13,33 @@ namespace PromPeru.DataAccess
 {
 	public partial class DALicenciatariosIdiomas
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
+        public ObservableCollection<LicenciatariosIdiomas> GetLicenciatarioIdiomaByIdLicenciatario(int ID_LICENCIATARIOS)
+        {
+            try
+            {
+                var items = new ObservableCollection<LicenciatariosIdiomas>();
+                Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_IDIOMAS_SELECT");
+                Instance.DAAgregarParametro("@ID_LICENCIATARIOS", ID_LICENCIATARIOS, SqlDbType.Int, 4, ParameterDirection.Input);
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var item = new LicenciatariosIdiomas();
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                        items.Add(item);
+                    }
+                }
+                return items;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        #endregion
 
-		#endregion
+        #region [ Metodos ]
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #endregion
+    }
 }

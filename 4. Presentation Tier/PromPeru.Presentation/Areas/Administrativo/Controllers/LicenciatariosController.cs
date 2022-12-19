@@ -130,6 +130,14 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
+        //public ActionResult Descripcion(string ID_LICENCIATARIOS)
+        //{
+        //    var model = new LicenciatariosIdiomas();
+        //    ID_LICENCIATARIOS = Utils.Decrypt(ID_LICENCIATARIOS);
+        //    model.ListDescricionIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS));
+        //    model.ListIdiomas = proxy.GetAllIdiomas();
+        //    return View(model);
+        //}
         #endregion
 
     }
