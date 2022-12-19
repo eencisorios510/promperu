@@ -7,6 +7,7 @@ using System.Collections.ObjectModel;
 using Unity;
 using PromPeru.BusinessLogic;
 using PromPeru.Entities;
+using System.Data;
 
 namespace PromPeru
 {
@@ -16,6 +17,7 @@ namespace PromPeru
         #region [ Consultas ]
         ObservableCollection<Licenciatarios> GetListLicenciatarios_Adm(ref Licenciatarios item);
         ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm(Licenciatarios item);
+        DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request);
         #endregion
 
         #region [ Metodos ]

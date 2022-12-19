@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Transactions;
 using PromPeru.Entities;
+using System.Data;
 
 namespace PromPeru.BusinessLogic
 {
@@ -29,6 +30,16 @@ namespace PromPeru.BusinessLogic
             catch (Exception ex)
             { throw ex; }
         }
+        public DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request)
+        {
+            try
+            {
+                return this.Repository.GetListLicenciatariosAll_Adm_ds(request);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        
         #endregion
 
         #region [ Metodos ]

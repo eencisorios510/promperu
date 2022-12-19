@@ -1,11 +1,11 @@
 ﻿using Newtonsoft.Json;
 using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
-using PromPeru.Presentation.helpers.Excel;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Configuration;
+using System.Data;
 using System.IO;
 using System.Web;
 using System.Web.Mvc;
@@ -42,9 +42,9 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
         }
         public ActionResult GetListLicenciatarios(Licenciatarios model)
         {
-            var listLicenciatariosAll = proxy.GetListLicenciatariosAll_Adm(model);
+            var listLicenciatariosAllds = proxy.GetListLicenciatariosAll_Adm_ds(model);
 
-            Session["LISTEXPORT1"] = listLicenciatariosAll;
+            Session["GRID_LICEN"] = listLicenciatariosAllds;
 
             return Json(new { data = proxy.GetListLicenciatarios_Adm(ref model), model.COUNT }, JsonRequestBehavior.AllowGet);
         }
@@ -53,37 +53,18 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
         [HttpGet]
         public FileResult ExportarGridLicenciatarios()
         {
-       
-            MemoryStream resultado = null;
             try
             {
-                resultado = this.ExportarGridLicenciatariosMemory();
-                return File(resultado.ToArray(), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Licenciatarios" + DateTime.Now.ToShortDateString() + ".xlsx");
+                var ds = Session["GRID_LICEN"] as DataSet;
+                var excelApp = OfficeOpenXML.GetInstance();
+                var file = excelApp.GetExcelStream(ds, false);
+                return File(file, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", Guid.NewGuid().ToString() + ".xlsx");
             }
             catch (Exception)
             {
 
                 throw;
             }
-        }
-        public MemoryStream ExportarGridLicenciatariosMemory()
-        {
-            try
-            {
-                MemoryStream exportacion = null;
-
-                var resultado = Session["LISTEXPORT1"] as ObservableCollection<Licenciatarios>;
-
-                exportacion = ExportacionExcel.Exportar(resultado);
-
-                return exportacion;
-            }
-            catch (Exception)
-            {
-
-                throw;
-            }
-
         }
         public ActionResult CrearEditar(string ID_LICENCIATARIOS)
         {

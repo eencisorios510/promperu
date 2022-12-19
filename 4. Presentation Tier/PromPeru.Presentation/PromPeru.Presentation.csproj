@@ -58,8 +58,8 @@
     <Reference Include="ClosedXML">
       <HintPath>..\..\packages\ClosedXML.0.95.2\lib\net40\ClosedXML.dll</HintPath>
     </Reference>
-    <Reference Include="DocumentFormat.OpenXml">
-      <HintPath>..\..\packages\DocumentFormat.OpenXml.2.7.2\lib\net35\DocumentFormat.OpenXml.dll</HintPath>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.0.5022.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\DocumentFormat.OpenXmlSDK.2.0\lib\Net35\DocumentFormat.OpenXml.dll</HintPath>
     </Reference>
     <Reference Include="HtmlRenderer, Version=1.5.0.5, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\packages\HtmlRenderer.Core.1.5.0.5\lib\net45\HtmlRenderer.dll</HintPath>
@@ -94,12 +94,6 @@
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\packages\Newtonsoft.Json.12.0.3\lib\net20\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="NPOI">
-      <HintPath>..\..\packages\Npoi\NPOI.dll</HintPath>
-    </Reference>
-    <Reference Include="NPOI.OOXML">
-      <HintPath>..\..\packages\Npoi\NPOI.OOXML.dll</HintPath>
     </Reference>
     <Reference Include="Owin">
       <HintPath>..\..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
@@ -223,20 +217,8 @@
     </Compile>
     <Compile Include="helpers\Constants.cs" />
     <Compile Include="helpers\AuthorizeUserFilterAttribute.cs" />
-    <Compile Include="helpers\Excel\AtributosExportacionExcel.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleCabecera.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleCentro.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleDecimal.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleDerecha.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleFecha.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleIDMovimiento.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStyleIzquierda.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\CellStylePersonalizado.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\FabricaEstilos.cs" />
-    <Compile Include="helpers\Excel\CellStyleFactory\IEstilo.cs" />
-    <Compile Include="helpers\Excel\ExportacionExcel.cs" />
-    <Compile Include="helpers\Excel\ModelExportLicenciatarios.cs" />
     <Compile Include="helpers\MemoryPostedFile .cs" />
+    <Compile Include="helpers\OfficeOpenXML.cs" />
     <Compile Include="helpers\SessionFilterAttribute.cs" />
     <Compile Include="helpers\ErrorFilterAttribute.cs" />
     <Compile Include="helpers\Helpers.cs" />

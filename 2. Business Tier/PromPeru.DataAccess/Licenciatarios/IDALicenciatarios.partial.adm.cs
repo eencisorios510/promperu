@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 
 using PromPeru.Entities;
+using System.Data;
 
 namespace PromPeru.DataAccess
 {
@@ -13,6 +14,7 @@ namespace PromPeru.DataAccess
         #region [ Consultas ]
         ObservableCollection<Licenciatarios> GetListLicenciatarios_Adm(ref Licenciatarios item);
         ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm( Licenciatarios item);
+        DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request);
         #endregion
 
         #region [ Metodos ]

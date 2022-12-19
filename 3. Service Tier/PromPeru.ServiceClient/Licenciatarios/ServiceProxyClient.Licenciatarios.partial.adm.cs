@@ -7,6 +7,7 @@ using System.Collections.ObjectModel;
 using Unity;
 using PromPeru.BusinessLogic;
 using PromPeru.Entities;
+using System.Data;
 
 namespace PromPeru
 {
@@ -28,6 +29,15 @@ namespace PromPeru
             try
             {
                 return this.BL_Licenciatarios.GetListLicenciatariosAll_Adm(item);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        public DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request)
+        {
+            try
+            {
+                return this.BL_Licenciatarios.GetListLicenciatariosAll_Adm_ds(request);
             }
             catch (Exception ex)
             { throw ex; }
