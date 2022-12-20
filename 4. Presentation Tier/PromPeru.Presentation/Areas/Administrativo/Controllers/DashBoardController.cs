@@ -6,7 +6,7 @@ using System.Web.Mvc;
 namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
     [SessionFilter]
-    [ErrorFilter]
+    //[ErrorFilter]
     public class DashBoardController : Controller
     {
 
