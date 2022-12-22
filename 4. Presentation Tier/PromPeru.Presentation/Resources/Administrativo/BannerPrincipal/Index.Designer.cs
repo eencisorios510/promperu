@@ -19,7 +19,7 @@ namespace Administrativo.BannerPrincipal {
     // a través de una herramienta como ResGen o Visual Studio.
     // Para agregar o quitar un miembro, edite el archivo .ResX y, a continuación, vuelva a ejecutar ResGen
     // con la opción /str o recompile su proyecto de VS.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Index {
@@ -196,6 +196,15 @@ namespace Administrativo.BannerPrincipal {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Descripcion.
+        /// </summary>
+        public static string Tblh_Descripcion {
+            get {
+                return ResourceManager.GetString("Tblh_Descripcion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Descripcion Corta.
         /// </summary>
         public static string Tblh_DescripcionCorta {
@@ -273,6 +282,15 @@ namespace Administrativo.BannerPrincipal {
         public static string Tblh_Hora {
             get {
                 return ResourceManager.GetString("Tblh_Hora", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Idioma.
+        /// </summary>
+        public static string Tblh_Idioma {
+            get {
+                return ResourceManager.GetString("Tblh_Idioma", resourceCulture);
             }
         }
         

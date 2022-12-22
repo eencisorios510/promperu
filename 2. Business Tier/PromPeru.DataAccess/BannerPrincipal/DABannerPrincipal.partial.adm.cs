@@ -24,9 +24,10 @@ namespace PromPeru.DataAccess
                 Instance.DAAgregarParametro("@LENGTH", item.LENGTH, SqlDbType.Int, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@COLUMN", item.COLUMN, SqlDbType.NVarChar, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@DIRECTION", item.DIRECTION, SqlDbType.NVarChar, 4, ParameterDirection.Input);
-
-                Instance.DAAgregarParametro("@ARCHIVO", item.COL1, SqlDbType.NVarChar, 200, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@HABILITADO", item.COL2, SqlDbType.NVarChar, 2, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_IDIOMAS", item.COL1, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@DESCRIPCION", item.COL2, SqlDbType.NVarChar, 400, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ARCHIVO", item.COL3, SqlDbType.NVarChar, 200, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@HABILITADO", item.COL4, SqlDbType.NVarChar, 2, ParameterDirection.Input);
 
                 using (IDataReader reader = Instance.DAExecuteReader())
                 {

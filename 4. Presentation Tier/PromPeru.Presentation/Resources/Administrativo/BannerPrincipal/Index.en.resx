@@ -162,6 +162,9 @@
   <data name="Tblh_CodigoParte" xml:space="preserve">
     <value>Part Code</value>
   </data>
+  <data name="Tblh_Descripcion" xml:space="preserve">
+    <value>Descripcion</value>
+  </data>
   <data name="Tblh_DescripcionCorta" xml:space="preserve">
     <value>Short description</value>
   </data>
@@ -188,6 +191,9 @@
   </data>
   <data name="Tblh_Hora" xml:space="preserve">
     <value>Hour</value>
+  </data>
+  <data name="Tblh_Idioma" xml:space="preserve">
+    <value>Lenguage</value>
   </data>
   <data name="Tblh_Lugar" xml:space="preserve">
     <value>Place</value>

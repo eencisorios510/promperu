@@ -46,6 +46,27 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="col-md-6">
+                                            <label>* @Administrativo.BannerRegistro.CrearEditar.Lbl_Idioma </label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <select class="form-control" name="ID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE  IDIOMA'">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-md-2 col-sm-2">@Administrativo.BannerRegistro.CrearEditar.Lbl_Descripcion</label>
+                                <div>
+                                    <div class="ibox-content no-padding">
+                                        <textarea name="DESCRIPCION" class="summernote" data-bind="summernote: { height: 720}, value:DESCRIPCION"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-md-6">
                                             <label>* @Administrativo.BannerPrincipal.CrearEditar.Lbl_Habilitado </label>
                                         </div>
                                         <div class="col-md-6">
@@ -58,7 +79,7 @@
                             <div class="form-group">
                                 <div class="col-md-2">
                                     <p><strong>Imagen</strong></p>
-                                    <label class="label label-danger" style="text-align:center"><span id="txtExtensiones">.JPG</span></label>
+                                    <label class="label label-danger" style="text-align:center"><span id="txtExtensiones" data-bind="text:'.jpg,.jpeg'"></span></label>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="dropzone" id="dropzoneForm">
@@ -103,6 +124,7 @@
     @Styles.Render("~/plugins/clockpickerSecondStyles")
     @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
     @Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
+    @Styles.Render("~/Content/plugins/summernoteStyles")
 }
 
 @section Scripts {
@@ -112,6 +134,7 @@
     @Scripts.Render("~/plugins/clockpickerSecond")
     @Scripts.Render("~/plugins/validate")
     @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/summernote")
 
 <script>
         Dropzone.autoDiscover = false;
@@ -119,11 +142,65 @@
             var self = this;
             self.ID_BANNER_PRINCIPAL = item.ID_BANNER_PRINCIPAL ? ko.observable(item.ID_BANNER_PRINCIPAL) : ko.observable(0);
             self.HABILITADO = item.HABILITADO ? ko.observable(item.HABILITADO) : ko.observable();
+            self.ID_IDIOMAS = item.ID_IDIOMAS ? ko.observable(item.ID_IDIOMAS) : ko.observable();
+            self.DESCRIPCION = item.DESCRIPCION ? ko.observable(item.DESCRIPCION) : ko.observable();
             self.ARCHIVO = item.ARCHIVO ? ko.observable(item.ARCHIVO) : ko.observable();
+            self.ListIdiomas = item.ListIdiomas;
         };
 
         function ViewModelBannerPrincipal(model) {
             var self = this;
+
+            $('.summernote').summernote({
+                toolbar: [
+                    // [groupName, [list of button]]
+                    ['style', ['bold', 'italic', 'underline', 'clear']],
+                    ['font', ['strikethrough', 'superscript', 'subscript']],
+                    ['fontsize', ['fontsize']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['insert', ['link']],
+                    ['height', ['height']]
+                ]
+                ,
+                height: 200
+            });
+            summernoteElement.summernote({
+                height: 300,
+                callbacks: {
+                    onChange: function (contents, $editable) {
+                        summernoteElement.val(summernoteElement.summernote('isEmpty') ? "" : contents);
+                        summernoteValidator.element(summernoteElement);
+                    }
+                }
+            });
+
+            ko.bindingHandlers.summernote = {
+                init: function (element, valueAccessor, allBindingsAccessor, viewModel, bindingContext) {
+                    var allBindings = allBindingsAccessor();
+                    var summernoteConfig = ko.utils.unwrapObservable(allBindings.summernote);
+                    summernoteConfig = (typeof summernoteConfig === 'object') ? summernoteConfig : {}
+                    var options = $.extend(toolbar, summernoteConfig);
+                    $(element).summernote(options);
+
+                    $(element).summernote('code', allBindings.value());
+                    summernoteText = allBindings.value();
+                    // callback to update value observable
+                    $(element).on('summernote.change', function (we, contents, $editable) {
+                        summernoteText = contents;
+                        allBindings.value(contents);
+                    });
+                },
+                update: function (element, valueAccessor, allBindingsAccessor) {
+                    var $element = $(element);
+                    var allBindings = allBindingsAccessor();
+                    var value = allBindings.value();
+                    if (summernoteText != value)
+                        $element.summernote('code', value);
+                }
+            };
+
+
+
             self.bannerPrincipal = new BannerPrincipal(model);
 
             self.listHabilitado = ko.observableArray([
@@ -186,9 +263,66 @@
             }
         };
 
-       var vm = new ViewModelBannerPrincipal(@Html.HtmlConvertToJson(Model));
+       @*var vm = new ViewModelBannerPrincipal(@Html.HtmlConvertToJson(Model));
 
-        ko.applyBindings(vm, $('#bannerPrincipals')[0]);
+        ko.applyBindings(vm, $('#bannerPrincipals')[0]);*@
+
+     $(document).ready(function () {
+         var vm = new ViewModelBannerPrincipal(@Html.HtmlConvertToJson(Model));
+
+        $('.summernote').summernote({
+            toolbar: [
+                // [groupName, [list of button]]
+                ['style', ['bold', 'italic', 'underline', 'clear']],
+                ['font', ['strikethrough', 'superscript', 'subscript']],
+                ['fontsize', ['fontsize']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['link']],
+                ['height', ['height']]
+            ]
+            ,
+            height: 200
+        });
+        summernoteElement.summernote({
+            height: 300,
+            callbacks: {
+                onChange: function (contents, $editable) {
+                    summernoteElement.val(summernoteElement.summernote('isEmpty') ? "" : contents);
+                    summernoteValidator.element(summernoteElement);
+                }
+            }
+        });
+
+        ko.bindingHandlers.summernote = {
+            init: function (element, valueAccessor, allBindingsAccessor, viewModel, bindingContext) {
+                var allBindings = allBindingsAccessor();
+                var summernoteConfig = ko.utils.unwrapObservable(allBindings.summernote);
+                summernoteConfig = (typeof summernoteConfig === 'object') ? summernoteConfig : {}
+                var options = $.extend(toolbar, summernoteConfig);
+                $(element).summernote(options);
+
+                $(element).summernote('code', allBindings.value());
+                summernoteText = allBindings.value();
+                // callback to update value observable
+                $(element).on('summernote.change', function (we, contents, $editable) {
+                    summernoteText = contents;
+                    allBindings.value(contents);
+                });
+            },
+            update: function (element, valueAccessor, allBindingsAccessor) {
+                var $element = $(element);
+                var allBindings = allBindingsAccessor();
+                var value = allBindings.value();
+                if (summernoteText != value)
+                    $element.summernote('code', value);
+            }
+        };
+
+         ko.applyBindings(vm, $('#bannerPrincipals')[0]);
+    });
+
+
+    var summernoteElement = $('.summernote');
 
         var uploadFiles = $("div#dropzoneForm").dropzone({
             url: '@Url.Content("~/helpers/UploadFiles.ashx?")',
@@ -232,15 +366,27 @@
 
         $("#form-valide-bannerPrincipals").validate({
             rules: {
+                "ID_IDIOMAS": {
+                    required: true
+                },
+                "DESCRIPCION": {
+                    required: true
+                },
                 "HABILITADO": {
                     required: true
                 },
                 "ARCHIVO": {
                     required: true
                 },
-                
+
             },
             messages: {
+                "ID_IDIOMAS": {
+                    required: "@Administrativo.BannerRegistro.CrearEditar.Msg_IdiomaRequerido"
+                },
+                "DESCRIPCION": {
+                    required: "@Administrativo.BannerRegistro.CrearEditar.Val_Descipcion"
+                },
                 "HABILITADO": {
                     required: "@Administrativo.BannerPrincipal.CrearEditar.Val_HabilitadoRequerido"
                 },

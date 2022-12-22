@@ -1,4 +1,5 @@
-﻿using PromPeru.Entities;
+﻿using DocumentFormat.OpenXml.Office2010.Excel;
+using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
 using System;
 using System.Collections.Generic;
@@ -50,6 +51,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
                 int ID_BANNER_PRINCIPALP = Convert.ToInt32(Utils.Decrypt(ID_BANNER_PRINCIPAL));
                 model = proxy.GetOneBannerPrincipal(Convert.ToInt32(ID_BANNER_PRINCIPALP));
             }
+            model.ListIdiomas = proxy.GetAllIdiomas();
             return View(model);
         }
 
@@ -71,27 +73,31 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
             //--------------------------------------sube archivo---------------------------------
             Dictionary<string, HttpPostedFile> hashDocumentos = (Dictionary<string, HttpPostedFile>)Session["hashDocumentos"];
-            var file = hashDocumentos["-1"];
-
-            String ext = System.IO.Path.GetExtension(file.FileName);
-
-            string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoBannerPrincipal"];
-            if (!Directory.Exists(directorio_virtual))
+            if (hashDocumentos != null)
             {
-                Directory.CreateDirectory(directorio_virtual);
-            }
-            if (file.ContentLength > 0)
-            {
-                var sFileLocation = Path.Combine(directorio_virtual, file.FileName);
-                model.ARCHIVO = file.FileName;
-                if (System.IO.File.Exists(sFileLocation))
+                var file = hashDocumentos["-1"];
+
+                String ext = System.IO.Path.GetExtension(file.FileName);
+
+                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoBannerPrincipal"];
+                if (!Directory.Exists(directorio_virtual))
                 {
-                    System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
-                    System.IO.File.Delete(sFileLocation);
+                    Directory.CreateDirectory(directorio_virtual);
                 }
-                file.SaveAs(sFileLocation);
+                if (file.ContentLength > 0)
+                {
+                    var sFileLocation = Path.Combine(directorio_virtual, file.FileName);
+                    model.ARCHIVO = file.FileName;
+                    if (System.IO.File.Exists(sFileLocation))
+                    {
+                        System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
+                        System.IO.File.Delete(sFileLocation);
+                    }
+                    file.SaveAs(sFileLocation);
 
+                }
             }
+          
             //--------------------------------------sube archivo---------------------------------
 
             model.Instance = model.ID_BANNER_PRINCIPAL > 0 ? InstanceEntity.Modify : InstanceEntity.New;
