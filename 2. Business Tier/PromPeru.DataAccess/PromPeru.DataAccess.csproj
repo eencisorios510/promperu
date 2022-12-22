@@ -69,6 +69,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BannerPrincipalIdioma\DABannerPrincipalIdioma.cs" />
+    <Compile Include="BannerPrincipalIdioma\DABannerPrincipalIdioma.partial.adm.cs" />
+    <Compile Include="BannerPrincipalIdioma\DABannerPrincipalIdioma.partial.lnd.cs" />
+    <Compile Include="BannerPrincipalIdioma\IDABannerPrincipalIdioma.cs" />
+    <Compile Include="BannerPrincipalIdioma\IDABannerPrincipalIdioma.partial.adm.cs" />
+    <Compile Include="BannerPrincipalIdioma\IDABannerPrincipalIdioma.partial.lnd.cs" />
+    <Compile Include="BannerPrincipal\DABannerPrincipal.cs" />
+    <Compile Include="BannerPrincipal\DABannerPrincipal.partial.adm.cs" />
+    <Compile Include="BannerPrincipal\DABannerPrincipal.partial.lnd.cs" />
+    <Compile Include="BannerPrincipal\IDABannerPrincipal.cs" />
+    <Compile Include="BannerPrincipal\IDABannerPrincipal.partial.adm.cs" />
+    <Compile Include="BannerPrincipal\IDABannerPrincipal.partial.lnd.cs" />
     <Compile Include="BDContext\DataAccessEnterprise.cs" />
     <Compile Include="BDContext\DbFactory.cs" />
     <Compile Include="BDContext\IDataAccessEnterprise.cs" />

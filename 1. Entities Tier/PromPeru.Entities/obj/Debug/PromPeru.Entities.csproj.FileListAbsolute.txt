@@ -9,3 +9,14 @@ D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CopyComplete
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.dll
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.pdb
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\PromPeru.Entities.dll
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\PromPeru.Entities.pdb
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\Newtonsoft.Json.dll
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\Newtonsoft.Json.xml
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.AssemblyReference.cache
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\Interop.ASPENCRYPTLib.dll
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.ResolveComReference.cache
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CoreCompileInputs.cache
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CopyComplete
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.dll
+E:\PROMPERU\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.pdb

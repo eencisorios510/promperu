@@ -54,6 +54,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BannerPrincipalIdioma\IServiceProxyClient.BannerPrincipalIdioma.cs" />
+    <Compile Include="BannerPrincipalIdioma\IServiceProxyClient.BannerPrincipalIdioma.partial.adm.cs" />
+    <Compile Include="BannerPrincipalIdioma\IServiceProxyClient.BannerPrincipalIdioma.partial.lnd.cs" />
+    <Compile Include="BannerPrincipalIdioma\ServiceProxyClient.BannerPrincipalIdioma.cs" />
+    <Compile Include="BannerPrincipalIdioma\ServiceProxyClient.BannerPrincipalIdioma.partial.adm.cs" />
+    <Compile Include="BannerPrincipalIdioma\ServiceProxyClient.BannerPrincipalIdioma.partial.lnd.cs" />
+    <Compile Include="BannerPrincipal\IServiceProxyClient.BannerPrincipal.cs" />
+    <Compile Include="BannerPrincipal\IServiceProxyClient.BannerPrincipal.partial.adm.cs" />
+    <Compile Include="BannerPrincipal\IServiceProxyClient.BannerPrincipal.partial.lnd.cs" />
+    <Compile Include="BannerPrincipal\ServiceProxyClient.BannerPrincipal.cs" />
+    <Compile Include="BannerPrincipal\ServiceProxyClient.BannerPrincipal.partial.adm.cs" />
+    <Compile Include="BannerPrincipal\ServiceProxyClient.BannerPrincipal.partial.lnd.cs" />
     <Compile Include="Departamentos\IServiceProxyClient.Departamentos.cs" />
     <Compile Include="Departamentos\IServiceProxyClient.Departamentos.partial.adm.cs" />
     <Compile Include="Departamentos\IServiceProxyClient.Departamentos.partial.lnd.cs" />

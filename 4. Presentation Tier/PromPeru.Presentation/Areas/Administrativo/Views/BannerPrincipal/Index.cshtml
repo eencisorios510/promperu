@@ -1,0 +1,193 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <ul class="breadcrumb_links">
+            <li><a href="#"><i class="fa fa-home"></i></a></li>
+            <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+            <li class="active">@Administrativo.BannerPrincipal.Index.Lbl_ListadoBannerPrincipal</li>
+        </ul>
+    </div>
+</div>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h2>
+                    <strong>
+                        @Administrativo.BannerPrincipal.Index.Lbl_ListadoBannerPrincipal
+                        &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
+                        @Administrativo.BannerPrincipal.Index.Lbl_ListadoBannerPrincipal
+                        <a class="btn btn-primary pull-right" data-bind="click:$root.newBannerPrincipal"><i class="fa fa-plus"></i></a>
+                    </strong>
+                </h2>
+            </div>
+            <div class="ibox-content">
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Mostrar</label>
+                        <div class="col-md-2 col-sm-1">
+                            <select class="form-control" data-bind="options:$root.listLength,value:length"></select>
+                        </div>
+                        <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Registros</label>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="table table-hover table-striped dataTable small" width="100%">
+                        <thead>
+                            <tr>
+                                <th data-bind="click:function(){order('1')}" class="text-center">
+                                    @Administrativo.BannerPrincipal.Index.Tblh_Archivo
+                                    <i data-bind="css:sort()=='0'?classOrder:''"></i>
+                                </th>
+                                <th data-bind="click:function(){order('2')}" class="text-center">
+                                    @Administrativo.BannerPrincipal.Index.Tblh_Habilitado
+                                    <i data-bind="css:sort()=='1'?classOrder:''"></i>
+                                </th>
+                                <th class="text-center"> @Administrativo.BannerPrincipal.Index.Tblh_Editar</th>
+                                <th class="text-center">@Administrativo.BannerPrincipal.Index.Tblh_Eliminar</th>
+
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach:arrayList">
+                            <tr>
+                                <td class="text-center" data-bind="text: ARCHIVO"></td>
+                                <td class="text-center" data-bind="text: HABILITADO"></td>
+                                <td class="text-center">
+                                    <button type="button" data-bind="click:$root.editBannerPrincipal" class="btn btn-info btn-sm">
+                                        <i class='fa fa-pencil'></i>&nbsp; @Administrativo.BannerPrincipal.Index.Tblb_Editar
+                                    </button>
+                                </td>
+                                <td>
+                                    <button type="button" data-bind="click:$root.deleteBannerPrincipal" class="btn btn-danger btn-sm text-center">
+                                        <i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Administrativo.BannerPrincipal.Index.Tblh_Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.BannerPrincipal.Index.Tblh_Archivo" data-bind="value: col1, valueUpdate:'afterkeydown'" /></th>
+                                <th><select class="form-control" data-bind="options:$root.listHabilitado, optionsText: 'name', optionsValue: 'id', value:col2,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
+                                <th>&nbsp;</th>
+                                <th>&nbsp;</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="row" data-bind="if:count()>0">
+                    <div class="form-group">
+                        <div class="col-md-4 pull-left">
+                            @Administrativo.General.Tabla.Lbl_Mostrando <span data-bind="text:(count()==0?0:start()+1)"></span>
+                            @Administrativo.General.Tabla.Lbl_A <span data-bind="text:(registros()>=count())?count():registros()"></span>
+                            @Administrativo.General.Tabla.Lbl_De <span data-bind="text:count()"></span>
+                            @Administrativo.General.Tabla.Lbl_Registros
+                        </div>
+                        <div class="col-md-8">
+                            <ul id="pagination" class="pagination pull-right"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div data-bind="ifnot:count()>0">
+                    @Html.Partial("_NoCoincidenciasBusqueda")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/lazyloading")
+    @Scripts.Render("~/plugins/dataPicker")
+
+<script>
+
+        $(document).ready(function () {
+
+            var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListBannerPrincipal", "BannerPrincipal", new { Area = "Administrativo" })', 0);
+
+            vm.listHabilitado = ko.observableArray([
+                { name: "@Administrativo.BannerPrincipal.Index.Opt_Todos", id: "" },
+                { name: "HABILITADO", id: "SI" },
+                { name: "DESHABILITADO", id: "NO" }
+            ]);
+
+
+            vm.newBannerPrincipal = function () {
+                var url = '@Url.Action("CrearEditar", "BannerPrincipal", new { Area = "Administrativo" })?ID_BANNER_PRINCIPAL=' + '';
+                window.location = url;
+            };
+
+            vm.editBannerPrincipal = function (item) {
+                var url = '@Url.Action("CrearEditar", "BannerPrincipal", new { Area = "Administrativo" })?ID_BANNER_PRINCIPAL=' + ko.toJS(item.ID_BANNER_PRINCIPAL_E);
+                window.location = url;
+            };
+
+            vm.deleteBannerPrincipal = function (item) {
+                swal({
+                    title: "@Html.Raw(Administrativo.General.Tabla.Msg_SeguroDeseaEliminarReg)",
+                    type: "warning",
+                    showCancelButton: true,
+                    cancelButtonText: "@Administrativo.General.Tabla.Btn_CancelarSwal",
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "@Administrativo.General.Tabla.Btn_EliminarSwal",
+                    closeOnConfirm: true
+                },
+                    function () {
+                        $.ajax({
+                            contentType: 'application/json',
+                            type: 'POST',
+                            url: '@Url.Action("DeleteBannerPrincipal", "BannerPrincipal", new { Area = "Administrativo" })',
+                            data: ko.toJSON(item),
+                            dataType: "json",
+                            success: function (response) {
+                                if (response) {
+                                    swal({
+                                        title: "@Html.Raw(Administrativo.General.Tabla.Msg_EliminacionExitosa)",
+                                        timer: 3000,
+                                        type: "success",
+                                        showConfirmButton: true,
+                                    }, function () {
+                                        vm.arrayList.remove(item);
+                                        vm.reset();
+                                        vm.count(vm.count() - 1);
+                                        swal.close();
+                                    });
+                                }
+                            },
+                            error: function () {
+                                swal({
+                                    title: "Error",
+                                    timer: 3000,
+                                    type: "error",
+                                    showConfirmButton: true,
+                                }, function () {
+                                    swal.close();
+                                });
+                            }
+                        });
+                    }
+                );
+            };
+
+            ko.applyBindings(vm);
+
+        });
+
+</script>
+
+}
+
+

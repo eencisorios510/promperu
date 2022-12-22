@@ -59,6 +59,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BannerPrincipalIdioma\BLBannerPrincipalIdioma.cs" />
+    <Compile Include="BannerPrincipalIdioma\BLBannerPrincipalIdioma.partial.adm.cs" />
+    <Compile Include="BannerPrincipalIdioma\BLBannerPrincipalIdioma.partial.lnd.cs" />
+    <Compile Include="BannerPrincipalIdioma\IBLBannerPrincipalIdioma.cs" />
+    <Compile Include="BannerPrincipalIdioma\IBLBannerPrincipalIdioma.partial.adm.cs" />
+    <Compile Include="BannerPrincipalIdioma\IBLBannerPrincipalIdioma.partial.lnd.cs" />
+    <Compile Include="BannerPrincipal\BLBannerPrincipal.cs" />
+    <Compile Include="BannerPrincipal\BLBannerPrincipal.partial.adm.cs" />
+    <Compile Include="BannerPrincipal\BLBannerPrincipal.partial.lnd.cs" />
+    <Compile Include="BannerPrincipal\IBLBannerPrincipal.cs" />
+    <Compile Include="BannerPrincipal\IBLBannerPrincipal.partial.adm.cs" />
+    <Compile Include="BannerPrincipal\IBLBannerPrincipal.partial.lnd.cs" />
     <Compile Include="Departamentos\BLDepartamentos.cs" />
     <Compile Include="Departamentos\BLDepartamentos.partial.adm.cs" />
     <Compile Include="Departamentos\BLDepartamentos.partial.lnd.cs" />

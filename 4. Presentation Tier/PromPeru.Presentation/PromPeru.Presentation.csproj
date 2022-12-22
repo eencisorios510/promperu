@@ -207,6 +207,7 @@
     <Compile Include="Areas\Administrativo\Controllers\ErrorController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\HomeController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\LicenciatariosController.cs" />
+    <Compile Include="Areas\Administrativo\Controllers\BannerPrincipalController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\UsuariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\IdiomasController.cs" />
     <Compile Include="Controllers\ErrorController.cs" />
@@ -272,6 +273,27 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Resources\Administrativo\Licenciatarios\Index.en.Designer.cs">
+      <DependentUpon>Index.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerPrincipal\CrearEditar.Designer.cs">
+      <DependentUpon>CrearEditar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerPrincipal\CrearEditar.en.Designer.cs">
+      <DependentUpon>CrearEditar.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerPrincipal\Index.Designer.cs">
+      <DependentUpon>Index.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerPrincipal\Index.en.Designer.cs">
       <DependentUpon>Index.en.resx</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1454,6 +1476,8 @@
     <Content Include="Scripts\custom-print.js" />
     <Content Include="Scripts\excel-export.js" />
     <Content Include="Scripts\global-configs.js" />
+    <Content Include="Areas\Administrativo\Views\BannerPrincipal\CrearEditar.cshtml" />
+    <Content Include="Areas\Administrativo\Views\BannerPrincipal\Index.cshtml" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />
@@ -1960,6 +1984,27 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Index.Designer.cs</LastGenOutput>
       <CustomToolNamespace>Administrativo.Licenciatarios</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\BannerPrincipal\CrearEditar.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerPrincipal</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\BannerPrincipal\CrearEditar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerPrincipal</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\BannerPrincipal\Index.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerPrincipal</CustomToolNamespace>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\BannerPrincipal\Index.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerPrincipal</CustomToolNamespace>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\Administrativo\Usuarios\CrearEditar.en.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
