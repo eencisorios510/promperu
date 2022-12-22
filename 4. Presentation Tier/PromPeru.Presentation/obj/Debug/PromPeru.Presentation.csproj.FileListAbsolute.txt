@@ -311,3 +311,5 @@ D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromP
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerRegistro.Index.en.resources
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerPrincipal.CrearEditar.en.resources
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerPrincipal.Index.en.resources
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Landing.Landing.Inicio.resources
+D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Landing.Landing.Inicio.en.resources

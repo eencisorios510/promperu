@@ -26,6 +26,17 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             return View();
         }
 
+        public ActionResult Detalle(string ID_LICENCIATARIOS)
+        {
+            var model = new Licenciatarios();
+            if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
+            {
+                int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
+                model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+            }
+            return View(model);
+        }
+
         public ActionResult _FooterLanding()
         {
 
@@ -35,6 +46,13 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
         {
 
             return PartialView();
+        }
+
+        public ActionResult GetListLicenciatariosLnd(Licenciatarios model)
+        {
+
+
+            return Json(new { data = proxy.GetListLicenciatarios_Lnd(ref model), model.COUNT }, JsonRequestBehavior.AllowGet);
         }
         #endregion
 
