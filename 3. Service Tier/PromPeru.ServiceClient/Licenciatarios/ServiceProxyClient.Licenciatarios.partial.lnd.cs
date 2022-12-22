@@ -13,12 +13,20 @@ namespace PromPeru
 	public partial class ServiceProxyClient
 	{
 
-		#region [ Consultas ]
-		
-		#endregion
-		
-		#region [ Metodos ]
-		
-		#endregion
-	}
+        #region [ Consultas ]
+        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(ref Licenciatarios item)
+        {
+            try
+            {
+                return this.BL_Licenciatarios.GetListLicenciatarios_Lnd(ref item);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        #endregion
+
+        #region [ Metodos ]
+
+        #endregion
+    }
 }

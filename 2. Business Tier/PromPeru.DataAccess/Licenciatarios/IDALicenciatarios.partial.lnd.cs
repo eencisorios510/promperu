@@ -10,12 +10,12 @@ namespace PromPeru.DataAccess
 {
 	public partial interface IDALicenciatarios
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
+        ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(ref Licenciatarios item);
+        #endregion
 
-		#endregion
+        #region [ Metodos ]
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #endregion
+    }
 }
