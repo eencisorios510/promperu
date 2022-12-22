@@ -147,6 +147,12 @@
     <Compile Include="Submenu\IDASubmenu.cs" />
     <Compile Include="Submenu\IDASubmenu.partial.adm.cs" />
     <Compile Include="Submenu\IDASubmenu.partial.lnd.cs" />
+    <Compile Include="Traduccion\DATraduccion.cs" />
+    <Compile Include="Traduccion\DATraduccion.partial.adm.cs" />
+    <Compile Include="Traduccion\DATraduccion.partial.lnd.cs" />
+    <Compile Include="Traduccion\IDATraduccion.cs" />
+    <Compile Include="Traduccion\IDATraduccion.partial.adm.cs" />
+    <Compile Include="Traduccion\IDATraduccion.partial.lnd.cs" />
     <Compile Include="Usuarios\DAUsuarios.cs" />
     <Compile Include="Usuarios\DAUsuarios.partial.adm.cs" />
     <Compile Include="Usuarios\DAUsuarios.partial.lnd.cs" />

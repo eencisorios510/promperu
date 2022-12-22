@@ -132,6 +132,12 @@
     <Compile Include="Submenu\IBLSubmenu.cs" />
     <Compile Include="Submenu\IBLSubmenu.partial.adm.cs" />
     <Compile Include="Submenu\IBLSubmenu.partial.lnd.cs" />
+    <Compile Include="Traduccion\BLTraduccion.cs" />
+    <Compile Include="Traduccion\BLTraduccion.partial.adm.cs" />
+    <Compile Include="Traduccion\BLTraduccion.partial.lnd.cs" />
+    <Compile Include="Traduccion\IBLTraduccion.cs" />
+    <Compile Include="Traduccion\IBLTraduccion.partial.adm.cs" />
+    <Compile Include="Traduccion\IBLTraduccion.partial.lnd.cs" />
     <Compile Include="Usuarios\BLUsuarios.cs" />
     <Compile Include="Usuarios\BLUsuarios.partial.adm.cs" />
     <Compile Include="Usuarios\BLUsuarios.partial.lnd.cs" />

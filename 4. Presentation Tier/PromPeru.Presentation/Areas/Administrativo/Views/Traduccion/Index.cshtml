@@ -1,0 +1,216 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <ul class="breadcrumb_links">
+            <li><a href="#"><i class="fa fa-home"></i></a></li>
+            <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+            <li class="active">@Administrativo.Traduccion.Index.Lnk_Traduccion</li>
+        </ul>
+    </div>
+</div>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h2>
+                    <strong>
+                        @Administrativo.Traduccion.Index.Lnk_Traduccion
+                        &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
+                        @Administrativo.Traduccion.Index.Lbl_ListadoTraduccion
+                        <a class="btn btn-primary pull-right" data-bind="click:$root.newTraduccion"><i class="fa fa-plus"></i></a>
+                    </strong>
+                </h2>
+            </div>
+            <div class="ibox-content">
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Mostrar</label>
+                        <div class="col-md-2 col-sm-1">
+                            <select class="form-control" data-bind="options:$root.listLength,value:length"></select>
+                        </div>
+                        <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Registros</label>
+                    </div>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="table table-hover table-striped dataTable small" width="100%">
+                        <thead>
+                            <tr>
+                                <th data-bind="click:function(){order('1')}" class="text-center">
+                                    @Administrativo.Traduccion.Index.Tblh_Idioma
+                                    <i data-bind="css:sort()=='1'?classOrder:''"></i>
+                                </th>
+                                <th data-bind="click:function(){order('2')}" class="text-center">
+                                    @Administrativo.Traduccion.Index.Tblh_Titulo
+                                    <i data-bind="css:sort()=='2'?classOrder:''"></i>
+                                </th>
+                                <th data-bind="click:function(){order('3')}" class="text-center">
+                                    @Administrativo.Traduccion.Index.Tblh_Subtitulo
+                                    <i data-bind="css:sort()=='3'?classOrder:''"></i>
+                                </th>
+                                <th data-bind="click:function(){order('4')}" class="text-center">
+                                    @Administrativo.Traduccion.Index.Tblh_CampoBusqueda
+                                    <i data-bind="css:sort()=='4'?classOrder:''"></i>
+                                </th>
+                                <th data-bind="click:function(){order('5')}" class="text-center">
+                                    @Administrativo.Traduccion.Index.Tblh_BotonBusqueda
+                                    <i data-bind="css:sort()=='5'?classOrder:''"></i>
+                                </th>
+                                <th data-bind="click:function(){order('6')}" class="text-center">
+                                    @Administrativo.Traduccion.Index.Tblh_ResultadoBusqueda
+                                    <i data-bind="css:sort()=='6'?classOrder:''"></i>
+                                </th>
+                                <th class="text-center"> @Administrativo.Traduccion.Index.Tblh_Editar</th>
+                                <th class="text-center">@Administrativo.Traduccion.Index.Tblh_Eliminar</th>
+
+                            </tr>
+                        </thead>
+                        <tbody data-bind="foreach:arrayList">
+                            <tr>
+                                <td class="text-center" data-bind="text: DESC_IDIOMA"></td>
+                                <td class="text-center" data-bind="text: TITULO"></td>
+                                <td class="text-center" data-bind="text: SUBTITULO"></td>
+                                <td class="text-center" data-bind="text: CAMPO_BUSQUEDA"></td>
+                                <td class="text-center" data-bind="text: BOTON_BUSQUEDA"></td>
+                                <td class="text-center" data-bind="text: RESULTADO_BUSQUEDA"></td>
+                                <td class="text-center">
+                                    <button type="button" data-bind="click:$root.editTraduccion" class="btn btn-info btn-sm">
+                                        <i class='fa fa-pencil'></i>&nbsp; @Administrativo.Traduccion.Index.Tblb_Editar
+                                    </button>
+                                </td>
+                                <td>
+                                    <button type="button" data-bind="click:$root.deleteTraduccion" class="btn btn-danger btn-sm text-center">
+                                        <i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Administrativo.Traduccion.Index.Tblh_Eliminar
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th><select class="form-control" data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS', value:col1,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Titulo" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Subtitulo" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_CampoBusqueda" data-bind="value: col4, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_BotonBusqueda" data-bind="value: col5, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_ResultadoBusqueda" data-bind="value: col6, valueUpdate:'afterkeydown'" /></th>
+                                <th>&nbsp;</th>
+                                <th>&nbsp;</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="row" data-bind="if:count()>0">
+                    <div class="form-group">
+                        <div class="col-md-4 pull-left">
+                            @Administrativo.General.Tabla.Lbl_Mostrando <span data-bind="text:(count()==0?0:start()+1)"></span>
+                            @Administrativo.General.Tabla.Lbl_A <span data-bind="text:(registros()>=count())?count():registros()"></span>
+                            @Administrativo.General.Tabla.Lbl_De <span data-bind="text:count()"></span>
+                            @Administrativo.General.Tabla.Lbl_Registros
+                        </div>
+                        <div class="col-md-8">
+                            <ul id="pagination" class="pagination pull-right"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div data-bind="ifnot:count()>0">
+                    @Html.Partial("_NoCoincidenciasBusqueda")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/lazyloading")
+    @Scripts.Render("~/plugins/dataPicker")
+
+<script>
+
+        $(document).ready(function () {
+
+            var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListTraduccion", "Traduccion", new { Area = "Administrativo" })', 0);
+
+            vm.listIdiomas = ko.observableArray();
+            $.getJSON('@Url.Action("GetIdiomas", "Traduccion", new { Area = "Administrativo" })', function (data) {
+                vm.listIdiomas.push({ ID_IDIOMAS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listIdiomas.push(data[i])
+                }
+            });
+
+            vm.newTraduccion = function () {
+                var url = '@Url.Action("CrearEditar", "Traduccion", new { Area = "Administrativo" })?ID_TRADUCCION=' + '';
+                window.location = url;
+            };
+
+            vm.editTraduccion = function (item) {
+                var url = '@Url.Action("CrearEditar", "Traduccion", new { Area = "Administrativo" })?ID_TRADUCCION=' + ko.toJS(item.ID_TRADUCCION_E);
+                window.location = url;
+            };
+
+            vm.deleteTraduccion = function (item) {
+                swal({
+                    title: "@Html.Raw(Administrativo.General.Tabla.Msg_SeguroDeseaEliminarReg)",
+                    type: "warning",
+                    showCancelButton: true,
+                    cancelButtonText: "@Administrativo.General.Tabla.Btn_CancelarSwal",
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "@Administrativo.General.Tabla.Btn_EliminarSwal",
+                    closeOnConfirm: true
+                },
+                    function () {
+                        $.ajax({
+                            contentType: 'application/json',
+                            type: 'POST',
+                            url: '@Url.Action("DeleteTraduccion", "Traduccion", new { Area = "Administrativo" })',
+                            data: ko.toJSON(item),
+                            dataType: "json",
+                            success: function (response) {
+                                if (response) {
+                                    swal({
+                                        title: "@Html.Raw(Administrativo.General.Tabla.Msg_EliminacionExitosa)",
+                                        timer: 3000,
+                                        type: "success",
+                                        showConfirmButton: true,
+                                    }, function () {
+                                        vm.arrayList.remove(item);
+                                        vm.reset();
+                                        vm.count(vm.count() - 1);
+                                        swal.close();
+                                    });
+                                }
+                            },
+                            error: function () {
+                                swal({
+                                    title: "Error",
+                                    timer: 3000,
+                                    type: "error",
+                                    showConfirmButton: true,
+                                }, function () {
+                                    swal.close();
+                                });
+                            }
+                        });
+                    }
+                );
+            };
+
+            ko.applyBindings(vm);
+
+        });
+
+</script>
+
+}

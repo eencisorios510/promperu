@@ -127,6 +127,12 @@
     <Compile Include="Submenu\ServiceProxyClient.Submenu.cs" />
     <Compile Include="Submenu\ServiceProxyClient.Submenu.partial.adm.cs" />
     <Compile Include="Submenu\ServiceProxyClient.Submenu.partial.lnd.cs" />
+    <Compile Include="Traduccion\IServiceProxyClient.Traduccion.cs" />
+    <Compile Include="Traduccion\IServiceProxyClient.Traduccion.partial.adm.cs" />
+    <Compile Include="Traduccion\IServiceProxyClient.Traduccion.partial.lnd.cs" />
+    <Compile Include="Traduccion\ServiceProxyClient.Traduccion.cs" />
+    <Compile Include="Traduccion\ServiceProxyClient.Traduccion.partial.adm.cs" />
+    <Compile Include="Traduccion\ServiceProxyClient.Traduccion.partial.lnd.cs" />
     <Compile Include="Usuarios\IServiceProxyClient.Usuarios.cs" />
     <Compile Include="Usuarios\IServiceProxyClient.Usuarios.partial.adm.cs" />
     <Compile Include="Usuarios\IServiceProxyClient.Usuarios.partial.lnd.cs" />

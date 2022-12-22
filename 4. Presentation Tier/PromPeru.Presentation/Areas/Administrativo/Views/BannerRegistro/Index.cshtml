@@ -132,7 +132,7 @@
 
             vm.listIdiomas = ko.observableArray();
             $.getJSON('@Url.Action("GetIdiomas", "BannerRegistro", new { Area = "Administrativo" })', function (data) {
-                vm.listIdiomas.push({ ID_IDIOMAS: 'TODOS', DESCRIPCION_LARGO: '' });
+                vm.listIdiomas.push({ ID_IDIOMAS: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listIdiomas.push(data[i])
                 }

@@ -207,6 +207,7 @@
     <Compile Include="Areas\Administrativo\AdministrativoAreaRegistration.cs" />
     <Compile Include="Areas\Administrativo\Controllers\ErrorController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\HomeController.cs" />
+    <Compile Include="Areas\Administrativo\Controllers\TraduccionController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\LicenciatariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\BannerPrincipalController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\UsuariosController.cs" />
@@ -273,6 +274,30 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Tabla.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Traduccion\CrearEditar.Designer.cs">
+      <DependentUpon>CrearEditar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Traduccion\CrearEditar.en.Designer.cs">
+      <DependentUpon>CrearEditar.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Traduccion\Index.Designer.cs">
+      <DependentUpon>Index.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Resources\Administrativo\Traduccion\Index.en.Designer.cs">
+      <DependentUpon>Index.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Resources\Administrativo\Licenciatarios\Descripcion.Designer.cs">
       <DependentUpon>Descripcion.resx</DependentUpon>
@@ -1616,6 +1641,8 @@
     <Content Include="assets\images\previews\.DS_Store" />
     <Content Include="Areas\Landing\Views\web.config" />
     <Content Include="Areas\Landing\Views\_ViewStart.cshtml" />
+    <Content Include="Areas\Administrativo\Views\Traduccion\CrearEditar.cshtml" />
+    <Content Include="Areas\Administrativo\Views\Traduccion\Index.cshtml" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />
@@ -2118,6 +2145,30 @@
       <CustomToolNamespace>Administrativo.General</CustomToolNamespace>
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Tabla.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Traduccion\CrearEditar.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Traduccion</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Traduccion\CrearEditar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Traduccion</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Traduccion\Index.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Traduccion</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\Traduccion\Index.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.Traduccion</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\Administrativo\Licenciatarios\Descripcion.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

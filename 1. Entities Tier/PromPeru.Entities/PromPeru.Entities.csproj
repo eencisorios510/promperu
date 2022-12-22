@@ -96,6 +96,9 @@
     <Compile Include="Submenu\Submenu.cs" />
     <Compile Include="Submenu\Submenu.partial.adm.cs" />
     <Compile Include="Submenu\Submenu.partial.lnd.cs" />
+    <Compile Include="Traduccion\Traduccion.cs" />
+    <Compile Include="Traduccion\Traduccion.partial.adm.cs" />
+    <Compile Include="Traduccion\Traduccion.partial.lnd.cs" />
     <Compile Include="Usuarios\Usuarios.cs" />
     <Compile Include="Usuarios\Usuarios.partial.adm.cs" />
     <Compile Include="Usuarios\Usuarios.partial.lnd.cs" />
