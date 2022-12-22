@@ -10,20 +10,20 @@ using PromPeru.DataAccess;
 
 namespace PromPeru.BusinessLogic
 {
-	public partial class BLBannerPrincipalIdioma : IBLBannerPrincipalIdioma
+	public partial class BLBannerRegistro : IBLBannerRegistro
 	{
 		#region [ Propiedades ]
 
 		public IUnityContainer ContainerService { get; set; }
 
 		[Dependency]
-		public IDABannerPrincipalIdioma Repository { get; set; }
+		public IDABannerRegistro Repository { get; set; }
 
 		#endregion
 
 		#region [ Constructores ]
 
-		public BLBannerPrincipalIdioma(IDABannerPrincipalIdioma x_container)
+		public BLBannerRegistro(IDABannerRegistro x_container)
 		{
 			Repository = x_container;
 		}
@@ -32,7 +32,7 @@ namespace PromPeru.BusinessLogic
 
 		#region [ Consultas ]
 
-		public ObservableCollection<BannerPrincipalIdioma> GetAll()
+		public ObservableCollection<BannerRegistro> GetAll()
 		{
 			try
 			{
@@ -42,11 +42,11 @@ namespace PromPeru.BusinessLogic
 			{ throw ex; }
 		}
 
-		public BannerPrincipalIdioma GetOne(Int32 BANNER_PRINCIPAL_IDIOMA)
+		public BannerRegistro GetOne(Int32 ID_BANNER_REGISTRO)
 		{
 			try
 			{
-				return this.Repository.GetOne(BANNER_PRINCIPAL_IDIOMA);
+				return this.Repository.GetOne(ID_BANNER_REGISTRO);
 			}
 			catch (Exception ex)
 			{ throw ex; }
@@ -56,7 +56,7 @@ namespace PromPeru.BusinessLogic
 
 		#region [ Metodos ]
 
-		public bool Save(ref BannerPrincipalIdioma item)
+		public bool Save(ref BannerRegistro item)
 		{
 			try
 			{
@@ -66,17 +66,17 @@ namespace PromPeru.BusinessLogic
 			{ throw ex; }
 		}
 
-		public bool Delete(ref BannerPrincipalIdioma item)
+		public bool Delete(ref BannerRegistro item)
 		{
 			try
 			{
-				return this.Repository.Save(ref item);
+				return this.Repository.Delete(ref item);
 			}
 			catch (Exception ex)
 			{ throw ex; }
 		}
 
-		public bool Save(ref ObservableCollection<BannerPrincipalIdioma> items)
+		public bool Save(ref ObservableCollection<BannerRegistro> items)
 		{
 			try
 			{

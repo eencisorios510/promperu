@@ -1,17 +1,17 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+
 using PromPeru.Entities;
 
-namespace PromPeru.BusinessLogic
+namespace PromPeru.DataAccess
 {
-	public partial interface IBLBannerPrincipalIdioma
+	public partial interface IDABannerRegistro
 	{
 		#region [ Consultas ]
-
+		ObservableCollection<BannerRegistro> GetListBannerRegistro_Adm(ref BannerRegistro item);
 		#endregion
 
 		#region [ Metodos ]

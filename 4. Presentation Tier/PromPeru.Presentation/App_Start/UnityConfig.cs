@@ -62,7 +62,7 @@ namespace PromPeru.Presentation
             container.RegisterType<PromPeru.DataAccess.IDAPaises, PromPeru.DataAccess.DAPaises>();
             container.RegisterType<PromPeru.DataAccess.IDAGiros, PromPeru.DataAccess.DAGiros>();
             container.RegisterType<PromPeru.DataAccess.IDABannerPrincipal, PromPeru.DataAccess.DABannerPrincipal>();
-            container.RegisterType<PromPeru.DataAccess.IDABannerPrincipalIdioma, PromPeru.DataAccess.DABannerPrincipalIdioma>();
+            container.RegisterType<PromPeru.DataAccess.IDABannerRegistro, PromPeru.DataAccess.DABannerRegistro>();
 
 
             //----------------------[END DATA-ACCESS CLASS/INTERFACE MAPPING]------------------------------------------------
@@ -80,7 +80,7 @@ namespace PromPeru.Presentation
             container.RegisterType<PromPeru.BusinessLogic.IBLPaises, PromPeru.BusinessLogic.BLPaises>();
             container.RegisterType<PromPeru.BusinessLogic.IBLGiros, PromPeru.BusinessLogic.BLGiros>();
             container.RegisterType<PromPeru.BusinessLogic.IBLBannerPrincipal, PromPeru.BusinessLogic.BLBannerPrincipal>();
-            container.RegisterType<PromPeru.BusinessLogic.IBLBannerPrincipalIdioma, PromPeru.BusinessLogic.BLBannerPrincipalIdioma>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLBannerRegistro, PromPeru.BusinessLogic.BLBannerRegistro>();
 
             //----------------------[END BUSINESS LOGIC CLASS/INTERFACE MAPPING]-------------------------------------------
 

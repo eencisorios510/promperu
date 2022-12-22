@@ -281,3 +281,15 @@ E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPe
 E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerPrincipal.Index.resources
 E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerPrincipal.CrearEditar.en.resources
 E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerPrincipal.Index.en.resources
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\CrearEditar.resx
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\Index.resx
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\CrearEditar.en.resx
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\Index.en.resx
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\CrearEditar.Designer.cs
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\CrearEditar.en.Designer.cs
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\Index.Designer.cs
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\bin\Resources\Administrativo\BannerRegistro\Index.en.Designer.cs
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerRegistro.CrearEditar.resources
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerRegistro.Index.resources
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerRegistro.CrearEditar.en.resources
+E:\PROMPERU\promperu\4. Presentation Tier\PromPeru.Presentation\obj\Debug\PromPeru.Presentation.Resources.Administrativo.BannerRegistro.Index.en.resources

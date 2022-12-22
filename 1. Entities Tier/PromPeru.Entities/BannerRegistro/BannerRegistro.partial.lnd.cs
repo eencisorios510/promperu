@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace PromPeru.Entities
 {
 
-	public partial class BannerPrincipalIdioma
+	public partial class BannerRegistro
 	{
 		#region [ Variables ]
 

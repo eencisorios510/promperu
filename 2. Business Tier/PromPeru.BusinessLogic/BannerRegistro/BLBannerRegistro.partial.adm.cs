@@ -8,10 +8,18 @@ using PromPeru.Entities;
 
 namespace PromPeru.BusinessLogic
 {
-	public partial class BLBannerPrincipalIdioma
+	public partial class BLBannerRegistro
 	{
 		#region [ Consultas ]
-
+		public ObservableCollection<BannerRegistro> GetListBannerRegistro_Adm(ref BannerRegistro item)
+		{
+			try
+			{
+				return this.Repository.GetListBannerRegistro_Adm(ref item);
+			}
+			catch (Exception ex)
+			{ throw ex; }
+		}
 		#endregion
 
 		#region [ Metodos ]

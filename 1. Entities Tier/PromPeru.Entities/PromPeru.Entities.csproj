@@ -52,12 +52,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BannerPrincipalIdioma\BannerPrincipalIdioma.cs" />
-    <Compile Include="BannerPrincipalIdioma\BannerPrincipalIdioma.partial.adm.cs" />
-    <Compile Include="BannerPrincipalIdioma\BannerPrincipalIdioma.partial.lnd.cs" />
     <Compile Include="BannerPrincipal\BannerPrincipal.cs" />
     <Compile Include="BannerPrincipal\BannerPrincipal.partial.adm.cs" />
     <Compile Include="BannerPrincipal\BannerPrincipal.partial.lnd.cs" />
+    <Compile Include="BannerRegistro\BannerRegistro.cs" />
+    <Compile Include="BannerRegistro\BannerRegistro.partial.adm.cs" />
+    <Compile Include="BannerRegistro\BannerRegistro.partial.lnd.cs" />
     <Compile Include="Context\ErrorDetail.cs" />
     <Compile Include="Context\InstanceEntity.cs" />
     <Compile Include="Context\Utils.cs" />

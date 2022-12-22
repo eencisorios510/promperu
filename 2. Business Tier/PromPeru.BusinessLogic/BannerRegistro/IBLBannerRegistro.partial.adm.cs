@@ -4,22 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Collections.ObjectModel;
-using Unity;
-using PromPeru.BusinessLogic;
 using PromPeru.Entities;
 
-namespace PromPeru
+namespace PromPeru.BusinessLogic
 {
-	public partial interface IServiceProxyClient
+	public partial interface IBLBannerRegistro
 	{
-
 		#region [ Consultas ]
-
+		ObservableCollection<BannerRegistro> GetListBannerRegistro_Adm(ref BannerRegistro item);
 		#endregion
 
 		#region [ Metodos ]
 
 		#endregion
-
 	}
 }

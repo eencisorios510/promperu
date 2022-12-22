@@ -81,6 +81,31 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return null;
         }
 
+        public FileResult DownLoadFile_BannerRegistro(string doc)
+        {
+            try
+            {
+                byte[] fileContent = null;
+
+                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoBannerRegistro"];
+                var sFileLocation = Path.Combine(directorio_virtual, doc);
+
+                if (!System.IO.File.Exists(sFileLocation))
+                {
+                    return null;
+                }
+
+                fileContent = System.IO.File.ReadAllBytes(sFileLocation);
+
+                return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, doc);
+            }
+            catch (Exception exc)
+            {
+
+            }
+            return null;
+        }
+
         [HttpPost]
         public void RemoveFiles(string id)
         {

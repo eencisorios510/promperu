@@ -1,14 +1,14 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Transactions;
 using PromPeru.Entities;
 
 namespace PromPeru.BusinessLogic
 {
-	public partial interface IBLBannerPrincipalIdioma
+	public partial class BLBannerRegistro
 	{
 		#region [ Consultas ]
 

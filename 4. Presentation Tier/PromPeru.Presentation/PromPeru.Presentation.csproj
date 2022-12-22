@@ -202,6 +202,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\UnityConfig.cs" />
     <Compile Include="App_Start\UnityMvcActivator.cs" />
+    <Compile Include="Areas\Administrativo\Controllers\BannerRegistroController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\DashBoardController.cs" />
     <Compile Include="Areas\Administrativo\AdministrativoAreaRegistration.cs" />
     <Compile Include="Areas\Administrativo\Controllers\ErrorController.cs" />
@@ -236,6 +237,30 @@
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerRegistro\CrearEditar.Designer.cs">
+      <DependentUpon>CrearEditar.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerRegistro\CrearEditar.en.Designer.cs">
+      <DependentUpon>CrearEditar.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerRegistro\Index.Designer.cs">
+      <DependentUpon>Index.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Resources\Administrativo\BannerRegistro\Index.en.Designer.cs">
+      <DependentUpon>Index.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Resources\Administrativo\General\Tabla.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -1478,6 +1503,8 @@
     <Content Include="Scripts\global-configs.js" />
     <Content Include="Areas\Administrativo\Views\BannerPrincipal\CrearEditar.cshtml" />
     <Content Include="Areas\Administrativo\Views\BannerPrincipal\Index.cshtml" />
+    <Content Include="Areas\Administrativo\Views\BannerRegistro\CrearEditar.cshtml" />
+    <Content Include="Areas\Administrativo\Views\BannerRegistro\Index.cshtml" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />
@@ -1945,6 +1972,30 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resource.Es.resx" />
+    <EmbeddedResource Include="Resources\Administrativo\BannerRegistro\CrearEditar.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerRegistro</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\BannerRegistro\CrearEditar.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>CrearEditar.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerRegistro</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\BannerRegistro\Index.en.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.en.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerRegistro</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Administrativo\BannerRegistro\Index.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Index.Designer.cs</LastGenOutput>
+      <CustomToolNamespace>Administrativo.BannerRegistro</CustomToolNamespace>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
     <EmbeddedResource Include="Resources\Administrativo\General\Tabla.en.resx">
       <CustomToolNamespace>Administrativo.General</CustomToolNamespace>
       <Generator>PublicResXFileCodeGenerator</Generator>

@@ -7,14 +7,14 @@ using System.Threading.Tasks;
 namespace PromPeru.Entities
 {
 	[Serializable()]
-	public partial class BannerPrincipalIdioma
+	public partial class BannerRegistro
 	{
 		#region [ Variables ]
 
-		private Int32 m_banner_principal_idioma;
-		private Int32 m_id_banner_principal;
+		private Int32 m_id_banner_registro;
 		private Int32 m_id_idiomas;
 		private string m_descripcion;
+		private string m_archivo;
 		private string m_usrmod;
 		private string m_fechamod;
 		private string m_horamod;
@@ -27,9 +27,9 @@ namespace PromPeru.Entities
 
 		#region [ Constructores ]
 		/// <summary>
-		/// Inicializar una nueva instancia de la clase BannerPrincipalIdioma.
+		/// Inicializar una nueva instancia de la clase BannerRegistro.
 		/// </summary>
-		public BannerPrincipalIdioma()
+		public BannerRegistro()
 		{ }
 
 		#endregion
@@ -37,30 +37,16 @@ namespace PromPeru.Entities
 		#region [ Propiedades ]
 
 				/// <summary>
-		/// Gets or sets el valor de: BANNER_PRINCIPAL_IDIOMA.
+		/// Gets or sets el valor de: ID_BANNER_REGISTRO.
 		/// </summary>
-		public Int32 BANNER_PRINCIPAL_IDIOMA
+		public Int32 ID_BANNER_REGISTRO
 		{
-			get { return m_banner_principal_idioma; }
+			get { return m_id_banner_registro; }
 			set
 			{
-				if (m_banner_principal_idioma != value)
+				if (m_id_banner_registro != value)
 				{
-					m_banner_principal_idioma = value;
-				}
-			}
-		}
-		/// <summary>
-		/// Gets or sets el valor de: ID_BANNER_PRINCIPAL.
-		/// </summary>
-		public Int32 ID_BANNER_PRINCIPAL
-		{
-			get { return m_id_banner_principal; }
-			set
-			{
-				if (m_id_banner_principal != value)
-				{
-					m_id_banner_principal = value;
+					m_id_banner_registro = value;
 				}
 			}
 		}
@@ -89,6 +75,20 @@ namespace PromPeru.Entities
 				if (m_descripcion != value)
 				{
 					m_descripcion = value;
+				}
+			}
+		}
+		/// <summary>
+		/// Gets or sets el valor de: ARCHIVO.
+		/// </summary>
+		public string ARCHIVO
+		{
+			get { return m_archivo; }
+			set
+			{
+				if (m_archivo != value)
+				{
+					m_archivo = value;
 				}
 			}
 		}

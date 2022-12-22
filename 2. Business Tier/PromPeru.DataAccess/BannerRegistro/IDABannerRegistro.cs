@@ -7,21 +7,21 @@ using PromPeru.Entities;
 
 namespace PromPeru.DataAccess
 {
-	public partial interface IDABannerPrincipalIdioma
+	public partial interface IDABannerRegistro
 	{
 		#region [ Consultas ]
 
-		ObservableCollection<BannerPrincipalIdioma> GetAll();
+		ObservableCollection<BannerRegistro> GetAll();
 
-		BannerPrincipalIdioma GetOne(Int32 BANNER_PRINCIPAL_IDIOMA);
+		BannerRegistro GetOne(Int32 ID_BANNER_REGISTRO);
 
 		#endregion
 
 		#region [ Metodos ]
 
-		bool Save(ref BannerPrincipalIdioma item);
+		bool Save(ref BannerRegistro item);
 
-		bool Delete(ref BannerPrincipalIdioma item);
+		bool Delete(ref BannerRegistro item);
 
 		#endregion
 	}

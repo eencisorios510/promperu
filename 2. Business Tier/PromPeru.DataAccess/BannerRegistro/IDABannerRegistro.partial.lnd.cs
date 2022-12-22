@@ -1,24 +1,21 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using Unity;
-using PromPeru.BusinessLogic;
+
 using PromPeru.Entities;
 
-namespace PromPeru
+namespace PromPeru.DataAccess
 {
-	public partial class ServiceProxyClient
+	public partial interface IDABannerRegistro
 	{
-
 		#region [ Consultas ]
-		
+
 		#endregion
-		
+
 		#region [ Metodos ]
-		
+
 		#endregion
 	}
 }
