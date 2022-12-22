@@ -1,0 +1,624 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_layoutLanding.cshtml";
+}
+
+<div class="contenedor pt-4 pt-lg-5">
+
+    <h1 class="text-center fomt-h3 font-lg-h1 mb-4 fw-bold">
+        Directorio de Licenciatarios y Marcas Sectoriales
+    </h1>
+
+    <div class="bg-gray-bg rounded p-3 px-lg-4 border mb-5">
+        <h2 class="font-h6 font-lg-h5 text-gray mb-3">Buscador de licencitarios</h2>
+
+        <form action="">
+            <div class="d-md-flex pb-lg-1">
+                <div class="mb-3 mb-lg-0 me-lg-3 position-relative">
+                    <input type="text" size="35" class="form-control" placeholder="Buscar nombre o razón social" value="" />
+
+                </div>
+
+                <div class="mb-3 mb-lg-0 me-lg-3">
+                    <input type="text" size="20" class="form-control" placeholder="Buscar por documento" />
+                </div>
+
+                <div class="mb-3 mb-lg-0 me-lg-3">
+                    <select name="" id="" class="form-select busquedaGiro">
+                        <option value="">
+                            Todos los giros
+                        </option>
+                    </select>
+                </div>
+
+                <div class="">
+                    <button class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" style="background-color: #da291c !important;">
+
+                        <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.5 12.5C7.83123 12.4997 9.1241 12.0541 10.1728 11.234L13.4697 14.531L14.5303 13.4705L11.2333 10.1735C12.0538 9.12475 12.4997 7.83158 12.5 6.5C12.5 3.19175 9.80825 0.5 6.5 0.5C3.19175 0.5 0.5 3.19175 0.5 6.5C0.5 9.80825 3.19175 12.5 6.5 12.5ZM6.5 2C8.98175 2 11 4.01825 11 6.5C11 8.98175 8.98175 11 6.5 11C4.01825 11 2 8.98175 2 6.5C2 4.01825 4.01825 2 6.5 2Z" />
+                        </svg>
+
+                        Buscar
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="d-md-flex align-items-center mb-4">
+        <h2 class="font-h4 font-lg-h3 mb-3 mb-lg-0">
+            <span class="fw-bold">Listado de licenciatarios</span> (1,510)
+        </h2>
+
+        <div class="d-flex align-items-center ms-auto">
+            <div class="me-2 font-h7 mb-0">
+                Ordenar
+            </div>
+
+            <select name="" id="" class="form-select">
+                <option value="">Nombre</option>
+                <option value="">A-Z</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="grid grid-2 grid-md-4 mb-4">
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/01.jpg" srcset="../assets/images/logos/01@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    G & S GESTION Y SISTEMAS S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/02.jpg" srcset="../assets/images/logos/02@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    ASOCIACIÓN DE EXPORTADORES
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/03.jpg" srcset="../assets/images/logos/03@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    ORGANIZACIONES PRODUCTORAS DE CAFE Y CACAO DEL PERU
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/04.jpg" srcset="../assets/images/logos/04@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    BABY INDUSTRIAS DEL PERÚ E.I.R.L.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/05.jpg" srcset="../assets/images/logos/05@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    ALPAGA LE MONDE SARL
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/06.jpg" srcset="../assets/images/logos/06@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    SANTIAGO QUEIROLO S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/07.jpg" srcset="../assets/images/logos/07@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    NOVAL COMPANY S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/08.jpg" srcset="../assets/images/logos/08@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    INKA"S BERRIES S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/09.jpg" srcset="../assets/images/logos/09@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    WHITE LION NUTS S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/10.jpg" srcset="../assets/images/logos/10@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    IMPORTADORA Y EXPORTADORA DOÑA ISABEL E.I.R.L.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/11.jpg" srcset="../assets/images/logos/11@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    E-BUSINESS INTERCHANGE ZONE S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/12.jpg" srcset="../assets/images/logos/12@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    DESTILERIA LA CARAVEDO S.R.L.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/13.jpg" srcset="../assets/images/logos/13@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    VIÑA TACAMA S.A.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/14.jpg" srcset="../assets/images/logos/14@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    OLEAGINOSAS AMAZONICAS S.A
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/15.jpg" srcset="../assets/images/logos/15@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    DIAMANTA S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/16.jpg" srcset="../assets/images/logos/16@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    TRANSFORMACIONES QUIMICAS DEL PERU S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/17.jpg" srcset="../assets/images/logos/17@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    ASOCIACIÓN DE EXPORTADORES
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/18.jpg" srcset="../assets/images/logos/18@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    GRUPO COMERCIAL CAMPO VERDE S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/19.jpg" srcset="../assets/images/logos/19@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    INCALPACA TEXTILES PERUANOS DE EXPORTACION S.A.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
+            <a href="pagina.html" class="mb-3">
+                <img src="../assets/images/logos/20.jpg" srcset="../assets/images/logos/20@2x.jpg 2x" class="w-100 d-block"
+                     alt="" />
+            </a>
+
+            <div class="flex-1 d-flex align-items-center justify-content-center">
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
+                    G & S GESTION Y SISTEMAS S.A.C.
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a href="pagina.html" class="botonSecondario">
+                    <span class="me-2">Conoce más</span>
+
+                    <div class="iconoCirculo">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
+                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mb-4">
+        <div class="paginacion mb-5">
+            <div class="paginacionItem paginacionControl">
+                <svg width="14" height="12" viewBox="0 0 14 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.5859 11.9494L6.87891 6.09967L12.5859 0.25L13.9999 1.69935L9.70691 6.09967L13.9999 10.5L12.5859 11.9494Z" />
+                    <path d="M6.58591 11.9494L0.878906 6.09967L6.58591 0.25L7.9999 1.69935L3.70691 6.09967L7.9999 10.5L6.58591 11.9494Z" />
+                </svg>
+            </div>
+            <div class="paginacionItem">
+                <svg width="8" height="12" viewBox="0 0 8 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.586 11.9494L0.879002 6.09967L6.586 0.25L8 1.69935L3.707 6.09967L8 10.5L6.586 11.9494Z" />
+                </svg>
+            </div>
+            <div class="paginacionItem paginacionActivo">
+                1
+            </div>
+            <div class="mx-2">
+                2
+            </div>
+            <div class="mx-2">
+                3
+            </div>
+            <div class="paginacionMas">
+                ....
+            </div>
+            <div class="paginacionItem">
+                9
+            </div>
+            <div class="paginacionItem paginacionControl">
+                <svg width="8" height="12" viewBox="0 0 8 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.414 11.9494L7.121 6.09967L1.414 0.25L0 1.69935L4.293 6.09967L0 10.5L1.414 11.9494Z"
+                          fill="#999999" />
+                </svg>
+            </div>
+            <div class="paginacionItem paginacionControl">
+                <svg width="14" height="12" viewBox="0 0 14 12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.293 11.9494L8 6.09967L2.293 0.25L0.879002 1.69935L5.172 6.09967L0.879002 10.5L2.293 11.9494Z" />
+                    <path d="M8.293 11.9494L14 6.09967L8.293 0.25L6.879 1.69935L11.172 6.09967L6.879 10.5L8.293 11.9494Z" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<div class="bg-gray py-5">
+    <div class="contenedor py-lg-4">
+        <div class="row">
+            <div class="col-lg-6">
+                <p class="mb-0 text-center font-h5 px-lg-4 lh-15 mb-4 mb-lg-0">
+                    Súmale valor a tu marca, llevando la Marca Perú y las marcas sectoriales. Solicítalas a través de nuestro
+                    Programa de Licenciatarios.
+                </p>
+            </div>
+            <div class="col-lg-5 ms-lg-auto">
+                <a href="#" class="btn btn-danger fw-bold d-block py-3 rounded-4 font-h4 mb-0 ms-lg-4 h-auto" style="background-color: #da291c;">
+                    Únete ahora
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+
+}
+
+@section Scripts {
+
+
+    <script>
+
+    </script>
+
+}

@@ -1,0 +1,106 @@
+.font-h1,
+.font-h2,
+.font-h3,
+.font-h4,
+.font-h5,
+.font-h6,
+.font-h7 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.font-h1 {
+  font-size: 32px !important;
+}
+.font-h2 {
+  font-size: 24px !important;
+}
+.font-h3 {
+  font-size: 22px !important;
+}
+.font-h4 {
+  font-size: 20px !important;
+}
+.font-h5 {
+  font-size: 18px !important;
+}
+.font-h6 {
+  font-size: 16px !important;
+}
+.font-h7 {
+  font-size: 14px !important;
+}
+
+@media (min-width: 576px) {
+  .font-sm-h1 {
+    font-size: 32px !important;
+  }
+  .font-sm-h2 {
+    font-size: 24px !important;
+  }
+  .font-sm-h3 {
+    font-size: 22px !important;
+  }
+  .font-sm-h4 {
+    font-size: 20px !important;
+  }
+  .font-sm-h5 {
+    font-size: 18px !important;
+  }
+  .font-sm-h6 {
+    font-size: 16px !important;
+  }
+  .font-sm-h7 {
+    font-size: 14px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .font-md-h1 {
+    font-size: 32px !important;
+  }
+  .font-md-h2 {
+    font-size: 24px !important;
+  }
+  .font-md-h3 {
+    font-size: 22px !important;
+  }
+  .font-md-h4 {
+    font-size: 20px !important;
+  }
+  .font-md-h5 {
+    font-size: 18px !important;
+  }
+  .font-md-h6 {
+    font-size: 16px !important;
+  }
+  .font-md-h7 {
+    font-size: 14px !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .font-lg-h1 {
+    font-size: 32px !important;
+  }
+  .font-lg-h2 {
+    font-size: 24px !important;
+  }
+  .font-lg-h3 {
+    font-size: 22px !important;
+  }
+  .font-lg-h4 {
+    font-size: 20px !important;
+  }
+  .font-lg-h5 {
+    font-size: 18px !important;
+  }
+  .font-lg-h6 {
+    font-size: 16px !important;
+  }
+  .font-lg-h7 {
+    font-size: 14px !important;
+  }
+}

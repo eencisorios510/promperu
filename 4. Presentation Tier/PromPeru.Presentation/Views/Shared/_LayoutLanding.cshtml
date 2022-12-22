@@ -1,0 +1,109 @@
+﻿@using System.Configuration;
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PromPeru</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Fonts/font-awesome/css/font-awesome.css" rel="stylesheet">
+    <link href="~/assets/css/vendor/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/assets/css/fonts.css" rel="stylesheet" />
+    <link href="~/assets/css/heading.css" rel="stylesheet" />
+    <link href="~/assets/css/menu.css" rel="stylesheet" />
+    <link href="~/assets/css/style.css" rel="stylesheet" />
+
+
+    <link href="~/Content/animate.css" rel="stylesheet">
+    <link href="~/Content/style.css" rel="stylesheet">
+
+    @if (IsSectionDefined("Styles"))
+    {@RenderSection("Styles", required: false)}
+
+
+    <style>
+        .carousel-inner > .item {
+            height: 100%;
+            width: 100%;
+        }
+
+        .carousel-item,
+        .carousel-inner,
+        .carousel-inner img {
+            height: 100%;
+            width: 100%;
+        }
+        /* Modal Login IE9 */
+        .center-ie9 {
+            width: 800px \0/IE9 !important;
+        }
+
+        .carousel {
+            height: 100% !important;
+            width: 100% !important;
+        }
+    </style>
+</head>
+<body style="background-color:white !important;" >
+    <style>
+        #invoice {
+            min-height: 1000px;
+        }
+
+        .footer {
+            width: 100%;
+            position: relative !important;
+        }
+
+        .invoice {
+            position: relative;
+            min-height: 780px;
+        }
+
+        .headerMain {
+            padding: 0px;
+        }
+    </style>
+    <div id="invoice">
+
+        @Html.Action("_HeaderLanding", "Landing")
+        <main>
+            @RenderBody()
+        </main>
+        @Html.Action("_FooterLanding", "Landing")
+
+    </div>
+ 
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/knockoutJS")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/plugins/slimScroll")
+    @Scripts.Render("~/bundles/inspinia")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/validate")
+    @Scripts.Render("~/plugins/waitMe")
+    @Scripts.Render("~/plugins/utils")
+    @Scripts.Render("~/plugins/global-configs")
+    @Scripts.Render("~/bundles/skinConfig")
+    @Scripts.Render("~/plugins/searchers")
+    @Scripts.Render("~/plugins/pagination")
+    @RenderSection("scripts", required: false)
+
+
+</body>
+</html>
+<script>
+
+</script>
+<script>
+
+    $(document).ready(function () {
+ 
+
+    });
+
+
+</script>
