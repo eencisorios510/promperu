@@ -56,6 +56,8 @@ namespace PromPeru.Presentation
             return Json(captcha.Value, JsonRequestBehavior.AllowGet);
         }
 
+        public ActionResult newCuenta() { return View(); }
+
         [HttpGet]
         public JsonResult LoginValidarIntentos(string EMAIL)
         {
@@ -157,6 +159,17 @@ namespace PromPeru.Presentation
             FormsAuthentication.RedirectToLoginPage();
             return PartialView("_RedirectToLogin");
         }
+
+        public ActionResult SaveUsuario(Usuarios model)
+        {
+            model.USUARIO = "20307167442";
+            model.TIPO = "ADM";
+            model.ACTIVO = "SI";
+            model.Instance = InstanceEntity.New;
+            bool result = proxy.SaveUsuario(ref model);
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
         #endregion
 
     }
