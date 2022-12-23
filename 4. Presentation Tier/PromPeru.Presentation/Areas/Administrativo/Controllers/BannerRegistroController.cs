@@ -72,27 +72,32 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
             //--------------------------------------sube archivo---------------------------------
             Dictionary<string, HttpPostedFile> hashDocumentos = (Dictionary<string, HttpPostedFile>)Session["hashDocumentos"];
-            var file = hashDocumentos["-1"];
 
-            String ext = System.IO.Path.GetExtension(file.FileName);
+            if (hashDocumentos != null)
+            {
+                var file = hashDocumentos["-1"];
 
-            string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoBannerRegistro"];
-            if (!Directory.Exists(directorio_virtual))
-            {
-                Directory.CreateDirectory(directorio_virtual);
-            }
-            if (file.ContentLength > 0)
-            {
-                var sFileLocation = Path.Combine(directorio_virtual, file.FileName);
-                model.ARCHIVO = file.FileName;
-                if (System.IO.File.Exists(sFileLocation))
+                String ext = System.IO.Path.GetExtension(file.FileName);
+
+                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoBannerRegistro"];
+                if (!Directory.Exists(directorio_virtual))
                 {
-                    System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
-                    System.IO.File.Delete(sFileLocation);
+                    Directory.CreateDirectory(directorio_virtual);
                 }
-                file.SaveAs(sFileLocation);
+                if (file.ContentLength > 0)
+                {
+                    var sFileLocation = Path.Combine(directorio_virtual, file.FileName);
+                    model.ARCHIVO = file.FileName;
+                    if (System.IO.File.Exists(sFileLocation))
+                    {
+                        System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
+                        System.IO.File.Delete(sFileLocation);
+                    }
+                    file.SaveAs(sFileLocation);
 
+                }
             }
+         
             //--------------------------------------sube archivo---------------------------------
 
             model.Instance = model.ID_BANNER_REGISTRO > 0 ? InstanceEntity.Modify : InstanceEntity.New;
