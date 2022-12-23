@@ -127,7 +127,7 @@
     <value>El guardado del Idioma no fue posible, puede que ya exista</value>
   </data>
   <data name="Lbl_EditarTraduccion" xml:space="preserve">
-    <value>Editar Traduccion</value>
+    <value>Editar Traducción</value>
   </data>
   <data name="Plh_IdPartesCursados" xml:space="preserve">
     <value>ID Partes Cursados</value>
@@ -151,10 +151,10 @@
     <value>Cargo Denunciante</value>
   </data>
   <data name="Lbl_CodigoTraduccion" xml:space="preserve">
-    <value>Código de Traduccion</value>
+    <value>Código de Traducción</value>
   </data>
   <data name="Lbl_CrearTraduccion" xml:space="preserve">
-    <value>Crear Traduccion</value>
+    <value>Crear Traducción</value>
   </data>
   <data name="Lbl_Hora" xml:space="preserve">
     <value>Hora</value>

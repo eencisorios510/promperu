@@ -118,13 +118,13 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Lbl_ListadoTraduccion" xml:space="preserve">
-    <value>Listado de Traduccion</value>
+    <value>Listado de Traducción</value>
   </data>
   <data name="Lnk_PartesCursados" xml:space="preserve">
     <value>Administrar Partes Cursados</value>
   </data>
   <data name="Lnk_Traduccion" xml:space="preserve">
-    <value>Administrar Traduccion</value>
+    <value>Administrar Traducción</value>
   </data>
   <data name="Tblb_Editar" xml:space="preserve">
     <value>Editar</value>
