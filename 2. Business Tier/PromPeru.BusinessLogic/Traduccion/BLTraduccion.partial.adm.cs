@@ -20,6 +20,15 @@ namespace PromPeru.BusinessLogic
             catch (Exception ex)
             { throw ex; }
         }
+        public Traduccion GetOnePorIdioma(Int32 ID_IDIOMAS)
+        {
+            try
+            {
+                return this.Repository.GetOnePorIdioma(ID_IDIOMAS);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

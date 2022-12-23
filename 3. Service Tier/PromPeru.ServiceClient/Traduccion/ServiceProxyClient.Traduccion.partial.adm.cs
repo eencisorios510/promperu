@@ -23,10 +23,20 @@ namespace PromPeru
 			catch (Exception ex)
 			{ throw ex; }
 		}
-		#endregion
 
-		#region [ Metodos ]
+        public Traduccion GetOnePorIdioma(Int32 ID_IDIOMAS)
+        {
+            try
+            {
+                return this.BL_Traduccion.GetOnePorIdioma(ID_IDIOMAS);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        #endregion
 
-		#endregion
-	}
+        #region [ Metodos ]
+
+        #endregion
+    }
 }

@@ -1,6 +1,7 @@
 ﻿using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
 using System;
+using System.Configuration;
 using System.Web.Mvc;
 
 namespace PromPeru.Presentation.Areas.Administrativo.Controllers
@@ -74,6 +75,14 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var result = proxy.GetAllIdiomas();
 
             return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        public JsonResult ValidarIdIdioma(string ID_IDIOMAS)
+        {
+            bool isValid = proxy.GetOnePorIdioma(Convert.ToInt32(ID_IDIOMAS)) == null ? true : false;
+
+            return Json(isValid, JsonRequestBehavior.AllowGet);
         }
         #endregion
 

@@ -12,10 +12,11 @@ namespace PromPeru.DataAccess
 	{
 		#region [ Consultas ]
 		ObservableCollection<Traduccion> GetListTraduccion_Adm(ref Traduccion item);
-		#endregion
+        Traduccion GetOnePorIdioma(Int32 ID_IDIOMAS);
+        #endregion
 
-		#region [ Metodos ]
+        #region [ Metodos ]
 
-		#endregion
-	}
+        #endregion
+    }
 }

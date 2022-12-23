@@ -49,7 +49,7 @@
                                             <label>* @Administrativo.Traduccion.CrearEditar.Lbl_Idioma </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <select class="form-control" name="ID_IDIOMAS" data-bind="options:listIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
+                                            <select class="form-control" name="ID_IDIOMAS" id="cmbIdioma" data-bind="options:listIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
                                             </select>
                                         </div>
                                     </div>
@@ -260,7 +260,17 @@
         $("#form-valide-traduccion").validate({
             rules: {
                 "ID_IDIOMAS": {
-                    required: true
+                    required: true,
+                    remote: {
+                            url: '@Url.Action("ValidarIdIdioma", "Traduccion", new { Area = "Administrativo" })',
+                            type: "POST",
+                            data: {
+                                ID_IDIOMAS: function () {
+                                    return $("#cmbIdioma").val();
+                                }
+                            }
+                        }
+                    
                 },
                 "TITULO": {
                     required: true
@@ -280,7 +290,8 @@
             },
             messages: {
                 "ID_IDIOMAS": {
-                    required: "@Administrativo.Traduccion.CrearEditar.Val_IdiomaRequerido"
+                    required: "@Administrativo.Traduccion.CrearEditar.Val_IdiomaRequerido",
+                    remote: "Traduccion con este idioma ya existe"
                 },
                 "TITULO": {
                     required: "@Administrativo.Traduccion.CrearEditar.Val_TituloRequerido",
