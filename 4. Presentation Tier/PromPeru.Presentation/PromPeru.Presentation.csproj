@@ -207,6 +207,7 @@
     <Compile Include="Areas\Administrativo\AdministrativoAreaRegistration.cs" />
     <Compile Include="Areas\Administrativo\Controllers\ErrorController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\HomeController.cs" />
+    <Compile Include="Areas\Administrativo\Controllers\InportacionController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\TraduccionController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\LicenciatariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\BannerPrincipalController.cs" />
@@ -1654,6 +1655,7 @@
     <Content Include="Areas\Administrativo\Views\Traduccion\CrearEditar.cshtml" />
     <Content Include="Areas\Administrativo\Views\Traduccion\Index.cshtml" />
     <Content Include="Areas\Landing\Views\Landing\Detalle.cshtml" />
+    <Content Include="Areas\Administrativo\Views\Inportacion\Index.cshtml" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />

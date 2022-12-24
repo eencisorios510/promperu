@@ -1,0 +1,223 @@
+﻿@model PromPeru.Entities.Licenciatarios
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <ul class="breadcrumb_links">
+            <li><a href="#"><i class="fa fa-home"></i></a></li>
+            <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+            <li class="active">Importar Datos</li>
+        </ul>
+    </div>
+</div>
+<div class="row wrapper border-bottom white-bg page-heading" data-bind="with:importarDatos">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-title">
+                <h2>
+                    <strong>
+                        Elegir Archivo
+                    </strong>
+                </h2>
+            </div>
+            <div class="ibox-content">
+                <form class="form-horizontal" id="form-valide-importarDatos" name="form-valide-importarDatos">
+                    @*<div class="form-group">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="col-md-6">
+                                    <label>Elegir Archivo </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>*@
+                    <div class="form-group">
+
+
+                        <div class="col-md-4">
+                            <div class="dropzone" id="dropzoneForm">
+                                <div class="fallback">
+                                    <input type="file" id="fileDoc" name="file" />
+                                </div>
+                            </div>
+                            <input type="hidden" name="ARCHIVO" id="hdArchivo" />
+                        </div>
+                        <div class="col-md-2">
+                            <p><strong>Excel</strong></p>
+                            <label class="label label-danger" style="text-align:center"><span id="txtExtensiones">.xlsx</span></label>
+                        </div>
+
+                    </div>
+
+
+                    <br />
+                    <br />
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <button data-bind="click:$root.saveImportarDatos" class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" style="background-color: #da291c !important;">
+                                Importar Datos
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/plugins/clockpickerSecondStyles")
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+    @Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
+    @Styles.Render("~/Content/plugins/summernoteStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/clockpickerSecond")
+    @Scripts.Render("~/plugins/validate")
+    @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/summernote")
+
+    <script>
+
+    Dropzone.autoDiscover = false;
+        function ImportarDatos(item) {
+            var self = this;
+            self.ARCHIVO = item.ARCHIVO ? ko.observable(item.ARCHIVO) : ko.observable();
+        };
+
+    function ViewModelImportarDatos(model) {
+        var self = this;
+
+
+
+        self.importarDatos = new ImportarDatos(model);
+
+
+            self.saveImportarDatos = function () {
+                if ($("#form-valide-importarDatos").valid()) {
+                    $.ajax({
+                        global: true,
+                        contentType: 'application/json',
+                        type: 'POST',
+                        url: '@Url.Action("SaveBannerRegistro", "BannerRegistro", new { Area = "Administrativo" })',
+                        data: ko.toJSON(ko.toJS(self.bannerRegistro))
+                    })
+                        .done(self.successSave)
+                        .fail(self.errorSave);
+                }
+            }
+
+            self.successSave = function (result) {
+                if (result) {
+                    swal({
+                        title: "@Administrativo.General.Tabla.Msg_GuardarInformacion",
+                        timer: 3000,
+                        type: "success",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                    });
+                } else {
+                    swal({
+                        title: "Ocurrio un error, no se pudo importar los Datos",
+                        timer: 3000,
+                        type: "error",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                    });
+                }
+            }
+
+            self.errorSave = function (e) {
+                swal({
+                    title: "@Administrativo.General.Tabla.Msg_Error",
+                    timer: 3000,
+                    type: "error",
+                    showConfirmButton: true,
+                }, function () {
+                    swal.close();
+                });
+            }
+
+
+        };
+
+
+    $(document).ready(function () {
+        var vm = new ViewModelImportarDatos(@Html.HtmlConvertToJson(Model));
+
+
+
+        ko.applyBindings(vm, $('#importarDatos')[0]);
+    });
+
+        var uploadFiles = $("div#dropzoneForm").dropzone({
+            url: '@Url.Content("~/helpers/UploadFiles.ashx?")',
+            paramName: "file,-1",
+            maxFilesize: @System.Configuration.ConfigurationManager.AppSettings["Dropzone_MaxFileSize_MB"],
+            maxFiles: 1,
+            uploadMultiple: false,
+            addRemoveLinks: true,
+            removedfile: function (file) {
+                file.previewElement.parentNode.removeChild(file.previewElement)
+                if (file.status == 'success') {
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("RemoveFiles", "Home", new { Area = "Administrativo" })',
+                        data: { id: "-1" }
+                    });
+                    $('#hdArchivo').val('');
+                    $('#hdArchivo').valid();
+                }
+            },
+            dictRemoveFile: "@General.Dropzone.Msg_Eliminar",
+            dictFileTooBig: "@Html.Raw(General.Dropzone.Msg_TamañoArchivo)",
+            maxfilesexceeded: function (file) {
+                this.removeAllFiles();
+                this.addFile(file);
+            },
+            accept: function (file, done) {
+                if ($('#txtExtensiones').text().toLowerCase().search(file.name.toLowerCase().trim().split('.').pop()) > 0) {
+                    if (file.name.length > 45) {
+                        done("@General.Dropzone.Msg_ExedeCaracteresNombreArchivo");
+                    } else {
+                        $('#hdArchivo').val(file.name);
+                        $('#hdArchivo').valid();
+                        done();
+                    }
+                }
+                else { done("@General.Dropzone.Msg_ExtencionNoPermitida"); }
+            },
+            dictDefaultMessage: "<strong>@General.Dropzone.Msg_SubirArchivosAqui</strong></br>"
+        });
+
+        $("#form-valide-importarDatos").validate({
+            rules: {
+                "ARCHIVO": {
+                    required: true
+                },
+
+            },
+            messages: {
+                "ARCHIVO": {
+                    required: "Archivo es Requerido"
+                },
+            }
+        });
+
+    </script>
+
+}
+
+
