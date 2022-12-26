@@ -1,9 +1,8 @@
-﻿@model PromPeru.Entities.Licenciatarios
+﻿@model PromPeru.Presentation.Areas.Administrativo.Controllers.InportacionController.ViewModel_CargaLicenciatarios
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
 <div class="row wrapper border-bottom white-bg page-heading">
     <div class="col-lg-12">
         <ul class="breadcrumb_links">
@@ -13,135 +12,199 @@
         </ul>
     </div>
 </div>
-<div class="row wrapper border-bottom white-bg page-heading" data-bind="with:importarDatos">
-    <div class="col-lg-12">
-        <div class="ibox float-e-margins">
-            <div class="ibox-title">
-                <h2>
-                    <strong>
-                        Elegir Archivo
-                    </strong>
-                </h2>
-            </div>
-            <div class="ibox-content">
-                <form class="form-horizontal" id="form-valide-importarDatos" name="form-valide-importarDatos">
-                    @*<div class="form-group">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="col-md-6">
-                                    <label>Elegir Archivo </label>
-                                </div>
+
+<div class="wrapper wrapper-content animated fadeIn">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h2>
+                       Carga Licenciatarios
+                    </h2>
+                </div>
+                <div class="panel-body">
+
+                    <div class="powerwidget cold-grey" id="power-forms-grid" data-widget-editbutton="false">
+                        <div class="inner-spacer">
+                            <div class="callout callout-info">
+                                <p>Limite de archivo 100 MB</p>
+                                <a data-bind="attr:{href: '@Url.Action("DownLoadFile_FormatoCarga","Home", new { Area = "Administrativo" })'}" > <strong>Descargar formato de Carga</strong></a>
                             </div>
-                        </div>
-                    </div>*@
-                    <div class="form-group">
-
-
-                        <div class="col-md-4">
-                            <div class="dropzone" id="dropzoneForm">
-                                <div class="fallback">
-                                    <input type="file" id="fileDoc" name="file" />
-                                </div>
+                            <!-- ko if: $root.DOCUMENTO_SUBIDO() == 1 -->
+                            <div class="callout callout-warning">
+                                <h4>Resultados de Carga</h4>
+                                <ul>
+                                    <li><strong>Registros Leidos:</strong>&nbsp;<span data-bind="text:$root.REGISTROS_LEIDOS()"></span></li>
+                                    <li><strong>Registros Ingresados:</strong>&nbsp;<span data-bind="text:$root.REGISTROS_INGRESADOS()"></span></li>
+                                    <li><strong>Registros Invalidos:</strong>&nbsp;<span data-bind="text:$root.REGISTROS_INVALIDOS()"></span></li>
+                                    <li><strong>Registros Actualizados:</strong>&nbsp;<span data-bind="text:$root.REGISTROS_REPETIDOS()"></span></li>
+                                </ul>
                             </div>
-                            <input type="hidden" name="ARCHIVO" id="hdArchivo" />
-                        </div>
-                        <div class="col-md-2">
-                            <p><strong>Excel</strong></p>
-                            <label class="label label-danger" style="text-align:center"><span id="txtExtensiones">.xlsx</span></label>
-                        </div>
+                            <!-- /ko -->
+                            <form id="form-valide" name="form-valide" class="form-horizontal form-valide-form-valide" method="post">
+                                <fieldset>
 
+                                    <!-- [ARCHIVOS] -->
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                            <p><strong>Excel</strong></p>
+                                            <label class="label label-danger"><strong>(.csv)</strong></label>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="dropzone" id="dropzoneDiv">
+                                                <div class="fallback">
+                                                    <input type="file" id="fileDoc" name="file" />
+                                                </div>
+                                            </div>
+                                            <input type="hidden" name="ARCHIVO" id="hdArchivo" />
+                                        </div>
+                                    </div>
+
+                                    <!--  -->
+
+                                    <div class="form-group pull-right">
+                                        <div class="col-md-12">
+                                            <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.save"><i class="fa fa-floppy-o"></i>&nbsp;Guardar</button>
+
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </form>
+                        </div>
                     </div>
-
-
-                    <br />
-                    <br />
-                    <div class="form-group">
-                        <div class="col-md-12">
-                            <button data-bind="click:$root.saveImportarDatos" class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" style="background-color: #da291c !important;">
-                                Importar Datos
-                            </button>
-                        </div>
-                    </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
+
+
 @section Styles {
-    @Styles.Render("~/plugins/paginationStyles")
-    @Styles.Render("~/plugins/sweetAlertStyles")
-    @Styles.Render("~/plugins/dataPickerStyles")
-    @Styles.Render("~/plugins/clockpickerSecondStyles")
-    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
     @Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
-    @Styles.Render("~/Content/plugins/summernoteStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
 }
 
 @section Scripts {
-    @Scripts.Render("~/plugins/pagination")
-    @Scripts.Render("~/plugins/sweetAlert")
-    @Scripts.Render("~/plugins/dataPicker")
-    @Scripts.Render("~/plugins/clockpickerSecond")
-    @Scripts.Render("~/plugins/validate")
     @Scripts.Render("~/plugins/dropZone")
-    @Scripts.Render("~/plugins/summernote")
+    @Scripts.Render("~/plugins/dataPicker")
 
-    <script>
+<script>
+        var curr_model = @Html.HtmlConvertToJson(Model);
+        var frm_tag = 'CargaLicenciatario';
+        var vm = null;
+        $(document).ready(function () {
 
-    Dropzone.autoDiscover = false;
-        function ImportarDatos(item) {
-            var self = this;
-            self.ARCHIVO = item.ARCHIVO ? ko.observable(item.ARCHIVO) : ko.observable();
-        };
+            vm = new ViewModel(curr_model);
+            ko.applyBindings(vm);
 
-    function ViewModelImportarDatos(model) {
-        var self = this;
+            $("#form-valide").validate({
+                focusInvalid: false,
+                invalidHandler: function (form, validator) {
+                    var errors = validator.numberOfInvalids();
+                    if (errors) {
+                        validator.errorList[0].element.focus();
+                    }
+                },
+                onkeyup: false,
+                ignore: [],
+                errorPlacement: function (e, a) {
+                    e.addClass("invalid");
+                    if (jQuery(a).parent().hasClass("input-group"))
+                        jQuery(a).parent().parent().append(e);
+                    else
+                        jQuery(a).parent().append(e);
+                },
+                highlight: function (e) {
+                    if (jQuery(e).parent().hasClass("input-group"))
+                        jQuery(e).parent().parent().removeClass("state-success").addClass("state-error");
+                    else
+                        jQuery(e).parent().removeClass("state-success").addClass("state-error");
+                },
+                success: function (e) {
+                    if (jQuery(e).parent().hasClass("input-group"))
+                        jQuery(e).parent().removeClass("state-error").addClass("state-success");
+                    else
+                        jQuery(e).parent().removeClass("state-error").addClass("state-success");
+                },
+                rules: {
+                    "ARCHIVO": {
+                        required: true
+                    }
+                },
+                messages: {
+                    "ARCHIVO": {
+                        required: "Archivo es Requerido",
+                    }
 
-
-
-        self.importarDatos = new ImportarDatos(model);
-
-
-            self.saveImportarDatos = function () {
-                if ($("#form-valide-importarDatos").valid()) {
-                    $.ajax({
-                        global: true,
-                        contentType: 'application/json',
-                        type: 'POST',
-                        url: '@Url.Action("SaveBannerRegistro", "BannerRegistro", new { Area = "Administrativo" })',
-                        data: ko.toJSON(ko.toJS(self.bannerRegistro))
-                    })
-                        .done(self.successSave)
-                        .fail(self.errorSave);
                 }
+            });
+        });
+
+
+        function ViewModel(model) {
+
+            var self = this;
+
+
+            self.ACCION = model.entry.ACCION;
+            self.ORIGEN = model.entry.ORIGEN;
+            self.BASE_ALLOWED_EXTENSIONS = model.entry.BASE_ALLOWED_EXTENSIONS;
+            self.DOCUMENTO_SUBIDO = ko.observable(0);
+            self.REGISTROS_LEIDOS = ko.observable(0);
+            self.REGISTROS_INGRESADOS = ko.observable(0);
+            self.REGISTROS_INVALIDOS = ko.observable(0);
+            self.REGISTROS_REPETIDOS = ko.observable(0);
+            self.ARCHIVO_ADJUNTO = '';
+
+            self.adjuntarArchivo = function (fname) {
+                self.ARCHIVO_ADJUNTO = fname;
             }
 
-            self.successSave = function (result) {
-                if (result) {
+            self.mostrarResumen = function (resumen) {
+                self.DOCUMENTO_SUBIDO(1);
+                self.REGISTROS_LEIDOS(resumen.REGISTROS_LEIDOS);
+                self.REGISTROS_INGRESADOS(resumen.REGISTROS_INGRESADOS);
+                self.REGISTROS_INVALIDOS(resumen.REGISTROS_INVALIDOS);
+                self.REGISTROS_REPETIDOS(resumen.REGISTROS_REPETIDOS);
+            }
+
+            self.successSave = function (data) {
+                if (not_empty(data) && not_empty(data.OK) && data.OK) {
                     swal({
-                        title: "@Administrativo.General.Tabla.Msg_GuardarInformacion",
+                        title: "Archivo se cargo exitosamente",
                         timer: 3000,
                         type: "success",
                         showConfirmButton: true,
-                    }, function () {
-                        swal.close();
                     });
-                } else {
+                    self.mostrarResumen(data.RESUMEN);
+                    Dropzone.forElement('#dropzoneDiv').removeAllFiles(true)
+                }
+                else if (not_empty(data) && not_empty(data.OK) && !(data.OK)) {
                     swal({
-                        title: "Ocurrio un error, no se pudo importar los Datos",
+                        title: "Ocurrio un error en la lectura del Archivo",
+                        timer: 3000,
+                        type: "success",
+                        showConfirmButton: true,
+                    });
+                    self.mostrarResumen(data.RESUMEN);
+                }
+                else {
+                    swal({
+                        title: 'Ocurrio un error, porfavor intente nuevamente',
                         timer: 3000,
                         type: "error",
                         showConfirmButton: true,
                     }, function () {
                         swal.close();
                     });
+
                 }
             }
 
-            self.errorSave = function (e) {
+            self.error = function() {
                 swal({
-                    title: "@Administrativo.General.Tabla.Msg_Error",
+                    title: 'Ocurrio un error, porfavor intente nuevamente',
                     timer: 3000,
                     type: "error",
                     showConfirmButton: true,
@@ -150,74 +213,102 @@
                 });
             }
 
-
-        };
-
-
-    $(document).ready(function () {
-        var vm = new ViewModelImportarDatos(@Html.HtmlConvertToJson(Model));
-
-
-
-        ko.applyBindings(vm, $('#importarDatos')[0]);
-    });
-
-        var uploadFiles = $("div#dropzoneForm").dropzone({
-            url: '@Url.Content("~/helpers/UploadFiles.ashx?")',
-            paramName: "file,-1",
-            maxFilesize: @System.Configuration.ConfigurationManager.AppSettings["Dropzone_MaxFileSize_MB"],
-            maxFiles: 1,
-            uploadMultiple: false,
-            addRemoveLinks: true,
-            removedfile: function (file) {
-                file.previewElement.parentNode.removeChild(file.previewElement)
-                if (file.status == 'success') {
-                    $.ajax({
-                        type: 'POST',
-                        url: '@Url.Action("RemoveFiles", "Home", new { Area = "Administrativo" })',
-                        data: { id: "-1" }
-                    });
-                    $('#hdArchivo').val('');
-                    $('#hdArchivo').valid();
-                }
-            },
-            dictRemoveFile: "@General.Dropzone.Msg_Eliminar",
-            dictFileTooBig: "@Html.Raw(General.Dropzone.Msg_TamañoArchivo)",
-            maxfilesexceeded: function (file) {
-                this.removeAllFiles();
-                this.addFile(file);
-            },
-            accept: function (file, done) {
-                if ($('#txtExtensiones').text().toLowerCase().search(file.name.toLowerCase().trim().split('.').pop()) > 0) {
-                    if (file.name.length > 45) {
-                        done("@General.Dropzone.Msg_ExedeCaracteresNombreArchivo");
-                    } else {
-                        $('#hdArchivo').val(file.name);
-                        $('#hdArchivo').valid();
-                        done();
-                    }
-                }
-                else { done("@General.Dropzone.Msg_ExtencionNoPermitida"); }
-            },
-            dictDefaultMessage: "<strong>@General.Dropzone.Msg_SubirArchivosAqui</strong></br>"
-        });
-
-        $("#form-valide-importarDatos").validate({
-            rules: {
-                "ARCHIVO": {
-                    required: true
-                },
-
-            },
-            messages: {
-                "ARCHIVO": {
-                    required: "Archivo es Requerido"
-                },
+            self.saveDataAjax = function(data) {
+                return $.ajax({
+                    global: true,
+                    contentType: 'application/json; charset=utf-8',
+                    dataType: 'json',
+                    type: 'POST',
+                    url: '@Url.Action("CargaLicenciatarios_Guardar", "Inportacion", new { Area = "Administrativo" })',
+                    data: data
+                });
             }
-        });
 
-    </script>
+            self.save = function() {
+                if ($('#form-valide').valid()) {
 
+                    var data = JSON.stringify({
+                        ACCION: self.ACCION,
+                        ORIGEN: self.ORIGEN,
+                        ARCHIVO_ADJUNTO: self.ARCHIVO_ADJUNTO
+                    });
+                    debugger;
+
+                    self.DOCUMENTO_SUBIDO(0);
+
+                    $.when(self.saveDataAjax(data))
+                        .then(self.successSave)
+                        .fail(self.error);
+                }
+            }
+
+
+        }
+
+        function loadDropzone() {
+
+            $("#dropzoneDiv").dropzone({
+                url: '@Url.Content("~/helpers/UploadFiles.ashx?")',
+                maxFilesize: parseInt('100'),
+                maxFiles: parseInt('1'),
+                uploadMultiple: (false),
+                acceptedFiles: '.csv',
+                addRemoveLinks: true,
+                removedfile: function (file) {
+                    file.previewElement.parentNode.removeChild(file.previewElement)
+                    if (file.status == 'success') {
+                        $.ajax({
+                            type: 'POST',
+                            url: '@Url.Action("RemoveFiles", "Home", new { Area = "Administrativo" })',
+                            data: { id: "-1" }
+                        });
+                        $('#hdArchivo').val('');
+                        $('#hdArchivo').valid();
+                    }
+                },
+                dictRemoveFile: "@General.Dropzone.Msg_Eliminar",
+                dictFileTooBig: "@Html.Raw(General.Dropzone.Msg_TamañoArchivo)",
+                dictInvalidFileType: "La extencion es invalida",
+                dictMaxFilesExceeded: "Cantidad de archivos excedida",
+                dictDefaultMessage: "<strong>@General.Dropzone.Msg_SubirArchivosAqui</strong></br>",
+                maxfilesexceeded: function (file) {
+                    this.removeAllFiles();
+                    this.addFile(file);
+                },
+                init: function () {
+                    this.on("sending", function (file, xhr, formData) {
+                        var attached_fname = 'file,' + frm_tag;
+                        formData.append(attached_fname, file);
+                        if (not_empty(vm)) {
+                            vm.adjuntarArchivo(frm_tag);
+                        }
+                    });
+                },
+                accept: function (file, done) {
+                   var MAX_FNAME_LEN = parseInt('45');
+                   var msg = replaceAll("Longitud maxima excedida", '___MAX_LEN', MAX_FNAME_LEN);
+                   if (file.name.length > MAX_FNAME_LEN) {
+                      done(msg);
+                   }
+                   else {
+                       $('#hdArchivo').val(file.name);
+                       $('#hdArchivo').valid();
+                       done();
+                   }
+                }
+            });
+
+        }
+
+        Dropzone.autoDiscover = false;
+        loadDropzone();
+
+
+</script>
 }
+
+
+
+
 
 

@@ -81,6 +81,31 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return null;
         }
 
+        public FileResult DownLoadFile_FormatoCarga()
+        {
+            try
+            {
+                byte[] fileContent = null;
+
+                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoImport"];
+                var sFileLocation = Path.Combine(directorio_virtual, "Licenciatariosv1.xlsx");
+
+                if (!System.IO.File.Exists(sFileLocation))
+                {
+                    return null;
+                }
+
+                fileContent = System.IO.File.ReadAllBytes(sFileLocation);
+
+                return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, "Licenciatariosv1.xlsx");
+            }
+            catch (Exception exc)
+            {
+
+            }
+            return null;
+        }
+
         public FileResult DownLoadFile_BannerRegistro(string doc)
         {
             try

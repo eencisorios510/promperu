@@ -33,11 +33,42 @@ namespace PromPeru
             catch (Exception ex)
             { throw ex; }
         }
+        public bool SaveLicenciatarioCargaArchivoAll(ref ObservableCollection<Licenciatarios> licenciatarios, ref Licenciatarios resumen)
+        {
+            try
+            {
+                return this.BL_Licenciatarios.SaveLicenciatarioCargaArchivoAll(ref licenciatarios,ref resumen);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+
+
+        
         public DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request)
         {
             try
             {
                 return this.BL_Licenciatarios.GetListLicenciatariosAll_Adm_ds(request);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+
+        public ObservableCollection<Licenciatarios> GetAllLicenciatarios_Carga(byte[] archivo, string USUARIO, ref int Invalidos)
+        {
+            try
+            {
+                return this.BL_Licenciatarios.GetAllLicenciatarios_Carga(archivo, USUARIO,ref Invalidos);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        public bool SaveLicenciatarioCargaArchivo(ref Licenciatarios item)
+        {
+            try
+            {
+                return this.BL_Licenciatarios.SaveLicenciatarioCargaArchivo(ref item);
             }
             catch (Exception ex)
             { throw ex; }
