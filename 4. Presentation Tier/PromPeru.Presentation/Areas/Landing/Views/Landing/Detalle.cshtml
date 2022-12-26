@@ -162,20 +162,21 @@
     </h2>
 
     <div class="grid grid-2 grid-md-4 mb-4">
+
+        <!--ko foreach:listLicenciatariosTePuedeInteresar-->
         <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
-            <a href="pagina.html" class="mb-3">
-                <img src="../assets/images/logos/01.jpg" srcset="../assets/images/logos/01@2x.jpg 2x" class="w-100 d-block"
+            <a class="mb-3" data-bind="click:$root.detalleLicenciatario">
+                <img data-bind="attr:{src: '/images/ArchivosPromPeru/Logo/'+ARCHIVO_LOGO}"  class="w-100 d-block"
                      alt="" />
             </a>
 
             <div class="flex-1 d-flex align-items-center justify-content-center">
-                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
-                    G & S GESTION Y SISTEMAS S.A.C.
+                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold" data-bind="text: NOMBRE_LICENCIATARIO">
                 </div>
             </div>
 
             <div class="text-end">
-                <a href="pagina.html" class="botonSecondario">
+                <a  class="botonSecondario" data-bind="click:$root.detalleLicenciatario">
                     <span class="me-2">Conoce más</span>
 
                     <div class="iconoCirculo">
@@ -186,78 +187,10 @@
                 </a>
             </div>
         </div>
-        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
-            <a href="pagina.html" class="mb-3">
-                <img src="../assets/images/logos/02.jpg" srcset="../assets/images/logos/02@2x.jpg 2x" class="w-100 d-block"
-                     alt="" />
-            </a>
+        <!--/ko-->
 
-            <div class="flex-1 d-flex align-items-center justify-content-center">
-                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
-                    ASOCIACIÓN DE EXPORTADORES
-                </div>
-            </div>
 
-            <div class="text-end">
-                <a href="pagina.html" class="botonSecondario">
-                    <span class="me-2">Conoce más</span>
 
-                    <div class="iconoCirculo">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
-                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
-                        </svg>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
-            <a href="pagina.html" class="mb-3">
-                <img src="../assets/images/logos/03.jpg" srcset="../assets/images/logos/03@2x.jpg 2x" class="w-100 d-block"
-                     alt="" />
-            </a>
-
-            <div class="flex-1 d-flex align-items-center justify-content-center">
-                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
-                    ORGANIZACIONES PRODUCTORAS DE CAFE Y CACAO DEL PERU
-                </div>
-            </div>
-
-            <div class="text-end">
-                <a href="pagina.html" class="botonSecondario">
-                    <span class="me-2">Conoce más</span>
-
-                    <div class="iconoCirculo">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
-                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
-                        </svg>
-                    </div>
-                </a>
-            </div>
-        </div>
-        <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column">
-            <a href="pagina.html" class="mb-3">
-                <img src="../assets/images/logos/04.jpg" srcset="../assets/images/logos/04@2x.jpg 2x" class="w-100 d-block"
-                     alt="" />
-            </a>
-
-            <div class="flex-1 d-flex align-items-center justify-content-center">
-                <div class="mb-4 font-h7 mb-0 lh-15 fw-bold">
-                    BABY INDUSTRIAS DEL PERÚ E.I.R.L.
-                </div>
-            </div>
-
-            <div class="text-end">
-                <a href="pagina.html" class="botonSecondario">
-                    <span class="me-2">Conoce más</span>
-
-                    <div class="iconoCirculo">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
-                            <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z" />
-                        </svg>
-                    </div>
-                </a>
-            </div>
-        </div>
     </div>
 
 </div>
@@ -305,6 +238,7 @@
             self.RS_INSTAGRAM = item.RS_INSTAGRAM ? ko.observable(item.RS_INSTAGRAM) : ko.observable();
             self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();
             self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();
+            self.listLicenciatariosTePuedeInteresar = item.ListLicenciatariosTePuedeInteresar;
             
         };
 

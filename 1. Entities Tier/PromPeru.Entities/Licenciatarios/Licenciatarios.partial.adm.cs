@@ -41,7 +41,7 @@ namespace PromPeru.Entities
         public ObservableCollection<Provincias> ListProvincias { get; set; }
         public ObservableCollection<Paises> ListPaises{ get; set; }
         public ObservableCollection<Giros> ListGiros { get; set; }
-
+        public List<Licenciatarios> ListLicenciatariosTePuedeInteresar { get; set; }
         public string COL5_BD
         {
             get

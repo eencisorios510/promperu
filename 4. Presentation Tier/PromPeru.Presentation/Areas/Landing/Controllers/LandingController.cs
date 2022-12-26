@@ -3,6 +3,7 @@ using PromPeru.Presentation.helpers;
 using System;
 using System.Configuration;
 using System.IO;
+using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
@@ -35,6 +36,10 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             {
                 int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
                 model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+                var listaInteres = proxy.GetListLicenciatarios_TePuedeInteresar_Lnd(new Licenciatarios() { ID_GIROS = model.ID_GIROS});
+                var listaInteres2 = listaInteres.Where(x=>x.ID_LICENCIATARIOS != ID_LICENCIATARIOSP).ToList();
+                model.ListLicenciatariosTePuedeInteresar = listaInteres2;
+
             }
             return View(model);
         }

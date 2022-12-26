@@ -23,6 +23,15 @@ namespace PromPeru
             catch (Exception ex)
             { throw ex; }
         }
+        public ObservableCollection<Licenciatarios> GetListLicenciatarios_TePuedeInteresar_Lnd(Licenciatarios item)
+        {
+            try
+            {
+                return this.BL_Licenciatarios.GetListLicenciatarios_TePuedeInteresar_Lnd(item);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

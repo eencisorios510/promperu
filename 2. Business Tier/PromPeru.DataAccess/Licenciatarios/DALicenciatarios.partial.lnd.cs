@@ -44,6 +44,31 @@ namespace PromPeru.DataAccess
             catch (Exception ex)
             { throw ex; }
         }
+
+        public ObservableCollection<Licenciatarios> GetListLicenciatarios_TePuedeInteresar_Lnd(Licenciatarios item)
+        {
+            try
+            {
+                var items = new ObservableCollection<Licenciatarios>();
+                Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_SELECT_LISTALICENCIATARIOS_PUEDEINTERESAR_LND");
+                Instance.DAAgregarParametro("@ID_GIROS", item.ID_GIROS, SqlDbType.Int, 4, ParameterDirection.Input);
+
+
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        item = new Licenciatarios();
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                        items.Add(item);
+                    }
+                }
+                return items;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]
