@@ -14,11 +14,11 @@ namespace PromPeru
 	{
 
         #region [ Consultas ]
-        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(ref Licenciatarios item)
+        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(Licenciatarios item)
         {
             try
             {
-                return this.BL_Licenciatarios.GetListLicenciatarios_Lnd(ref item);
+                return this.BL_Licenciatarios.GetListLicenciatarios_Lnd(item);
             }
             catch (Exception ex)
             { throw ex; }

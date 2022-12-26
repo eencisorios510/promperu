@@ -14,7 +14,7 @@ namespace PromPeru
 	{
 
         #region [ Consultas ]
-        ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(ref Licenciatarios item);
+        ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(Licenciatarios item);
         #endregion
 
         #region [ Metodos ]

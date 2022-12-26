@@ -1,6 +1,8 @@
 ﻿using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
 using System;
+using System.Configuration;
+using System.IO;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
@@ -50,9 +52,14 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
 
         public ActionResult GetListLicenciatariosLnd(Licenciatarios model)
         {
+            var result = proxy.GetListLicenciatarios_Lnd(model);
 
+            foreach (var item in result)
+            {
+                item.ARCHIVO_LOGO = "/images/ArchivosPromPeru/Logo/"+ item.ARCHIVO_LOGO;
+            }
 
-            return Json(new { data = proxy.GetListLicenciatarios_Lnd(ref model), model.COUNT }, JsonRequestBehavior.AllowGet);
+            return Json(new { data = result, model.COUNT }, JsonRequestBehavior.AllowGet);
         }
         #endregion
 

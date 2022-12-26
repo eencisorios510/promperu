@@ -14,7 +14,7 @@ namespace PromPeru.DataAccess
 	public partial class DALicenciatarios
 	{
         #region [ Consultas ]
-        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(ref Licenciatarios item)
+        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(Licenciatarios item)
         {
             try
             {

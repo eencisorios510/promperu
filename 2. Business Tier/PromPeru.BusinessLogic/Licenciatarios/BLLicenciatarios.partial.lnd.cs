@@ -11,11 +11,11 @@ namespace PromPeru.BusinessLogic
 	public partial class BLLicenciatarios
 	{
         #region [ Consultas ]
-        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(ref Licenciatarios item)
+        public ObservableCollection<Licenciatarios> GetListLicenciatarios_Lnd(Licenciatarios item)
         {
             try
             {
-                return this.Repository.GetListLicenciatarios_Lnd(ref item);
+                return this.Repository.GetListLicenciatarios_Lnd(item);
             }
             catch (Exception ex)
             { throw ex; }
