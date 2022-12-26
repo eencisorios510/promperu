@@ -4,7 +4,7 @@
     Layout = "~/Views/Shared/_layoutLanding.cshtml";
 }
 
-<div class="contenedor py-4" data-bind="with:licenciatario">
+<div class="contenedor py-4" id="licenciatario" data-bind="with:licenciatario">
 
     <div onclick="history.back()"
          class="d-inline-flex align-items-center text-decoration-none text-dark small mb-4 cursor-pointer">
@@ -28,8 +28,7 @@
                     <div class="fw-bold me-2">
                         RUC:
                     </div>
-                    <div>
-                        85073487200011
+                    <div data-bind="text:NRO_DOCUMENTO">
                     </div>
                 </div>
 
@@ -37,8 +36,7 @@
                     <div class="fw-bold me-2">
                         Giro:
                     </div>
-                    <div>
-                        Textiles y Confecciones
+                    <div data-bind="text:DESC_GIRO">
                     </div>
                 </div>
 
@@ -46,8 +44,7 @@
                     <div class="fw-bold me-2">
                         Email:
                     </div>
-                    <div>
-                        info@domain.com
+                    <div data-bind="text:EMAIL">
                     </div>
                 </div>
 
@@ -55,8 +52,7 @@
                     <div class="fw-bold me-2">
                         Ubicación:
                     </div>
-                    <div>
-                        Lima, Perú
+                    <div data-bind="text:DESC_DEPA()+', '+DESC_PAIS()">
                     </div>
                 </div>
 
@@ -294,22 +290,25 @@
 
         function Licenciatario(item) {
             var self = this;
-            self.NOMBRE_LICENCIATARIO = ko.observable(item.NOMBRE_LICENCIATARIO)
-
+            self.NOMBRE_LICENCIATARIO = item.NOMBRE_LICENCIATARIO ? ko.observable(item.NOMBRE_LICENCIATARIO) : ko.observable();
+            self.NRO_DOCUMENTO = item.NRO_DOCUMENTO ? ko.observable(item.NRO_DOCUMENTO) : ko.observable();
+            self.DESC_GIRO = item.DESC_GIRO ? ko.observable(item.DESC_GIRO) : ko.observable();
+            self.EMAIL = item.EMAIL ? ko.observable(item.EMAIL) : ko.observable();
+            self.DESC_PAIS = item.DESC_PAIS ? ko.observable(item.DESC_PAIS) : ko.observable();
+            self.DESC_DEPA = item.DESC_DEPA ? ko.observable(item.DESC_DEPA) : ko.observable();
+            
+            
         };
 
         function ViewModelLicenciatario(model) {
             var self = this;
             self.licenciatario = new Licenciatario(model);
 
+        };
 
-            var vm = new ViewModelLicenciatario(@Html.HtmlConvertToJson(Model));
 
-            
-
-    
-
-        ko.applyBindings(vm, $('#licenciatario')[0]);
+       var vm = new ViewModelLicenciatario(@Html.HtmlConvertToJson(Model));
+       ko.applyBindings(vm, $('#licenciatario')[0]);
 
 </script>
 
