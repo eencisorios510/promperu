@@ -18,6 +18,8 @@ namespace PromPeru
         ObservableCollection<Licenciatarios> GetListLicenciatarios_Adm(ref Licenciatarios item);
         ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm(Licenciatarios item);
         DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request);
+        bool SaveLicenciatarioCargaArchivoAll(ref ObservableCollection<Licenciatarios> licenciatarios, ref Licenciatarios resumen);
+        ObservableCollection<Licenciatarios> GetAllLicenciatarios_Carga(byte[] archivo, string USUARIO, ref int Invalidos);
         #endregion
 
         #region [ Metodos ]

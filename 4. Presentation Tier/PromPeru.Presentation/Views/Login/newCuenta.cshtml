@@ -1,0 +1,212 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+<div class="row" >
+
+    <div class="col-md-12">
+        <form class="form-horizontal" id="form-valide-usuarios" name="form-valide-usuarios" method="post" data-bind="with:form">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-3">
+                            <label>@Administrativo.Usuarios.CrearEditar.Lbl_Nombres </label>
+                        </div>
+                        <div class="col-md-9">
+                            <input name="NOMBRES" class="form-control" id="txtNombres" data-bind="value:NOMBRES" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-3">
+                            <label>@Administrativo.Usuarios.CrearEditar.Lbl_Apellidos </label>
+                        </div>
+                        <div class="col-md-9">
+                            <input name="APELLIDOS" class="form-control" id="txtApellidos" data-bind="value:APELLIDOS" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-3">
+                            <label>@Administrativo.Usuarios.CrearEditar.Lbl_Email </label>
+                        </div>
+                        <div class="col-md-9">
+                            <input name="EMAIL" class="form-control" id="txtMail" data-bind="value:EMAIL" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-3">
+                            <label>@Administrativo.Usuarios.CrearEditar.Lbl_Clave </label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="password" name="CLAVE" class="form-control" id="txtClave" autocomplete="off" data-bind="value:CLAVE" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-3">
+                            <label>@Administrativo.Usuarios.CrearEditar.Lbl_ConfirmacionClave </label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="password" name="CONFIRCLAVE" class="form-control" autocomplete="off" id="txtConfirClave" data-bind="value:CONFIRCLAVE" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <br />
+            <br />
+            <div class="form-group">
+                <div class="col-md-12">
+                    <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.saveUsuario">
+                        <i class="fa fa-floppy-o"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Guardar
+                    </button>
+                    <a class="btn btn-danger" href="@Url.Action("RedirectToLogin", "Login", new { Area = "" })">
+                        <i class="fa fa-times"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Cancelar
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+@section Styles {
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/plugins/clockpickerSecondStyles")
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/clockpickerSecond")
+    @Scripts.Render("~/plugins/validate")
+
+<script>
+        function ViewModelUsuario() {
+            var self = this;
+      
+
+            self.form = {
+                ID_USUARIOS: ko.observable(0),
+                NOMBRES: ko.observable(),
+                APELLIDOS: ko.observable(),
+                EMAIL: ko.observable(),
+                CLAVE: ko.observable(),
+                CONFIRCLAVE: ko.observable()
+            }
+
+            self.saveUsuario = function () {
+                if ($("#form-valide-usuarios").valid()) {
+                    $.ajax({
+                        contentType: 'application/json',
+                        type: 'POST',
+                        url: '@Url.Action("SaveUsuario", "Login", new { Area = "" })',
+                        data: ko.toJSON(self.form),
+                    })
+                        .done(self.successSave)
+                        .fail(self.errorSave);
+                }
+            }
+
+            self.successSave = function (result) {
+                if (result) {
+                    swal({
+                        title: "@Administrativo.General.Tabla.Msg_GuardarInformacion",
+                        timer: 3000,
+                        type: "success",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                        window.location.href = '@Url.Action("RedirectToLogin", "Login", new { Area = "" })';
+                    });
+                } else {
+                    swal({
+                        title: "@Html.Raw(Administrativo.Usuarios.CrearEditar.Msg_GuardadoUsuarioNoFuePosible)",
+                        timer: 3000,
+                        type: "error",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                          window.location.href = '@Url.Action("RedirectToLogin", "Login", new { Area = "" })';
+                    });
+                }
+            }
+
+            self.errorSave = function (e) {
+                swal({
+                    title: "@Administrativo.General.Tabla.Msg_Error",
+                    timer: 3000,
+                    type: "error",
+                    showConfirmButton: true,
+                }, function () {
+                    swal.close();
+                });
+            }
+
+        };
+
+       var vm = new ViewModelUsuario();
+
+        ko.applyBindings(vm);
+
+        $("#form-valide-usuarios").validate({
+            rules: {
+                "NOMBRES": {
+                    required: true
+                },
+                "APELLIDOS": {
+                    required: true
+                },
+                "EMAIL": {
+                    required: true
+                },
+                "CLAVE": {
+                    required: true
+                },
+                "CONFIRCLAVE": {
+                    required: true,
+                    equalTo: "#txtClave",
+                }
+            },
+            messages: {
+                "NOMBRES": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_NombreRequerido"
+                },
+                "APELLIDOS": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_ApellidoRequerido",
+                },
+                "EMAIL": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_EmailRequerido"
+                },
+                "CLAVE": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_ClaveRequerido",
+                },
+                "CONFIRCLAVE": {
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_ConfirmClaveRequerido",
+                    equalTo: '@Html.Raw(Administrativo.Usuarios.CrearEditar.Val_ClavesIguales)',
+
+                }
+            }
+        });
+
+</script>
+
+}
+

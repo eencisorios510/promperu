@@ -168,14 +168,12 @@
 
         function Usuario(item) {
             var self = this;
-            self.ID_USUARIOS = item.ID_USUARIOS ? ko.observable(item.ID_USUARIOS) : ko.observable(0);
-            self.NOMBRES = item.NOMBRES ? ko.observable(item.NOMBRES) : ko.observable();
-            self.APELLIDOS = item.APELLIDOS ? ko.observable(item.APELLIDOS) : ko.observable();
-            self.EMAIL = item.EMAIL ? ko.observable(item.EMAIL) : ko.observable();
-            self.CLAVE = item.CLAVE ? ko.observable(item.CLAVE) : ko.observable();
-            self.CONFIRCLAVE = item.CONFIRCLAVE ? ko.observable(item.CONFIRCLAVE) : ko.observable();
-            self.TIPO = item.TIPO ? ko.observable(item.TIPO) : ko.observable();
-            self.ACTIVO = item.ACTIVO ? ko.observable(item.ACTIVO) : ko.observable();
+            self.ID_USUARIOS = ko.observable(0);
+            self.NOMBRES = ko.observable();
+            self.APELLIDOS = ko.observable();
+            self.EMAIL = ko.observable();
+            self.CLAVE = ko.observable();
+            self.CONFIRCLAVE = ko.observable();
         };
 
         function ViewModelUsuario(model) {

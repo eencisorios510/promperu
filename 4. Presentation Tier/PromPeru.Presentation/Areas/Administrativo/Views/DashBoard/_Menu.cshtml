@@ -9,8 +9,8 @@
         foreach (var menu in Model.menu)
         {
             <li>
-                <a class="submenu" href="#" title="Widgets" data-id="@menu.CODMENU"><i class="@menu.ICONO"></i><span>@menu.DESCMENU</span><span class="fa arrow"></span></a>
-                <ul class="nav nav-second-level collapse filter-@menu.CODMENU">
+                <a class="submenu" href="@Url.Content(menu.LINK)" title="Widgets" data-id="@menu.CODMENU"><i class="@menu.ICONO"></i><span>@menu.DESCMENU</span></a>
+                @*<ul class="nav nav-second-level collapse filter-@menu.CODMENU">
                     @if (menu.CODMENU > 1)
                     {
                         <li>
@@ -31,7 +31,7 @@
 
 
                     }
-                </ul>
+                </ul>*@
             </li>
         }
     }

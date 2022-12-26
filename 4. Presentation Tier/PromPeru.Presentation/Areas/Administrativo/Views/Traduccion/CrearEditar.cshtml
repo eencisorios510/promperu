@@ -17,7 +17,7 @@
                         <span>@Administrativo.Traduccion.CrearEditar.Lbl_CrearTraduccion </span>
                     </div>
                     <div data-bind="if: (ID_TRADUCCION() != 0)">
-                        <span>@Administrativo.Traduccion.CrearEditar.Lbl_EditarTraduccion </span><span data-bind="text:ID_TRADUCCION"></span>
+                        <span>@Administrativo.Traduccion.CrearEditar.Lbl_EditarTraduccion </span>
                     </div>
                 </li>
             </ul>
@@ -29,11 +29,7 @@
                 <div class="panel panel-success">
                     <div class="panel-heading">
                         <h2>
-                            @Administrativo.Traduccion.CrearEditar.Lbl_CodigoTraduccion
-                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                            <Lbl>
-                               <span data-bind="text:ID_TRADUCCION == 0?'':ID_TRADUCCION"></span>
-                            </Lbl>
+                            Registro de Traducción
                         </h2>
                     </div>
                     <div class="panel-body">
@@ -119,7 +115,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="col-md-6">
-                                            <label>* @Administrativo.Traduccion.CrearEditar.Lbl_NohayResultado </label>
+                                            <label> @Administrativo.Traduccion.CrearEditar.Lbl_NohayResultado </label>
                                         </div>
                                         <div class="col-md-6">
                                             <textarea name="NOHAY_RESULTADOS" id="TXTNOHAY_RESULTADOS" data-bind="value:NOHAY_RESULTADOS" class="form-control" rows="3"></textarea>
@@ -131,7 +127,7 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="col-md-6">
-                                            <label>* @Administrativo.Traduccion.CrearEditar.Lbl_TituloSugerencias </label>
+                                            <label> @Administrativo.Traduccion.CrearEditar.Lbl_TituloSugerencias </label>
                                         </div>
                                         <div class="col-md-6">
                                             <textarea name="TITULO_SUGERENCIAS" id="TITULO_SUGERENCIAS" data-bind="value:TITULO_SUGERENCIAS" class="form-control" rows="3"></textarea>

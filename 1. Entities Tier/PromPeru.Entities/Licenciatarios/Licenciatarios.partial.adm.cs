@@ -64,6 +64,22 @@ namespace PromPeru.Entities
             }
         }
         public string ARCHIVO_LOGO { get; set; }
+        public string Titulo { get; set; }
+
+        public int RANGO_FECHA_INVALIDO { get; set; }
+        public int NRO_DOCUMENTO_INVALIDO { get; set; }
+        public int VIGENCIA_INVALIDO { get; set; }
+        public string VIGENCIA_ERR { get; set; }
+        public string DOC_PROCESADO_ERR { get; set; }
+        public string NRO_DOCUMENTOL_ERR { get; set; }
+        public int NRO_DOCUMENTO_VACIO { get; set; }
+        public int REPETIDO { get; set; }
+        public int INSERCION_OK { get; set; }
+        public int REGISTROS_INGRESADOS { get; set; }
+        public int REGISTROS_INVALIDOS { get; set; }
+        public int REGISTROS_REPETIDOS { get; set; }
+        public int REGISTROS_LEIDOS { get; set; }
+        public string ACCION { get; set; }
         public ObservableCollection<Licenciatarios> ListLicenciatarioInicio { get; set; }
         #endregion
 

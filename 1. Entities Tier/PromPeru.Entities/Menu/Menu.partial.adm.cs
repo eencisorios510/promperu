@@ -9,12 +9,13 @@ namespace PromPeru.Entities
 
 	public partial class Menu
 	{
-		#region [ Variables ]
+        #region [ Variables ]
+        public string LINK { get; set; }
+        public string ACTIVO { get; set; }
+        #endregion
 
-		#endregion
+        #region [ Propiedades ]
 
-		#region [ Propiedades ]
-
-		#endregion
-	}
+        #endregion
+    }
 }
