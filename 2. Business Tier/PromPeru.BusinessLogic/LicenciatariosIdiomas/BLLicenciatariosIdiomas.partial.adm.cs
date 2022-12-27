@@ -20,6 +20,15 @@ namespace PromPeru.BusinessLogic
             catch (Exception ex)
             { throw ex; }
         }
+        public LicenciatariosIdiomas GetOnePorIdiomaIdLicenciatario(int ID_LICENCIATARIOS, int ID_IDIOMAS)
+        {
+            try
+            {
+                return this.Repository.GetOnePorIdiomaIdLicenciatario(ID_LICENCIATARIOS, ID_IDIOMAS);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

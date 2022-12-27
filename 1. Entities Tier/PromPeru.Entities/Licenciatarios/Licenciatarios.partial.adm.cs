@@ -37,6 +37,7 @@ namespace PromPeru.Entities
         public string DESC_PAIS { get; set; }
         public string DESC_DEPA { get; set; }
         public string VIGENCIA_EDIT { get; set; }
+        public string DESCRIPCION { get; set; }
         public ObservableCollection<Departamentos> ListDepartamentos { get; set; }
         public ObservableCollection<Provincias> ListProvincias { get; set; }
         public ObservableCollection<Paises> ListPaises{ get; set; }
