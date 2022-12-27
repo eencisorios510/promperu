@@ -1,0 +1,258 @@
+﻿@model PromPeru.Entities.Licenciatarios
+
+
+
+@{
+    ViewBag.Title = "TipoTablas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <ul class="breadcrumb_links">
+            <li><a href="#"><i class="fa fa-home"></i></a></li>
+            <li><a href="@Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" })">@Administrativo.General.Tabla.Lnk_DashBoard</a></li>
+            <li><a href="@Url.Action("Index", "Licenciatarios", new { Area = "Administrativo" })">@Administrativo.Licenciatarios.Index.Lbl_ListadoLicenciatarios</a></li>
+            <li class="active">
+                <div>
+                    <span>Tipo Descripcion </span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+
+            <div class="ibox-title">
+                <h2>
+                    <strong>
+                        Tipo Descripcion
+                        &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
+                        Lista Tipo Descripcion
+
+                    </strong>
+                </h2>
+            </div>
+            <div class="ibox-content">
+                    <div class="ibox-title">
+                        <a class="btn btn-primary pull-right" data-bind="click:$root.newTipoDescripcion"><i class="fa fa-plus"> Agregar</i></a>
+                    </div>
+             
+
+                @*----------------------------------------------------------------------------*@
+
+                <table class="table table-hover table-striped dataTable small" width="100%">
+
+                    <thead>
+                        <tr>
+                            <th class="text-center">
+                               Idioma
+                            </th>
+                            <th class="text-center">
+                               Descripcion
+                            </th>
+                            <th class="text-center col-sm-1">
+                               Editar
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody data-bind="foreach:listTipoDescripcion()">
+
+                        <tr>
+                            <td class="text-center" data-bind="text: DESC_IDIOMA"></td>
+                            <td class="text-center" data-bind="text: DESCRIPCION"></td>
+                            <td class="text-center">
+                                <button type="button" data-bind="click:$root.editTipoDescripcion" class="btn btn-info btn-sm">
+                                    <i class='fa fa-pencil'></i>&nbsp;Editar
+                                </button>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>                
+            </div>            
+            <div data-bind="ifnot:listTipoDescripcion().length >0">
+                @Html.Partial("_NoCoincidenciasBusqueda")
+            </div>
+        </div>
+    </div>
+    <div id="modal-Tipo-Description" class="modal" role="dialog">
+        <div class="modal-dialog ">
+            <div class="modal-content modal-lg">
+                <form id="form-valide-TipoDescripcion" action="" class="form-horizontal form-valide-TipoDescripcion">
+                    <div class="modal-header modal-header-primary">
+                        <button type="button" class="close" data-custome-dismiss="modal">&times;</button>
+                        <h4 class="modal-title" data-bind="text:ACCION() == 1 ? 'Nueva Descripcion' : 'Editar Descripcion' "></h4>
+                    </div>
+                    <div class="modal-body">                       
+                        <div data-bind="with:modelTipoDescripcion">
+                            <div class="form-group">
+                                <label class="col-sm-2">* Idioma</label>
+                                <div class="col-sm-5">
+                                    <select class="form-control" name="ID_IDIOMAS" data-bind="options:$root.ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE  IDIOMA'">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <p class="col-md-2"><strong>* Desripcion</strong></p>
+                                <div class="col-md-5">
+                                    <input name="DESCRIPCION" class="form-control" id="txtDescripcion" data-bind="value:DESCRIPCION" />
+                                </div>
+                            </div>
+                           
+                        </div>
+                       
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bind="click:saveTipoDescripcion">Guardar</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/lazyloading")
+
+<script>
+    function TipoDescripcion(item) {
+
+        var selfe = this;
+        selfe.ID_LICENCIATARIOS_IDIOMAS = item ? item.ID_LICENCIATARIOS_IDIOMAS : ko.observable();
+        selfe.ID_LICENCIATARIOS = item ? item.ID_LICENCIATARIOS : ko.observable();
+        selfe.ID_IDIOMAS = item ? item.ID_IDIOMAS : ko.observable();
+        selfe.DESCRIPCION = item ? item.DESCRIPCION : ko.observable();
+        selfe.DESC_IDIOMA = item ? item.DESC_IDIOMA : ko.observable();
+        
+    }
+    function ViewModelTipoDescripcion(model) {
+
+        var self = this;
+
+        self.ListIdiomas = model.ListIdiomas;
+        self.ACCION = ko.observable();
+
+        self.modelTipoDescripcion = ko.observable();
+        var tipoDescripcion = new TipoDescripcion();
+        self.modelTipoDescripcion(ko.toJS(tipoDescripcion));
+
+        self.listTipoDescripcion = ko.observableArray();
+        for (var key in model.ListLicenciatarioIdioma) {
+            self.listTipoDescripcion.push(new TipoDescripcion(ko.toJS(model.ListLicenciatarioIdioma[key])));
+        }	
+
+        self.newTipoDescripcion = function () {
+            self.ACCION(1);
+
+            var tipoDescripcion = new TipoDescripcion();
+
+            var asdf = self.listTipoDescripcion()[0].ID_LICENCIATARIOS
+            tipoDescripcion.ID_LICENCIATARIOS = asdf
+            debugger;
+            self.modelTipoDescripcion(ko.toJS(tipoDescripcion));
+            $('#modal-Tipo-Description').modal('show');
+        }
+        self.editTipoDescripcion = function (item) {
+
+            self.ACCION(2);
+            self.modelTipoDescripcion(new TipoDescripcion(ko.toJS(item)));
+            $('#modal-Tipo-Description').modal('show');
+
+        }
+
+        self.saveTipoDescripcion = function (item) {
+
+            if ($("#form-valide-TipoDescripcion").valid()) {
+
+                var data = {
+                    ID_IDIOMAS: item.modelTipoDescripcion().ID_IDIOMAS,
+                    DESCRIPCION: item.modelTipoDescripcion().DESCRIPCION,
+                    ID_LICENCIATARIOS: item.modelTipoDescripcion().ID_LICENCIATARIOS,
+                    ID_LICENCIATARIOS_IDIOMAS: item.modelTipoDescripcion().ID_LICENCIATARIOS_IDIOMAS
+        
+                };
+
+                $.ajax({
+                    global: true,
+                    contentType: 'application/json',
+                    type: 'POST',
+                    url: '@Url.Action("SaveTipoDescripcion", "Licenciatarios", new { Area = "Administrativo" })',
+                    data: ko.toJSON(data),
+                })
+                    .done(self.successSave)
+                    .fail(self.errorSave);
+            }
+        }
+
+        self.successSave = function (data) {
+
+            swal({
+                title: 'Se guardo la informacion correctamente',
+                timer: 3000,
+                type: "success",
+                showConfirmButton: true,
+            }, function () {
+
+                var TipoDescripcion_ = new TipoDescripcion();
+                TipoDescripcion_.ID_IDIOMAS = data.modelTipoDescripcion.ID_IDIOMAS;
+                TipoDescripcion_.DESCRIPCION = data.modelTipoDescripcion.DESCRIPCION;
+  
+                $('#modal-Tipo-Description').modal('hide');
+                location.reload();
+                swal.close();
+            });
+        };
+
+        self.errorSave = function () {
+            swal({
+                title: 'Ocurrio un error inesperado',
+                timer: 3000,
+                type: "error",
+                showConfirmButton: true,
+            }, function () {
+                swal.close();
+            });
+        };
+
+        $("#form-valide-TipoDescripcion").validate({
+
+            rules: {
+                "ID_IDIOMAS": {
+                    required: true
+                },
+                "DESCRIPCION": {
+                    required: true
+                }
+
+            },
+            messages: {
+
+                ID_IDIOMAS: {
+                    required: " Idioma es Requerido"
+                },
+                DESCRIPCION: {
+                    required: " Descripcion es Requerido"
+                }
+            }
+        });
+
+    }
+
+    var vm = new ViewModelTipoDescripcion(@Html.HtmlConvertToJson(Model));
+    ko.applyBindings(vm);
+</script>
+
+}

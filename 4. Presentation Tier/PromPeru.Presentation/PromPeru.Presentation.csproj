@@ -1664,6 +1664,7 @@
     <Content Include="Areas\Administrativo\Views\Inportacion\Index.cshtml" />
     <Content Include="images\ArchivosPromPeru\Importacion\Licenciatariosv1.rar" />
     <Content Include="images\ArchivosPromPeru\Importacion\Licenciatariosv1.xlsx" />
+    <Content Include="Areas\Administrativo\Views\Licenciatarios\TipoDescripcion.cshtml" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />

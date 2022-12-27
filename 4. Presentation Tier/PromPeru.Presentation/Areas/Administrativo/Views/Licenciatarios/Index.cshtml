@@ -92,6 +92,9 @@
                                     <button type="button" data-bind="click:$root.deleteLicenciatario" class="btn btn-danger btn-sm text-center">
                                         <i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Administrativo.Licenciatarios.Index.Tblh_Eliminar
                                     </button>
+                                    <button type="button" data-bind="click:$root.editDescripcion" class="btn btn-primary btn-sm">
+                                        <i class='fa fa-plus'></i>&nbsp; Descripcion
+                                    </button>
                                 </td>
                             </tr>
                         </tbody>
@@ -178,6 +181,12 @@
                 { name: "No Vigentes", id: "1" },
                 { name: "Vigentes", id: "2" }
             ]);
+
+            vm.editDescripcion = function (item) {
+
+                var url = '@Url.Action("TipoDescripcion", "Licenciatarios", new { Area = "Administrativo" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS_E);
+                window.location = url;
+            };
 
             vm.listRenovados = ko.observableArray([
                 { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },

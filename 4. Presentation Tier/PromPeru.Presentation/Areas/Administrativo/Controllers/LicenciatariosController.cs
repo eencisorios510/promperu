@@ -130,14 +130,27 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
-        //public ActionResult Descripcion(string ID_LICENCIATARIOS)
-        //{
-        //    var model = new LicenciatariosIdiomas();
-        //    ID_LICENCIATARIOS = Utils.Decrypt(ID_LICENCIATARIOS);
-        //    model.ListDescricionIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS));
-        //    model.ListIdiomas = proxy.GetAllIdiomas();
-        //    return View(model);
-        //}
+        public ActionResult TipoDescripcion(string ID_LICENCIATARIOS)
+        {
+            var model = new Licenciatarios();
+            if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
+            {
+                int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
+                model.ListLicenciatarioIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+            }
+            model.ListIdiomas = proxy.GetAllIdiomas();
+
+            return View(model);
+        }
+
+        public ActionResult SaveTipoDescripcion(LicenciatariosIdiomas licenciatarioIdiomas)
+        {
+            licenciatarioIdiomas.Instance = licenciatarioIdiomas.ID_LICENCIATARIOS_IDIOMAS > 0 ? InstanceEntity.Modify : InstanceEntity.New;
+            var result = proxy.SaveLicenciatariosIdioma(ref licenciatarioIdiomas);
+            var modelTipoDescripcion = proxy.GetOneLicenciatariosIdioma(licenciatarioIdiomas.ID_LICENCIATARIOS_IDIOMAS);
+            var model = new { result, modelTipoDescripcion };
+            return Json(model, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }
