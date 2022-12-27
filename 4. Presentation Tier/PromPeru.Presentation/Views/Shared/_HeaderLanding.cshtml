@@ -1,7 +1,7 @@
-﻿<header class="headerMain">
-    <div class="invoice overflow-auto">
+﻿@model PromPeru.Entities.BannerPrincipal
+<header class="headerMain">
+    <div class="invoice overflow-auto" id="bannerPrincipal">
         <div style="min-width: 600px">
-
             <div class="colorful-page-wrapper">
                 <div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
                     <ol class="carousel-indicators">
@@ -11,45 +11,29 @@
                     <div class="carousel-inner">
                         <div class="item active text-center">
                             <picture>
-                                <source media="(min-width:1910px)" srcset="~/assets/images/banner/explora1.jpg" />
-                                <source media="(min-width:1536px)" srcset="~/assets/images/banner/explora1_1536.jpg" />
-                                <source media="(min-width:1280px)" srcset="~/assets/images/banner/explora1_1280.jpg" />
-                                <source media="(min-width:1024px)" srcset="~/assets/images/banner/explora1_1024.jpg" />
-                                <source media="(min-width:768px)" srcset="~/assets/images/banner/explora1_768.jpg" />
-                                <source media="(min-width:640px)" srcset="~/assets/images/banner/explora1_640.jpg" />
-                                <img src="~/assets/images/banner/explora1_640.jpg" class="img-responsive" />
+                                <img src="~/images/ArchivosPromPeru/BannerPrincipal/explora1_640.jpg" class="img-responsive" />
                             </picture>
                         </div>
                         <div class="item">
                             <picture>
-                                <source media="(min-width:1910px)" srcset="~/assets/images/banner/explora2.jpg" />
-                                <source media="(min-width:1536px)" srcset="~/assets/images/banner/explora2_1536.jpg" />
-                                <source media="(min-width:1280px)" srcset="~/assets/images/banner/explora2_1280.jpg" />
-                                <source media="(min-width:1024px)" srcset="~/assets/images/banner/explora2_1024.jpg" />
-                                <source media="(min-width:768px)" srcset="~/assets/images/banner/explora2_768.jpg" />
-                                <source media="(min-width:640px)" srcset="~/assets/images/banner/explora2_640.jpg" />
-                                <img src="~/assets/images/banner/explora2_640.jpg" class="img-responsive" />
+
+                                <img src="~/images/ArchivosPromPeru/BannerPrincipal/explora2_640.jpg" class="img-responsive" />
                             </picture>
                         </div>
                     </div>
                 </div>
                 <div class="center-block center-ie9 animated fadeInDown">
                     <div class="container">
-                        @*<div class="row">
-                            <a href="#" style="background-color: #da291c">
-                                Más Información
-                            </a>
-                        </div>*@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="bannerContenedor">
-
                                     <div class="alineacionVertical">
                                         <div>
-                                            <div class="mb-4 pb-2 display-5 fw-bold" style="color:white;font-size:xx-large">
+                                            @*<div class="mb-4 pb-2 display-5 fw-bold" style="color:white;font-size:xx-large">
                                                 Tu orgullo es el nuestro.
                                                 Únete al Programa de la marca Perú y las marcas sectoriales
-                                            </div>
+                                            </div>*@
+                                            <div data-bind="html:$root.DESCRIPCION"></div>
 
                                             <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4" style="background-color: #da291c;">
                                                 Más Información
@@ -60,8 +44,8 @@
                             </div>
                             <div class="col-md-6">
 
-                                <div class="dropdown profile-element pull-right" >
-                                    <a data-toggle="dropdown"  href="#" aria-expanded="true">
+                                <div class="dropdown profile-element pull-right">
+                                    <a data-toggle="dropdown" href="#" aria-expanded="true">
                                         <span>
                                             <img alt="image" class="img-circle" src="/assets/images/icons/language.svg">
                                         </span>
@@ -72,15 +56,8 @@
                                     </ul>
                                 </div>
                             </div>
-
-                    
                         </div>
                     </div>
-
-
-
-
-
                 </div>
             </div>
 
@@ -88,21 +65,19 @@
     </div>
 
 </header>
-@section Styles {
+@Scripts.Render("~/bundles/jquery")
+@Scripts.Render("~/bundles/knockoutJS")
+<script>
+            function ViewModelHeader(model) {
+                var self = this;
+                self.DESCRIPCION = model.DESCRIPCION;
+            }
 
-}
+           var vm = new ViewModelHeader(@Html.HtmlConvertToJson(Model));
+     
+            ko.applyBindings(vm, $("#bannerPrincipal")[0]);
+        
 
-@section Scripts {
-
-
-    <script>
-
-
-
-   
-
-    </script>
-}
-
+</script>
 
 

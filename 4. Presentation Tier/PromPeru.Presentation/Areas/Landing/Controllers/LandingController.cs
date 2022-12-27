@@ -51,8 +51,10 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
         }
         public ActionResult _HeaderLanding()
         {
-
-            return PartialView();
+            //var idIdioma = (int)Session["ID_IDIOMAS"];
+            var model = proxy.GetOneBannerPrincipalPorIdioma(10);
+  
+            return PartialView(model);
         }
 
         public ActionResult GetListLicenciatariosLnd(Licenciatarios model)

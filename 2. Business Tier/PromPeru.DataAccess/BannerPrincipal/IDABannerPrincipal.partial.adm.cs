@@ -12,10 +12,11 @@ namespace PromPeru.DataAccess
 	{
 		#region [ Consultas ]
 		ObservableCollection<BannerPrincipal> GetListBannerPrincipal_Adm(ref BannerPrincipal item);
-		#endregion
+        BannerPrincipal GetOneBannerPrincipalPorIdioma(int ID_IDIOMAS);
+        #endregion
 
-		#region [ Metodos ]
+        #region [ Metodos ]
 
-		#endregion
-	}
+        #endregion
+    }
 }
