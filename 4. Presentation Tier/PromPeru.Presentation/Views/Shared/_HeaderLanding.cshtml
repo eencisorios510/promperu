@@ -83,16 +83,23 @@
                         data: ko.toJSON(item),
                     })
                         .done(vm.successSave)
-                        .fail(vm.errorSave);
+                   .fail(vm.errorSave);
+
+               location.reload();
+
+
             }
-           vm.successSave = function (result) {
+    vm.successSave = function (result) {
+        debugger;
                 if (result) {
+                @*var url = '@Url.Action("Inicio", "Landing", new { Area = "Landing" })';
+                window.location = url;*@
                     location.reload();
                 }
            }
 
-           
-         
+
+
           vm.errorSave = function (e) {
                 swal({
                     title: "Ocurrio un error",

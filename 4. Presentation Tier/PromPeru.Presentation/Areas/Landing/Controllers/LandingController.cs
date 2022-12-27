@@ -4,6 +4,7 @@ using System;
 using System.Configuration;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
@@ -46,13 +47,24 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
 
         public ActionResult _FooterLanding()
         {
-
-            return PartialView();
+            var idIdioma = Session["IDIOMA"];
+            var model = new BannerRegistro();
+            var banner = proxy.GetOneBannerRegistroPorIdioma(Convert.ToInt32(idIdioma));
+            if (banner != null)
+            {
+                model.DESCRIPCION = banner.DESCRIPCION;
+            }
+            return PartialView(model);
         }
         public ActionResult _HeaderLanding()
         {
             var idIdioma = Session["IDIOMA"];
-            var model = proxy.GetOneBannerPrincipalPorIdioma(Convert.ToInt32(idIdioma));
+            var model = new BannerPrincipal();
+            var banner = proxy.GetOneBannerPrincipalPorIdioma(Convert.ToInt32(idIdioma));
+            if(banner != null)
+            {
+                model.DESCRIPCION = banner.DESCRIPCION;
+            }
             model.ListIdiomas = proxy.GetAllIdiomas();
             return PartialView(model);
         }

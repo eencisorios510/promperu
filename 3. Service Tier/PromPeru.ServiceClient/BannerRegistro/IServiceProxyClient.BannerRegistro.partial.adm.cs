@@ -15,11 +15,12 @@ namespace PromPeru
 
 		#region [ Consultas ]
 		ObservableCollection<BannerRegistro> GetListBannerRegistro_Adm(ref BannerRegistro item);
-		#endregion
+        BannerRegistro GetOneBannerRegistroPorIdioma(int ID_IDIOMAS);
+        #endregion
 
-		#region [ Metodos ]
+        #region [ Metodos ]
 
-		#endregion
+        #endregion
 
-	}
+    }
 }
