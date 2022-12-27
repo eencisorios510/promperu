@@ -114,6 +114,7 @@ namespace PromPeru.Presentation
                        HttpCookie cookie = Request.Cookies["URL_ADM"];
                        Session["ID_USUARIOS"] = usuario.ID_USUARIOS;
                        Session["USER"] = usuario;
+                       Session["IDIOMA"] = "10";
                        Session["TIPOUSUARIO"] = usuario.TIPO;
                        Session["EMAIL"] = usuario.EMAIL ?? string.Empty;
                        Session["INTENTOS"] = 0;

@@ -47,8 +47,10 @@
                                         </span>
                                     </a>
                                     <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                                        <li><a href="#">ES</a></li>
-                                        <li><a href="#">EN</a></li>
+                                        <!--ko foreach:ListIdiomas-->
+                                        <li><a data-bind="click:$root.cambiarIdioma,text:DESCRIPCION_CORTO"></a></li>
+                                        <!--/ko-->
+
                                     </ul>
                                 </div>
                             </div>
@@ -67,12 +69,43 @@
             function ViewModelHeader(model) {
                 var self = this;
                 self.DESCRIPCION = model.DESCRIPCION;
+                self.ListIdiomas = model.ListIdiomas;
             }
 
-           var vm = new ViewModelHeader(@Html.HtmlConvertToJson(Model));
-     
+          var vm = new ViewModelHeader(@Html.HtmlConvertToJson(Model));
+
+           vm.cambiarIdioma = function (item) {
+                    $.ajax({
+                        global: true,
+                        contentType: 'application/json',
+                        type: 'POST',
+                        url: '@Url.Action("CambiarIdioma", "Landing", new { Area = "Landing" })',
+                        data: ko.toJSON(item),
+                    })
+                        .done(vm.successSave)
+                        .fail(vm.errorSave);
+            }
+           vm.successSave = function (result) {
+                if (result) {
+                    location.reload();
+                }
+           }
+
+           
+         
+          vm.errorSave = function (e) {
+                swal({
+                    title: "Ocurrio un error",
+                    timer: 3000,
+                    type: "error",
+                    showConfirmButton: true,
+                }, function () {
+                    swal.close();
+                });
+          }
+
             ko.applyBindings(vm, $("#bannerPrincipal")[0]);
-        
+
 
 </script>
 

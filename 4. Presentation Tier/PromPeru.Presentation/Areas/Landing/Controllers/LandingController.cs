@@ -51,9 +51,9 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
         }
         public ActionResult _HeaderLanding()
         {
-            //var idIdioma = (int)Session["ID_IDIOMAS"];
-            var model = proxy.GetOneBannerPrincipalPorIdioma(10);
-  
+            var idIdioma = Session["IDIOMA"];
+            var model = proxy.GetOneBannerPrincipalPorIdioma(Convert.ToInt32(idIdioma));
+            model.ListIdiomas = proxy.GetAllIdiomas();
             return PartialView(model);
         }
 
@@ -68,6 +68,14 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
 
             return Json(new { data = result, model.COUNT }, JsonRequestBehavior.AllowGet);
         }
+
+        [HttpPost, ValidateInput(false)]
+        public ActionResult CambiarIdioma(Idiomas result)
+        {
+            Session["IDIOMA"] = result.ID_IDIOMAS;
+            return Json(true, JsonRequestBehavior.AllowGet);
+        }
+
         #endregion
 
     }
