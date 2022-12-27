@@ -75,7 +75,7 @@ namespace PromPeru.BusinessLogic
                         }
                         else
                         {
-                            if (liquidacion.NRO_DOCUMENTO_INVALIDO == 1)
+                            if (liquidacion.NRO_DOCUMENTO_INVALIDO == 1 || liquidacion.VIGENCIA_INVALIDO == 1 || liquidacion.RANGO_FECHA_INVALIDO == 1 || liquidacion.NRO_DOCUMENTO_VACIO == 1)
                             {
                                 resumen.REGISTROS_INVALIDOS = resumen.REGISTROS_INVALIDOS + 1;
                             }
