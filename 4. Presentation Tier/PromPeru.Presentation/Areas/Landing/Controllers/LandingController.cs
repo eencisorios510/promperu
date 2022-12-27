@@ -1,4 +1,5 @@
-﻿using PromPeru.Entities;
+﻿using Microsoft.Ajax.Utilities;
+using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
 using System;
 using System.Configuration;
@@ -47,7 +48,12 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
 
         public ActionResult _FooterLanding()
         {
-            var idIdioma = Session["IDIOMA"];
+            var idIdioma = Session["IDIOMA"];//ESPANOL IDIOMA POR DEFECTO
+            if (idIdioma == null)
+            {
+                idIdioma = 10;
+            }
+
             var model = new BannerRegistro();
             var banner = proxy.GetOneBannerRegistroPorIdioma(Convert.ToInt32(idIdioma));
             if (banner != null)
@@ -58,7 +64,12 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
         }
         public ActionResult _HeaderLanding()
         {
-            var idIdioma = Session["IDIOMA"];
+            var idIdioma = Session["IDIOMA"];//ESPANOL IDIOMA POR DEFECTO
+            if (idIdioma == null)
+            {
+                idIdioma = 10;
+            }
+
             var model = new BannerPrincipal();
             var banner = proxy.GetOneBannerPrincipalPorIdioma(Convert.ToInt32(idIdioma));
             if(banner != null)
