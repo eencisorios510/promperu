@@ -106,8 +106,8 @@ namespace PromPeru.DataAccess
 						Instance.DAAgregarParametro("@ID_IDIOMAS", item.ID_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@TITULO", item.TITULO, SqlDbType.NVarChar, 400, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@SUBTITULO", item.SUBTITULO, SqlDbType.NVarChar, 400, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@CAMPO_BUSQUEDA", item.CAMPO_BUSQUEDA, SqlDbType.NVarChar, 40, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@BOTON_BUSQUEDA", item.BOTON_BUSQUEDA, SqlDbType.NVarChar, 40, ParameterDirection.Input);
+						Instance.DAAgregarParametro("@CAMPO_BUSQUEDA", item.CAMPO_BUSQUEDA, SqlDbType.NVarChar, 400, ParameterDirection.Input);
+						Instance.DAAgregarParametro("@BOTON_BUSQUEDA", item.BOTON_BUSQUEDA, SqlDbType.NVarChar, 400, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@RESULTADO_BUSQUEDA", item.RESULTADO_BUSQUEDA, SqlDbType.NVarChar, 400, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@NOHAY_RESULTADOS", item.NOHAY_RESULTADOS, SqlDbType.NVarChar, 400, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@TITULO_SUGERENCIAS", item.TITULO_SUGERENCIAS, SqlDbType.NVarChar, 400, ParameterDirection.Input);

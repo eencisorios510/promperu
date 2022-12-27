@@ -31,6 +31,16 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             return View();
         }
 
+        public JsonResult GetTraduccion()
+        {
+            var idIdioma = Session["IDIOMA"];//ESPANOL IDIOMA POR DEFECTO
+            if (idIdioma == null)
+            {
+                idIdioma = 10;
+            }
+            var result = proxy.GetOnePorIdioma(Convert.ToInt32(idIdioma));
+            return Json((result), JsonRequestBehavior.AllowGet);
+        }
         public ActionResult Detalle(string ID_LICENCIATARIOS)
         {
             var model = new Licenciatarios();

@@ -6,9 +6,7 @@
 
 <div class="contenedor pt-4 pt-lg-5" id="index">
 
-    <h1 class="text-center fomt-h3 font-lg-h1 mb-4 fw-bold">
-        Directorio de Licenciatarios y Marcas Sectoriales
-    </h1>
+    <h1 class="text-center fomt-h3 font-lg-h1 mb-4 fw-bold" data-bind="text:$root.TITULO"></h1>
 
     <div class="bg-gray-bg rounded p-3 px-lg-4 border mb-5">
         <h2 class="font-h6 font-lg-h5 text-gray mb-3">Buscador de licencitarios</h2>
@@ -159,11 +157,26 @@
             self.NOMBRE_LICENCIATARIO = item.NOMBRE_LICENCIATARIO;
             self.ARCHIVO_LOGO = item.ARCHIVO_LOGO;
             self.GIRO = item.GIRO;
-        };
+    };
+
+    //function Traduccion(item) {
+    //    self = this;
+    //    self.TITULO = item.TITULO;
+    //}
 
      $(document).ready(function () {
 
-     var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListLicenciatariosLnd", "Landing", new { Area = "Landing" })?', 0, Licenciatario);
+         var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListLicenciatariosLnd", "Landing", new { Area = "Landing" })?', 0, Licenciatario);
+
+         vm.TITULO = ko.observable();
+     /*    vm.traduccion = ko.observable();*/
+            $.getJSON('@Url.Action("GetTraduccion", "Landing", new { Area = "Landing" })', function (data) {
+               // vm.TITULO.push(data.TITULO);
+                vm.TITULO(data.TITULO);
+            });
+
+
+
 
             vm.detalleLicenciatario = function (item) {
                 debugger;
