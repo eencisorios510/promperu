@@ -98,27 +98,31 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
             //--------------------------------------sube archivo---------------------------------
             Dictionary<string, HttpPostedFile> hashDocumentos = (Dictionary<string, HttpPostedFile>)Session["hashDocumentos"];
-            var file = hashDocumentos["-1"];
-
-            String ext = System.IO.Path.GetExtension(file.FileName);
-
-            string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoLogo"];
-            if (!Directory.Exists(directorio_virtual))
+            if (hashDocumentos != null)
             {
-                Directory.CreateDirectory(directorio_virtual);
-            }
-            if (file.ContentLength > 0)
-            {
-                var sFileLocation = Path.Combine(directorio_virtual, model.NRO_DOCUMENTO + ext);
-                model.ARCHIVO_LOGO = model.NRO_DOCUMENTO + ext;
-                if (System.IO.File.Exists(sFileLocation))
+                var file = hashDocumentos["-1"];
+
+                String ext = System.IO.Path.GetExtension(file.FileName);
+
+                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoLogo"];
+                if (!Directory.Exists(directorio_virtual))
                 {
-                    System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
-                    System.IO.File.Delete(sFileLocation);
+                    Directory.CreateDirectory(directorio_virtual);
                 }
-                file.SaveAs(sFileLocation);
+                if (file.ContentLength > 0)
+                {
+                    var sFileLocation = Path.Combine(directorio_virtual, model.NRO_DOCUMENTO + ext);
+                    model.ARCHIVO_LOGO = model.NRO_DOCUMENTO + ext;
+                    if (System.IO.File.Exists(sFileLocation))
+                    {
+                        System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
+                        System.IO.File.Delete(sFileLocation);
+                    }
+                    file.SaveAs(sFileLocation);
 
+                }
             }
+           
             //--------------------------------------sube archivo---------------------------------
 
             if (model.RENOVACION == null)
