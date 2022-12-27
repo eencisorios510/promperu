@@ -542,6 +542,10 @@ namespace PromPeru.Presentation
             bundles.Add(new ScriptBundle("~/plugins/pagination").Include(
                       "~/Scripts/plugins/pagination/pagination.js"));
 
+            // cycle2 
+            bundles.Add(new ScriptBundle("~/plugins/cycle2").Include(
+                      "~/Scripts/plugins/cycle2/jquery.cycle2.min.js"));
+
             // Searchers
             bundles.Add(new ScriptBundle("~/plugins/searchers").Include(
                         "~/Scripts/searchers.js"));

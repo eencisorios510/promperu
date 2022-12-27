@@ -1,93 +1,123 @@
-﻿<header class="headerMain">
-    <div class="invoice overflow-auto">
-        <div style="min-width: 600px">
+﻿<header class="seccionMenu">
+      <div class="margenes">
+        <div class="d-flex justify-content-between">
+          <div class="seccionMenuLogo">
+            <img src="/assets/images/logo.png" srcset="/assets/images/logo@2x.png 2x" alt="" />
+          </div>
 
-            <div class="colorful-page-wrapper">
-                <div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
-                    <ol class="carousel-indicators">
-                        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
-                        <li data-target="#myCarousel" data-slide-to="1"></li>
-                    </ol>
-                    <div class="carousel-inner">
-                        <div class="item active text-center">
-                            <picture>
-                                <source media="(min-width:1910px)" srcset="~/assets/images/banner/explora1.jpg" />
-                                <source media="(min-width:1536px)" srcset="~/assets/images/banner/explora1_1536.jpg" />
-                                <source media="(min-width:1280px)" srcset="~/assets/images/banner/explora1_1280.jpg" />
-                                <source media="(min-width:1024px)" srcset="~/assets/images/banner/explora1_1024.jpg" />
-                                <source media="(min-width:768px)" srcset="~/assets/images/banner/explora1_768.jpg" />
-                                <source media="(min-width:640px)" srcset="~/assets/images/banner/explora1_640.jpg" />
-                                <img src="~/assets/images/banner/explora1_640.jpg" class="img-responsive" />
-                            </picture>
-                        </div>
-                        <div class="item">
-                            <picture>
-                                <source media="(min-width:1910px)" srcset="~/assets/images/banner/explora2.jpg" />
-                                <source media="(min-width:1536px)" srcset="~/assets/images/banner/explora2_1536.jpg" />
-                                <source media="(min-width:1280px)" srcset="~/assets/images/banner/explora2_1280.jpg" />
-                                <source media="(min-width:1024px)" srcset="~/assets/images/banner/explora2_1024.jpg" />
-                                <source media="(min-width:768px)" srcset="~/assets/images/banner/explora2_768.jpg" />
-                                <source media="(min-width:640px)" srcset="~/assets/images/banner/explora2_640.jpg" />
-                                <img src="~/assets/images/banner/explora2_640.jpg" class="img-responsive" />
-                            </picture>
-                        </div>
-                    </div>
+          <div class="d-flex align-items-center">
+            <div class="expandirLanguage me-4">
+              <img src="/assets/images/icons/language.svg" alt="" />
+
+              <div class="languageExpandido">
+                <ul>
+                  <li>
+                    <a href="#">ES</a>
+                  </li>
+                  <li>
+                    <a href="#">EN</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="expandirMenu">
+              <img src="/assets/images/icons/menu.svg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menuExpandido">
+        <img class="cerrarMenu" src="/assets/images/close.png" srcset="/assets/images/close@2x.png 2x" alt="" />
+        <div class="menuContenedor">
+          <div class="itemPaginas">
+            <a href="https://sites.peru.info/es-pe/marca-peru/programa-de-licenciatarios">
+              Inicio
+            </a>
+            <a href="#">
+              Directorio
+            </a>
+          </div>
+        </div>
+
+        <div class="masInformacion">
+          <p>Para más información escribenos a:</p>
+          <a href="mailto:marcapais@promperu.gob.pe">
+            marcapais@promperu.gob.pe
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="slider">
+      <div class="cycle-slideshow" data-cycle-slides="> div" data-cycle-pager=".controlBanner" data-cycle-speed="1500" data-cycle-timeout="4000">
+        <div class="bannerImagenes" style="background-image:url('/assets/images/banner.jpg');">
+          <div class="margenes">
+
+            <div class="bannerContenedor">
+              <div class="alineacionVertical">
+                <div>
+                  <div class="mb-4 pb-2 display-5 fw-bold">
+                    Tu orgullo es el nuestro 1.
+                    Únete al Programa de la marca Perú y las marcas sectoriales
+                  </div>
+
+                  <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4">
+                    Más Información 1
+                  </a>
                 </div>
-                <div class="center-block center-ie9 animated fadeInDown">
-                    <div class="container">
-                        @*<div class="row">
-                            <a href="#" style="background-color: #da291c">
-                                Más Información
-                            </a>
-                        </div>*@
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="bannerContenedor">
-
-                                    <div class="alineacionVertical">
-                                        <div>
-                                            <div class="mb-4 pb-2 display-5 fw-bold" style="color:white;font-size:xx-large">
-                                                Tu orgullo es el nuestro.
-                                                Únete al Programa de la marca Perú y las marcas sectoriales
-                                            </div>
-
-                                            <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4" style="background-color: #da291c;">
-                                                Más Información
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-
-                                <div class="dropdown profile-element pull-right" >
-                                    <a data-toggle="dropdown"  href="#" aria-expanded="true">
-                                        <span>
-                                            <img alt="image" class="img-circle" src="/assets/images/icons/language.svg">
-                                        </span>
-                                    </a>
-                                    <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                                        <li><a href="#">ES</a></li>
-                                        <li><a href="#">EN</a></li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                    
-                        </div>
-                    </div>
-
-
-
-
-
-                </div>
+              </div>
             </div>
 
+          </div>
         </div>
+
+        <div class="bannerImagenes" style="background-image:url('/assets/images/banner.jpg');">
+          <div class="margenes">
+
+            <div class="bannerContenedor">
+              <div class="alineacionVertical">
+                <div>
+                  <div class="mb-4 pb-2 display-5 fw-bold">
+                    Tu orgullo es el nuestro 2.
+                    Únete al Programa de la marca Perú y las marcas sectoriales
+                  </div>
+
+                  <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4">
+                    Más Información 2
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="bannerImagenes" style="background-image:url('/assets/images/banner.jpg');">
+          <div class="margenes">
+
+            <div class="bannerContenedor">
+              <div class="alineacionVertical">
+                <div>
+                  <div class="mb-4 pb-2 display-5 fw-bold">
+                    Tu orgullo es el nuestro 3.
+                    Únete al Programa de la marca Perú y las marcas sectoriales
+                  </div>
+
+                  <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4">
+                    Más Información 3
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="controlBanner"></div>
     </div>
 
-</header>
 @section Styles {
 
 }
