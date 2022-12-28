@@ -91,6 +91,8 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             if(banner != null)
             {
                 model.DESCRIPCION = banner.DESCRIPCION;
+                model.ARCHIVO = banner.ARCHIVO;
+                model.ARCHIVO = "/images/ArchivosPromPeru/BannerPrincipal/" + model.ARCHIVO;
             }
             model.ListIdiomas = proxy.GetAllIdiomas();
             return PartialView(model);
