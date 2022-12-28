@@ -3,18 +3,18 @@
     <div class="bg-gray py-5">
         <div class="contenedor py-lg-4">
             <div class="row">
-                <div class="col-lg-6">
-                    @*<p class="mb-0 text-center font-h5 px-lg-4 lh-15 mb-4 mb-lg-0">
-                        Súmale valor a tu marca, llevando la Marca Perú y las marcas sectoriales. Solicítalas a través de nuestro
-                        Programa de Licenciatarios.
-                    </p>*@
-                    <div data-bind="html:$root.DESCRIPCION"></div>
-                </div>
-                <div class="col-lg-5 ms-lg-auto">
-                    <a href="#" class="btn btn-danger fw-bold d-block py-3 rounded-4 font-h4 mb-0 ms-lg-4 h-auto" style="background-color: #da291c;">
-                        Únete ahora
-                    </a>
-                </div>
+                <div id="bannerIntial2"></div>
+                @*<div class="col-lg-6">
+            <p class="mb-0 text-center font-h5 px-lg-4 lh-15 mb-4 mb-lg-0">
+                Súmale valor a tu marca, llevando la Marca Perú y las marcas sectoriales. Solicítalas a través de nuestro
+                Programa de Licenciatarios.
+            </p>
+        </div>
+        <div class="col-lg-5 ms-lg-auto">
+            <a href="#" class="btn btn-danger fw-bold d-block py-3 rounded-4 font-h4 mb-0 ms-lg-4 h-auto" style="background-color: #da291c;">
+                Únete ahora
+            </a>
+        </div>*@
             </div>
         </div>
     </div>
@@ -111,6 +111,7 @@
 
           var vm = new ViewModelFooter(@Html.HtmlConvertToJson(Model));
 
+           $("#bannerIntial2").append(vm.DESCRIPCION);
 
             ko.applyBindings(vm, $("#bannerRegistro")[0]);
 

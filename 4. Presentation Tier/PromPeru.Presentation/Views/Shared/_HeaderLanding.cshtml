@@ -8,16 +8,29 @@
                         <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
                         <li data-target="#myCarousel" data-slide-to="1"></li>
                     </ol>
+                    @*<div class="carousel-inner">
+            <div class="item active text-center">
+                <picture>
+                    <img data-bind="attr:{src: $root.ARCHIVO}" class="img-responsive" />
+                </picture>
+            </div>
+            <div class="item">
+                <picture>
+
+                    <img data-bind="attr:{src: $root.ARCHIVO}" class="img-responsive" />
+                </picture>
+            </div>
+        </div>*@
                     <div class="carousel-inner">
                         <div class="item active text-center">
                             <picture>
-                                <img data-bind="attr:{src: $root.ARCHIVO}" class="img-responsive" />
+                                <img src="~/images/ArchivosPromPeru/BannerPrincipal/explora1_640.jpg" class="img-responsive" />
                             </picture>
                         </div>
                         <div class="item">
                             <picture>
 
-                                <img data-bind="attr:{src: $root.ARCHIVO}" class="img-responsive" />
+                                <img src="~/images/ArchivosPromPeru/BannerPrincipal/explora2_640.jpg" class="img-responsive" />
                             </picture>
                         </div>
                     </div>
@@ -28,13 +41,15 @@
                             <div class="col-md-6">
                                 <div class="bannerContenedor">
                                     <div class="alineacionVertical">
-                                        <div>
-                                            <div data-bind="html:$root.DESCRIPCION"></div>
+                                        <div id="bannerIntial"></div>
+                                        @*<div data-bind="html:$root.DESCRIPCION"></div>*@
+                                        @*<div>
 
-                                            <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4" style="background-color: #da291c;">
-                                                Más Información
-                                            </a>
-                                        </div>
+
+            <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4" style="background-color: #da291c;">
+                Más Información
+            </a>
+        </div>*@
                                     </div>
                                 </div>
                             </div>
@@ -75,6 +90,8 @@
 
           var vm = new ViewModelHeader(@Html.HtmlConvertToJson(Model));
 
+
+    $("#bannerIntial").append(vm.DESCRIPCION);
            vm.cambiarIdioma = function (item) {
                     $.ajax({
                         global: true,
