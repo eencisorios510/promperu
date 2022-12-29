@@ -1,131 +1,75 @@
 @model PromPeru.Entities.BannerPrincipal
-<header class="seccionMenu">
-  <div class="margenes">
-    <div class="d-flex justify-content-between">
-      <div class="seccionMenuLogo">
-        <img src="/assets/images/logo.png" srcset="/assets/images/logo@2x.png 2x" alt="" />
-      </div>
+<header class="headerMain">
+    <div class="invoice overflow-auto" id="bannerPrincipal">
+        <div style="min-width: 600px">
+            <div class="colorful-page-wrapper">
+                <div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
+                    <ol class="carousel-indicators">
+                        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                        <li data-target="#myCarousel" data-slide-to="1"></li>
+                    </ol>
+                    <div class="carousel-inner">
+                        <div class="item active text-center">
+                            <picture>
+                                <img src="~/images/ArchivosPromPeru/BannerPrincipal/banner.jpg" class="img-responsive" />
+                            </picture>
+                        </div>
+                        <div class="item">
+                            <picture>
 
-      <div class="d-flex align-items-center">
-        <div class="expandirLanguage me-4">
-          <img src="/assets/images/icons/language.svg" alt="" />
+                                <img src="~/images/ArchivosPromPeru/BannerPrincipal/banner.jpg" class="img-responsive" />
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+                <div class="center-block center-ie9 animated fadeInDown">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="bannerContenedor">
+                                    <div class="alineacionVertical">
+                                        <div id="bannerIntial"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
 
-          <div class="languageExpandido">
-            <ul>
-              <!--ko foreach:ListIdiomas-->
-                <li><a data-bind="click:$root.cambiarIdioma,text:DESCRIPCION_CORTO"></a></li>
-              <!--/ko-->
-            </ul>
-          </div>
+                                <div class="dropdown profile-element pull-right">
+                                    <a data-toggle="dropdown" href="#" aria-expanded="true">
+                                        <span>
+                                            <img alt="image" class="img-circle" src="/assets/images/icons/language.svg">
+                                        </span>
+                                    </a>
+                                    <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                                        <!--ko foreach:ListIdiomas-->
+                                        <li><a data-bind="click:$root.cambiarIdioma,text:DESCRIPCION_CORTO"></a></li>
+                                        <!--/ko-->
+
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
-        <div class="expandirMenu">
-          <img src="/assets/images/icons/menu.svg" alt="" />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="menuExpandido">
-    <img class="cerrarMenu" src="/assets/images/close.png" srcset="/assets/images/close@2x.png 2x" alt="" />
-    <div class="menuContenedor">
-      <div class="itemPaginas">
-        <a href="https://sites.peru.info/es-pe/marca-peru/programa-de-licenciatarios">
-          Inicio
-        </a>
-        <a href="#">
-          Directorio
-        </a>
-      </div>
     </div>
 
-    <div class="masInformacion">
-      <p>Para más información escribenos a:</p>
-      <a href="mailto:marcapais@promperu.gob.pe">
-        marcapais@promperu.gob.pe
-      </a>
-    </div>
-  </div>
 </header>
-
-<div class="slider">
-  <div class="cycle-slideshow" data-cycle-slides="> div" data-cycle-pager=".controlBanner" data-cycle-speed="1500" data-cycle-timeout="4000">
-    <div class="bannerImagenes" style="background-image:url('/assets/images/banner.jpg');">
-      <div class="margenes">
-
-        <div class="bannerContenedor">
-          <div class="alineacionVertical">
-            <div>
-              <div class="mb-4 pb-2 display-5 fw-bold">
-                Tu orgullo es el nuestro 1.
-                Únete al Programa de la marca Perú y las marcas sectoriales
-              </div>
-
-              <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4">
-                Más Información 1
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="bannerImagenes" style="background-image:url('/assets/images/banner.jpg');">
-      <div class="margenes">
-
-        <div class="bannerContenedor">
-          <div class="alineacionVertical">
-            <div>
-              <div class="mb-4 pb-2 display-5 fw-bold">
-                Tu orgullo es el nuestro 2.
-                Únete al Programa de la marca Perú y las marcas sectoriales
-              </div>
-
-              <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4">
-                Más Información 2
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="bannerImagenes" style="background-image:url('/assets/images/banner.jpg');">
-      <div class="margenes">
-
-        <div class="bannerContenedor">
-          <div class="alineacionVertical">
-            <div>
-              <div class="mb-4 pb-2 display-5 fw-bold">
-                Tu orgullo es el nuestro 3.
-                Únete al Programa de la marca Perú y las marcas sectoriales
-              </div>
-
-              <a href="#" class="btn btn-danger font-h4 font-lg-h3 fw-bold btn-lg px-5 py-3 h-auto rounded-4">
-                Más Información 3
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <div class="controlBanner"></div>
-</div>
-
 @Scripts.Render("~/bundles/jquery")
 @Scripts.Render("~/bundles/knockoutJS")
 <script>
-  function ViewModelHeader(model) {
-      var self = this;
-      self.DESCRIPCION = model.DESCRIPCION;
-      self.ARCHIVO = model.ARCHIVO;
-      self.ListIdiomas = model.ListIdiomas;
-  }
-  var vm = new ViewModelHeader(@Html.HtmlConvertToJson(Model));
+            function ViewModelHeader(model) {
+                var self = this;
+                self.DESCRIPCION = model.DESCRIPCION;
+                self.ARCHIVO = model.ARCHIVO;
+                self.ListIdiomas = model.ListIdiomas;
+            }
+
+          var vm = new ViewModelHeader(@Html.HtmlConvertToJson(Model));
+
+
     $("#bannerIntial").append(vm.DESCRIPCION);
            vm.cambiarIdioma = function (item) {
                     $.ajax({
@@ -137,13 +81,19 @@
                     })
                         .done(vm.successSave)
                    .fail(vm.errorSave);
+
                location.reload();
+
+
             }
     vm.successSave = function (result) {
                 if (result) {
                     location.reload();
                 }
            }
+
+
+
           vm.errorSave = function (e) {
                 swal({
                     title: "Ocurrio un error",
@@ -154,5 +104,10 @@
                     swal.close();
                 });
           }
+
             ko.applyBindings(vm, $("#bannerPrincipal")[0]);
+
+
 </script>
+
+

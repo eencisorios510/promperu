@@ -529,7 +529,7 @@ namespace PromPeru.Presentation
             // excel-export(custom)
             bundles.Add(new ScriptBundle("~/plugins/excel-export").Include(
                         "~/Scripts/excel-export.js"));
-            
+
             // global configurations(custom) 
             bundles.Add(new ScriptBundle("~/plugins/global-configs").Include(
                         "~/Scripts/global-configs.js"));
@@ -541,10 +541,6 @@ namespace PromPeru.Presentation
             // fullCalendar 
             bundles.Add(new ScriptBundle("~/plugins/pagination").Include(
                       "~/Scripts/plugins/pagination/pagination.js"));
-
-            // cycle2 
-            bundles.Add(new ScriptBundle("~/plugins/cycle2").Include(
-                      "~/Scripts/plugins/cycle2/jquery.cycle2.min.js"));
 
             // Searchers
             bundles.Add(new ScriptBundle("~/plugins/searchers").Include(
