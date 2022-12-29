@@ -37,10 +37,12 @@ namespace PromPeru.Entities
         public string DESC_PAIS { get; set; }
         public string DESC_DEPA { get; set; }
         public string VIGENCIA_EDIT { get; set; }
+        public string DESCRIPCION { get; set; }
         public ObservableCollection<Departamentos> ListDepartamentos { get; set; }
         public ObservableCollection<Provincias> ListProvincias { get; set; }
         public ObservableCollection<Paises> ListPaises{ get; set; }
         public ObservableCollection<Giros> ListGiros { get; set; }
+        public ObservableCollection<Idiomas> ListIdiomas { get; set; }
         public List<Licenciatarios> ListLicenciatariosTePuedeInteresar { get; set; }
         public string COL5_BD
         {
@@ -82,6 +84,8 @@ namespace PromPeru.Entities
         public int REGISTROS_LEIDOS { get; set; }
         public string ACCION { get; set; }
         public ObservableCollection<Licenciatarios> ListLicenciatarioInicio { get; set; }
+        public ObservableCollection<LicenciatariosIdiomas> ListLicenciatarioIdioma { get; set; }
+
         #endregion
 
         #region [ Propiedades ]

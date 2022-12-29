@@ -94,17 +94,19 @@ namespace PromPeru.DataAccess
 					{
 						case InstanceEntity.New:
 							Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_IDIOMAS_INSERT");
-							break;
+                            Instance.DAAgregarParametro("@ID_LICENCIATARIOS_IDIOMAS", item.ID_LICENCIATARIOS_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Output);
+                            break;
 						case InstanceEntity.Modify:
 							Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_IDIOMAS_UPDATE");
-							break;
+                            Instance.DAAgregarParametro("@ID_LICENCIATARIOS_IDIOMAS", item.ID_LICENCIATARIOS_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Input);
+                            break;
 					}
 					if (item.Instance == InstanceEntity.New || item.Instance == InstanceEntity.Modify)
 					{
 						Instance.DAAgregarParametro("@ID_LICENCIATARIOS", item.ID_LICENCIATARIOS, SqlDbType.Int, 4, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@ID_IDIOMAS", item.ID_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@DESCRIPCION", item.DESCRIPCION, SqlDbType.NVarChar, 1000, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@ID_LICENCIATARIOS_IDIOMAS", item.ID_LICENCIATARIOS_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Output);
+						Instance.DAAgregarParametro("@DESCRIPCION", item.DESCRIPCION, SqlDbType.NVarChar, 500, ParameterDirection.Input);
+
 					}
 
 					if (Instance.DAExecuteNonQuery() > 0)

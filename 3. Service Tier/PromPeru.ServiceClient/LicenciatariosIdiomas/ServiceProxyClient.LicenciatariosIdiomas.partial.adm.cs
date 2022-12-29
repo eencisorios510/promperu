@@ -23,6 +23,16 @@ namespace PromPeru
             catch (Exception ex)
             { throw ex; }
         }
+
+        public LicenciatariosIdiomas GetOnePorIdiomaIdLicenciatario(int ID_LICENCIATARIOS, int ID_IDIOMAS)
+        {
+            try
+            {
+                return this.BL_LicenciatariosIdiomas.GetOnePorIdiomaIdLicenciatario(ID_LICENCIATARIOS, ID_IDIOMAS);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

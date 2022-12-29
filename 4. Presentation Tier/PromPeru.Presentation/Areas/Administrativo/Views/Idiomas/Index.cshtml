@@ -129,7 +129,19 @@
             };
 
             vm.deleteIdioma = function (item) {
-                swal({
+                debugger;
+
+                if (item.ID_IDIOMAS === 10) {
+                         swal({
+                        title: "No se puede eliminar el idioma por defecto",
+                        timer: 3000,
+                        type: "warning",
+                        showConfirmButton: true,
+                    }, function () {
+                        swal.close();
+                    });
+                } else {
+                    swal({
                     title: "@Html.Raw(Administrativo.General.Tabla.Msg_SeguroDeseaEliminarReg)",
                     type: "warning",
                     showCancelButton: true,
@@ -173,6 +185,9 @@
                         });
                     }
                 );
+                }
+
+
             };
 
             ko.applyBindings(vm);

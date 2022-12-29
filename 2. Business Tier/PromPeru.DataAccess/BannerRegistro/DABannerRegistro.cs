@@ -104,7 +104,7 @@ namespace PromPeru.DataAccess
 					if (item.Instance == InstanceEntity.New || item.Instance == InstanceEntity.Modify)
 					{
 						Instance.DAAgregarParametro("@ID_IDIOMAS", item.ID_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@DESCRIPCION", item.DESCRIPCION, SqlDbType.NVarChar, 1000, ParameterDirection.Input);
+						Instance.DAAgregarParametro("@DESCRIPCION", item.DESCRIPCION, SqlDbType.NVarChar, 1000, ParameterDirection.Input,true);
 						Instance.DAAgregarParametro("@ARCHIVO", item.ARCHIVO, SqlDbType.NVarChar, 400, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@USUARIO", item.USUARIO, SqlDbType.NVarChar, 20, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@HABILITADO", item.HABILITADO, SqlDbType.NVarChar, 2, ParameterDirection.Input);

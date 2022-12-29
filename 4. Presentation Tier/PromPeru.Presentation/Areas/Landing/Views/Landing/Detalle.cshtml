@@ -60,10 +60,7 @@
                     <div class="fw-bold me-2 mb-3">
                         Descripción:
                     </div>
-                    <div class="lh-17">
-                        La alpaca es el tesoro de los Andes. Una lana protectora de calidad excepcional y constante. Una lana
-                        suave,
-                        cálida y ligera que ofrece sensaciones únicas, una lana rara, no dominada por la industrialización.
+                    <div class="lh-17" data-bind="text:DESCRIPCION">
                     </div>
                 </div>
             </div>
@@ -157,9 +154,7 @@
         </div>
     </div>
 
-    <h2 class="font-h3 font-lg-h2 fw-bold mb-3">
-        También te puede interesar
-    </h2>
+    <h2 class="font-h3 font-lg-h2 fw-bold mb-3"  data-bind="text:$root.TITULO_SUGERENCIAS"></h2>
 
     <div class="grid grid-2 grid-md-4 mb-4">
 
@@ -231,7 +226,8 @@
             self.DESC_DEPA = item.DESC_DEPA ? ko.observable(item.DESC_DEPA) : ko.observable();
             self.CODIGO_POSTAL1 = item.CODIGO_POSTAL1 ? ko.observable(item.CODIGO_POSTAL1) : ko.observable();
             self.NRO_TELEFONO1 = item.NRO_TELEFONO1 ? ko.observable(item.NRO_TELEFONO1) : ko.observable();
-
+            self.DESCRIPCION = item.DESCRIPCION ? ko.observable(item.DESCRIPCION) : ko.observable();
+             
             self.PAGINA_WEB = item.PAGINA_WEB ? ko.observable(item.PAGINA_WEB) : ko.observable();
             self.RS_FACEBOOK = item.RS_FACEBOOK ? ko.observable(item.RS_FACEBOOK) : ko.observable();
             self.RS_TWITTER = item.RS_TWITTER ? ko.observable(item.RS_TWITTER) : ko.observable();
@@ -239,7 +235,7 @@
             self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();
             self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();
             self.listLicenciatariosTePuedeInteresar = item.ListLicenciatariosTePuedeInteresar;
-            
+
         };
 
         function ViewModelLicenciatario(model) {
@@ -250,6 +246,16 @@
 
 
        var vm = new ViewModelLicenciatario(@Html.HtmlConvertToJson(Model));
+
+
+         vm.TITULO_SUGERENCIAS = ko.observable();
+
+
+            $.getJSON('@Url.Action("GetTraduccion", "Landing", new { Area = "Landing" })', function (data) {
+                vm.TITULO_SUGERENCIAS(data.TITULO_SUGERENCIAS);
+            });
+
+
        ko.applyBindings(vm, $('#licenciatario')[0]);
 
 </script>

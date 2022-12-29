@@ -4,6 +4,7 @@ using PromPeru.Presentation.helpers;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Web;
 using System.Web.Mvc;
@@ -13,7 +14,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
     [SessionFilter]
     [Authorize]
-    //[ErrorFilter]
+    [ErrorFilter]
     [AuthorizeUser]
     public class BannerPrincipalController : Controller
     {
@@ -75,27 +76,41 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             Dictionary<string, HttpPostedFile> hashDocumentos = (Dictionary<string, HttpPostedFile>)Session["hashDocumentos"];
             if (hashDocumentos != null)
             {
-                var file = hashDocumentos["-1"];
-
-                String ext = System.IO.Path.GetExtension(file.FileName);
-
-                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoBannerPrincipal"];
-                if (!Directory.Exists(directorio_virtual))
+                try
                 {
-                    Directory.CreateDirectory(directorio_virtual);
-                }
-                if (file.ContentLength > 0)
-                {
-                    var sFileLocation = Path.Combine(directorio_virtual, file.FileName);
-                    model.ARCHIVO = file.FileName;
-                    if (System.IO.File.Exists(sFileLocation))
+                    var file = hashDocumentos["-1"];
+
+                    String ext = System.IO.Path.GetExtension(file.FileName);
+
+                    string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoBannerPrincipal"];
+                    if (!Directory.Exists(directorio_virtual))
                     {
-                        System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
-                        System.IO.File.Delete(sFileLocation);
+                        Directory.CreateDirectory(directorio_virtual);
                     }
-                    file.SaveAs(sFileLocation);
+                    if (file.ContentLength > 0)
+                    {
+                        var sFileLocation = Path.Combine(directorio_virtual, file.FileName);
+                           
+                            model.ARCHIVO = file.FileName;
+                            if (System.IO.File.Exists(sFileLocation))
+                            {
+                                System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
+                                System.IO.File.Delete(sFileLocation);
+                            }
+                        
 
+                        file.SaveAs(sFileLocation);
+
+
+                    }
                 }
+                catch (Exception ex)
+                {
+                    var prb = "Problemas al cargar el archivo";
+                    throw;
+                }
+
+               
             }
           
             //--------------------------------------sube archivo---------------------------------

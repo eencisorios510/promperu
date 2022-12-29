@@ -19,7 +19,7 @@ namespace PromPeru.DataAccess
             try
             {
                 var items = new ObservableCollection<LicenciatariosIdiomas>();
-                Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_IDIOMAS_SELECT");
+                Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_IDIOMAS_SELECT_BY_ID_LICENCIATARIOS");
                 Instance.DAAgregarParametro("@ID_LICENCIATARIOS", ID_LICENCIATARIOS, SqlDbType.Int, 4, ParameterDirection.Input);
                 using (IDataReader reader = Instance.DAExecuteReader())
                 {
@@ -36,6 +36,31 @@ namespace PromPeru.DataAccess
             catch (Exception ex)
             { throw ex; }
         }
+
+        public LicenciatariosIdiomas GetOnePorIdiomaIdLicenciatario(int ID_LICENCIATARIOS, int ID_IDIOMAS)
+        {
+            try
+            {
+                var item = new LicenciatariosIdiomas();
+                Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_IDIOMAS_SELECT_POR_IDIOMA");
+                Instance.DAAgregarParametro("@ID_LICENCIATARIOS", ID_LICENCIATARIOS, SqlDbType.Int, 4, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_IDIOMAS", ID_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Input);
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                    }
+                    else
+                    { return null; }
+                }
+                return item;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+
         #endregion
 
         #region [ Metodos ]

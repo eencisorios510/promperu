@@ -15,6 +15,7 @@ namespace PromPeru
 
         #region [ Consultas ]
         ObservableCollection<LicenciatariosIdiomas> GetLicenciatarioIdiomaByIdLicenciatario(int ID_LICENCIATARIOS);
+        LicenciatariosIdiomas GetOnePorIdiomaIdLicenciatario(int ID_LICENCIATARIOS, int ID_IDIOMAS);
         #endregion
 
         #region [ Metodos ]

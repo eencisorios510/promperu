@@ -6,12 +6,10 @@
 
 <div class="contenedor pt-4 pt-lg-5" id="index">
 
-    <h1 class="text-center fomt-h3 font-lg-h1 mb-4 fw-bold">
-        Directorio de Licenciatarios y Marcas Sectoriales
-    </h1>
+    <h1 class="text-center fomt-h3 font-lg-h1 mb-4 fw-bold" data-bind="text:$root.TITULO"></h1>
 
     <div class="bg-gray-bg rounded p-3 px-lg-4 border mb-5">
-        <h2 class="font-h6 font-lg-h5 text-gray mb-3">Buscador de licencitarios</h2>
+        <h2 class="font-h6 font-lg-h5 text-gray mb-3" data-bind="text:$root.CAMPO_BUSQUEDA">Buscador de licencitarios</h2>
 
         <form action="">
             <div class="d-md-flex pb-lg-6">
@@ -26,13 +24,13 @@
                 <div class="mb-3 mb-lg-0 me-lg-3">
                     @*<button type="button" class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click: "  style="background-color: #da291c !important; border-color: #da291c !important; ">
 
-                        <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
-                             xmlns="http://www.w3.org/2000/svg">
-                            <path d="M6.5 12.5C7.83123 12.4997 9.1241 12.0541 10.1728 11.234L13.4697 14.531L14.5303 13.4705L11.2333 10.1735C12.0538 9.12475 12.4997 7.83158 12.5 6.5C12.5 3.19175 9.80825 0.5 6.5 0.5C3.19175 0.5 0.5 3.19175 0.5 6.5C0.5 9.80825 3.19175 12.5 6.5 12.5ZM6.5 2C8.98175 2 11 4.01825 11 6.5C11 8.98175 8.98175 11 6.5 11C4.01825 11 2 8.98175 2 6.5C2 4.01825 4.01825 2 6.5 2Z" />
-                        </svg>
+                            <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6.5 12.5C7.83123 12.4997 9.1241 12.0541 10.1728 11.234L13.4697 14.531L14.5303 13.4705L11.2333 10.1735C12.0538 9.12475 12.4997 7.83158 12.5 6.5C12.5 3.19175 9.80825 0.5 6.5 0.5C3.19175 0.5 0.5 3.19175 0.5 6.5C0.5 9.80825 3.19175 12.5 6.5 12.5ZM6.5 2C8.98175 2 11 4.01825 11 6.5C11 8.98175 8.98175 11 6.5 11C4.01825 11 2 8.98175 2 6.5C2 4.01825 4.01825 2 6.5 2Z" />
+                            </svg>
 
-                        Buscar
-                    </button>*@
+                            Buscar
+                        </button>*@
                 </div>
 
             </div>
@@ -40,14 +38,14 @@
     </div>
     <div class="d-md-flex align-items-center mb-4">
         <h2 class="font-h4 font-lg-h3 mb-3 mb-lg-0">
-            <span class="fw-bold">Listado de licenciatarios</span> 
+            <span class="fw-bold" data-bind="text:$root.SUBTITULO"></span>
             <span data-bind="text:'('+count()+')'"></span>
         </h2>
-        
+
         <div class="d-flex align-items-center ms-auto">
             <div class="btn-group">
-                <button type="button" class="btn btn-danger"  style="background-color: #da291c !important; border-color: #da291c !important; ">Ordenar</button>
-                <button type="button"  style="background-color: #da291c !important; border-color: #da291c !important; " class="btn btn-danger dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <button type="button" class="btn btn-danger" style="background-color: #da291c !important; border-color: #da291c !important; ">Ordenar</button>
+                <button type="button" style="background-color: #da291c !important; border-color: #da291c !important; " class="btn btn-danger dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <span class="sr-only">Ordenar</span>
                 </button>
                 <div class="dropdown-menu">
@@ -56,13 +54,13 @@
                 </div>
             </div>
             @*<div class="me-2 font-h7 mb-0">
-                Ordenar
-            </div>
+                    Ordenar
+                </div>
 
-            <select name="" id="" class="form-select">
-                <option data-bind="click:function(){order('0')}" value="">Nombre Licenciatario</option>
-                <option data-bind="click:function(){order('1')}" value="">Giro</option>
-            </select>*@
+                <select name="" id="" class="form-select">
+                    <option data-bind="click:function(){order('0')}" value="">Nombre Licenciatario</option>
+                    <option data-bind="click:function(){order('1')}" value="">Giro</option>
+                </select>*@
         </div>
     </div>
 
@@ -71,9 +69,9 @@
         <!--ko foreach:arrayList-->
         <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column" data-bind="click:$root.detalleLicenciatario">
             <a data-bind="click:$root.detalleLicenciatario" class="mb-3">
-                <img  data-bind="attr:{src: ARCHIVO_LOGO}"  class="w-100 d-block" alt="" />
+                <img data-bind="attr:{src: ARCHIVO_LOGO}" class="w-100 d-block" alt="" />
             </a>
-            
+
             <div class="flex-1 d-flex align-items-center justify-content-center">
                 <div class="mb-4 font-h7 mb-0 lh-15 fw-bold" data-bind="text: NOMBRE_LICENCIATARIO"></div>
             </div>
@@ -158,11 +156,25 @@
             self.NOMBRE_LICENCIATARIO = item.NOMBRE_LICENCIATARIO;
             self.ARCHIVO_LOGO = item.ARCHIVO_LOGO;
             self.GIRO = item.GIRO;
-        };
+    };
+
 
      $(document).ready(function () {
 
-     var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListLicenciatariosLnd", "Landing", new { Area = "Landing" })?', 0, Licenciatario);
+         var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListLicenciatariosLnd", "Landing", new { Area = "Landing" })?', 0, Licenciatario);
+
+         vm.TITULO = ko.observable();
+         vm.SUBTITULO = ko.observable();
+         vm.CAMPO_BUSQUEDA = ko.observable();
+
+            $.getJSON('@Url.Action("GetTraduccion", "Landing", new { Area = "Landing" })', function (data) {
+                vm.TITULO(data.TITULO);
+                vm.SUBTITULO(data.SUBTITULO);
+                vm.CAMPO_BUSQUEDA(data.CAMPO_BUSQUEDA);
+            });
+
+
+
 
             vm.detalleLicenciatario = function (item) {
                 debugger;

@@ -18,7 +18,6 @@ namespace PromPeru.Entities
 		public string DESC_IDIOMA { get; set; }
 		public ObservableCollection<LicenciatariosIdiomas> ListDescricionIdioma { get; set; }
         public ObservableCollection<Idiomas> ListIdiomas { get; set; }
-        
-        #endregion
-    }
+		#endregion
+	}
 }

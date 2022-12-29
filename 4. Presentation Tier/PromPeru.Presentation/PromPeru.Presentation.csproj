@@ -802,6 +802,7 @@
     <Content Include="images\actionEdit_dis.gif" />
     <Content Include="images\action_details.gif" />
     <Content Include="images\amarillo.gif" />
+    <Content Include="images\ArchivosPromPeru\BannerRegistro\foto1.jpg" />
     <Content Include="images\ArchivosPromPeru\Logo\20486021773.png" />
     <Content Include="images\ArchivosPromPeru\Logo\20601280508.png" />
     <Content Include="images\ArchivosPromPeru\Logo\45694949.png" />
@@ -1660,6 +1661,8 @@
     <Content Include="Areas\Administrativo\Views\Traduccion\Index.cshtml" />
     <Content Include="Areas\Landing\Views\Landing\Detalle.cshtml" />
     <Content Include="Areas\Administrativo\Views\Inportacion\Index.cshtml" />
+    <Content Include="images\ArchivosPromPeru\Importacion\Licenciatariosv1.xlsx" />
+    <Content Include="Areas\Administrativo\Views\Licenciatarios\TipoDescripcion.cshtml" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />
@@ -2115,8 +2118,8 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="images\ArchivosPromPeru\BannerPrincipal\" />
     <Folder Include="Models\" />
-    <Folder Include="Upload\" />
     <Folder Include="Views\Default\" />
   </ItemGroup>
   <ItemGroup>
@@ -2467,7 +2470,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>1516</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost:1517/</IISUrl>
+          <IISUrl>http://localhost:1518/</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

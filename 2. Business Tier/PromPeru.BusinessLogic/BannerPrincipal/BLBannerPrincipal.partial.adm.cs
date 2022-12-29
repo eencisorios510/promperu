@@ -20,10 +20,19 @@ namespace PromPeru.BusinessLogic
 			catch (Exception ex)
 			{ throw ex; }
 		}
-		#endregion
+        public BannerPrincipal GetOneBannerPrincipalPorIdioma(int ID_IDIOMAS)
+        {
+            try
+            {
+                return this.Repository.GetOneBannerPrincipalPorIdioma(ID_IDIOMAS);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        #endregion
 
-		#region [ Metodos ]
+        #region [ Metodos ]
 
-		#endregion
-	}
+        #endregion
+    }
 }

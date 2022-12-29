@@ -57,11 +57,14 @@
                             </div>
                             <div class="form-group">
                                 <label class="col-md-2 col-sm-2">@Administrativo.BannerRegistro.CrearEditar.Lbl_Descripcion</label>
-                                <div>
-                                    <div class="ibox-content no-padding">
-                                        <textarea name="DESCRIPCION" class="summernote" maxlength="1000" data-bind="summernote: { height: 720}, value:DESCRIPCION"></textarea>
-                                    </div>
+                                <div class="col-md-10">
+                                    <textarea name="DESCRIPCION" id="DESCRIPCION" data-bind="value:DESCRIPCION" class="form-control" rows="9"></textarea>
                                 </div>
+                                @*<div>
+            <div class="ibox-content no-padding">
+                <textarea name="DESCRIPCION" class="summernote" maxlength="1000" data-bind="summernote: { height: 720}, value:DESCRIPCION"></textarea>
+            </div>
+        </div>*@
                             </div>
                             <div class="form-group">
                                 <div class="row">

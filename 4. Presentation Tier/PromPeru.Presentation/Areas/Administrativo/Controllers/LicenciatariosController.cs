@@ -14,7 +14,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
     [SessionFilter]
     [Authorize]
-    //[ErrorFilter]
+    [ErrorFilter]
     [AuthorizeUser]
     public class LicenciatariosController : Controller
     {
@@ -98,27 +98,31 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
             //--------------------------------------sube archivo---------------------------------
             Dictionary<string, HttpPostedFile> hashDocumentos = (Dictionary<string, HttpPostedFile>)Session["hashDocumentos"];
-            var file = hashDocumentos["-1"];
-
-            String ext = System.IO.Path.GetExtension(file.FileName);
-
-            string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoLogo"];
-            if (!Directory.Exists(directorio_virtual))
+            if (hashDocumentos != null)
             {
-                Directory.CreateDirectory(directorio_virtual);
-            }
-            if (file.ContentLength > 0)
-            {
-                var sFileLocation = Path.Combine(directorio_virtual, model.NRO_DOCUMENTO + ext);
-                model.ARCHIVO_LOGO = model.NRO_DOCUMENTO + ext;
-                if (System.IO.File.Exists(sFileLocation))
+                var file = hashDocumentos["-1"];
+
+                String ext = System.IO.Path.GetExtension(file.FileName);
+
+                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoLogo"];
+                if (!Directory.Exists(directorio_virtual))
                 {
-                    System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
-                    System.IO.File.Delete(sFileLocation);
+                    Directory.CreateDirectory(directorio_virtual);
                 }
-                file.SaveAs(sFileLocation);
+                if (file.ContentLength > 0)
+                {
+                    var sFileLocation = Path.Combine(directorio_virtual, model.NRO_DOCUMENTO + ext);
+                    model.ARCHIVO_LOGO = model.NRO_DOCUMENTO + ext;
+                    if (System.IO.File.Exists(sFileLocation))
+                    {
+                        System.IO.File.SetAttributes(sFileLocation, FileAttributes.Normal);
+                        System.IO.File.Delete(sFileLocation);
+                    }
+                    file.SaveAs(sFileLocation);
 
+                }
             }
+           
             //--------------------------------------sube archivo---------------------------------
 
             if (model.RENOVACION == null)
@@ -130,14 +134,27 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
-        //public ActionResult Descripcion(string ID_LICENCIATARIOS)
-        //{
-        //    var model = new LicenciatariosIdiomas();
-        //    ID_LICENCIATARIOS = Utils.Decrypt(ID_LICENCIATARIOS);
-        //    model.ListDescricionIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS));
-        //    model.ListIdiomas = proxy.GetAllIdiomas();
-        //    return View(model);
-        //}
+        public ActionResult TipoDescripcion(string ID_LICENCIATARIOS)
+        {
+            var model = new Licenciatarios();
+            if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
+            {
+                int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
+                model.ListLicenciatarioIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+            }
+            model.ListIdiomas = proxy.GetAllIdiomas();
+
+            return View(model);
+        }
+
+        public ActionResult SaveTipoDescripcion(LicenciatariosIdiomas licenciatarioIdiomas)
+        {
+            licenciatarioIdiomas.Instance = licenciatarioIdiomas.ID_LICENCIATARIOS_IDIOMAS > 0 ? InstanceEntity.Modify : InstanceEntity.New;
+            var result = proxy.SaveLicenciatariosIdioma(ref licenciatarioIdiomas);
+            var modelTipoDescripcion = proxy.GetOneLicenciatariosIdioma(licenciatarioIdiomas.ID_LICENCIATARIOS_IDIOMAS);
+            var model = new { result, modelTipoDescripcion };
+            return Json(model, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }

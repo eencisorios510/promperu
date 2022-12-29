@@ -45,6 +45,29 @@ namespace PromPeru.DataAccess
             catch (Exception ex)
             { throw ex; }
         }
+
+        public BannerPrincipal GetOneBannerPrincipalPorIdioma(int ID_IDIOMAS)
+        {
+            try
+            {
+                var item = new BannerPrincipal();
+                Instance.DAAsignarProcedure("PROMPERU_BANNER_PRINCIPAL_SELECT_ONE_POR_IDIOMA");
+                Instance.DAAgregarParametro("@ID_IDIOMAS", ID_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Input);
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                    }
+                    else
+                    { return null; }
+                }
+                return item;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]
