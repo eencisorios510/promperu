@@ -56,6 +56,8 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
                 {
                     idIdioma = 10;
                 }
+                var licenIdioma = proxy.GetOnePorIdiomaIdLicenciatario(ID_LICENCIATARIOSP, Convert.ToInt32(idIdioma));
+                if (licenIdioma != null)
                 model.DESCRIPCION = proxy.GetOnePorIdiomaIdLicenciatario(ID_LICENCIATARIOSP,Convert.ToInt32(idIdioma)).DESCRIPCION;
 
             }
