@@ -141,9 +141,10 @@
     function ViewModelTipoDescripcion(model) {
 
         var self = this;
-
+        debugger;
         self.ListIdiomas = model.ListIdiomas;
         self.ACCION = ko.observable();
+        self.ID_LICENCIATARIOS = ko.observable(model.ID_LICENCIATARIOS);
 
         self.modelTipoDescripcion = ko.observable();
         var tipoDescripcion = new TipoDescripcion();
@@ -159,9 +160,8 @@
 
             var tipoDescripcion = new TipoDescripcion();
 
-            var asdf = self.listTipoDescripcion()[0].ID_LICENCIATARIOS
-            tipoDescripcion.ID_LICENCIATARIOS = asdf
-            debugger;
+            tipoDescripcion.ID_LICENCIATARIOS = self.ID_LICENCIATARIOS();
+          
             self.modelTipoDescripcion(ko.toJS(tipoDescripcion));
             $('#modal-Tipo-Description').modal('show');
         }

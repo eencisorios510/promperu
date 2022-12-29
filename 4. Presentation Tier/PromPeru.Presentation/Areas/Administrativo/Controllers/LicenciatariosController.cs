@@ -141,6 +141,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             {
                 int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
                 model.ListLicenciatarioIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+                model.ID_LICENCIATARIOS = ID_LICENCIATARIOSP;
             }
             model.ListIdiomas = proxy.GetAllIdiomas();
 
