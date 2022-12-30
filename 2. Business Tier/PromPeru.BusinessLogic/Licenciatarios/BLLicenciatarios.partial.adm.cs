@@ -230,7 +230,7 @@ namespace PromPeru.BusinessLogic
                         resultados.Add(licenciatario);
                     }
 
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         Invalidos++;
                         continue;

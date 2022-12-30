@@ -17,7 +17,6 @@ namespace PromPeru.Presentation.helpers
 {
     public class SendNotification
     {
-
    
     }
 }

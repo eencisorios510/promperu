@@ -6,9 +6,5 @@
   "version": "1.0.0",
   "title": "PromPeru.Presentation",
   "summary": "",
-  "author": "",
-  "endpoints": {
-    "apiDefinition": "/swagger/docs/v1",
-    "status": null
-  }
+  "author": ""
 }

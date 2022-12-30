@@ -14,7 +14,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
     [SessionFilter]
     [Authorize]
-    [ErrorFilter]
+    //[ErrorFilter]
     [AuthorizeUser]
     public class BannerPrincipalController : Controller
     {
@@ -104,9 +104,8 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
-                    var prb = "Problemas al cargar el archivo";
                     throw;
                 }
 

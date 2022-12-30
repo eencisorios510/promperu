@@ -368,7 +368,7 @@ namespace PromPeru.Entities
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return fecreturn;
             }
@@ -566,7 +566,7 @@ namespace PromPeru.Entities
                 return result;
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
@@ -601,7 +601,7 @@ namespace PromPeru.Entities
                 var result = string.Equals(ultimo_digito, digito_verificador, StringComparison.OrdinalIgnoreCase);
                 return result;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }

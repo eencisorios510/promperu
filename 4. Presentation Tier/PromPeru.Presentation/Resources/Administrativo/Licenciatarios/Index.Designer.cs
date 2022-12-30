@@ -133,20 +133,20 @@ namespace Administrativo.Licenciatarios {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Administrar Licencitarios.
-        /// </summary>
-        public static string Lnk_Licenciatario {
-            get {
-                return ResourceManager.GetString("Lnk_Licenciatario", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Administrar Partes Cursados.
         /// </summary>
         public static string Lnk_PartesCursados {
             get {
                 return ResourceManager.GetString("Lnk_PartesCursados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Administrar Usuarios.
+        /// </summary>
+        public static string Lnk_Usuarios {
+            get {
+                return ResourceManager.GetString("Lnk_Usuarios", resourceCulture);
             }
         }
         

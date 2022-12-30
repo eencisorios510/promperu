@@ -49,7 +49,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
                 return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, doc);
             }
-            catch (Exception exc)
+            catch (Exception)
             {
 
             }
@@ -74,7 +74,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
                 return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, doc);
             }
-            catch (Exception exc)
+            catch (Exception)
             {
 
             }
@@ -99,7 +99,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
                 return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, "Licenciatariosv1.xlsx");
             }
-            catch (Exception exc)
+            catch (Exception)
             {
 
             }
@@ -124,7 +124,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
                 return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, doc);
             }
-            catch (Exception exc)
+            catch (Exception)
             {
 
             }
