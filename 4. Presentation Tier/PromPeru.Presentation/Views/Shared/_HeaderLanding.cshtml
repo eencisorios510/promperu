@@ -1,6 +1,58 @@
 @model PromPeru.Entities.BannerPrincipal
-<header class="headerMain">
-    <div class="invoice overflow-auto" id="bannerPrincipal">
+<header class="headerMain" id="bannerPrincipal">
+
+    <div class="seccionMenu">
+        <div class="margenes">
+            <div class="d-flex justify-content-between">
+                <div class="seccionMenuLogo">
+                    <img src="/assets/images/logo.png" srcset="/assets/images/logo@2x.png 2x" alt="" />
+                </div>
+
+                <div class="d-flex align-items-center">
+                    <div class="dropdown profile-element pull-right me-4">
+                        <a data-toggle="dropdown" href="#" aria-expanded="true">
+                            <span>
+                                <img alt="image" class="img-circle" src="/assets/images/icons/language.svg">
+                            </span>
+                        </a>
+                        <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                            <!--ko foreach:ListIdiomas-->
+                            <li><a data-bind="click:$root.cambiarIdioma,text:DESCRIPCION_CORTO"></a></li>
+                            <!--/ko-->
+                        </ul>
+                    </div>
+
+                    <div class="expandirMenu">
+                        <img src="/assets/images/icons/menu.svg" alt="" />
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="menuExpandido">
+            <img class="cerrarMenu" src="/assets/images/close.png" srcset="/assets/images/close@2x.png 2x" alt="" />
+            <div class="menuContenedor">
+            <div class="itemPaginas">
+                <a href="https://sites.peru.info/es-pe/marca-peru/programa-de-licenciatarios">
+                Inicio
+                </a>
+                <a href="#">
+                Directorio
+                </a>
+            </div>
+            </div>
+
+            <div class="masInformacion">
+            <p>Para m&aacute;s informaci&oacute;n escribenos a:</p>
+            <a href="mailto:marcapais@promperu.gob.pe">
+                marcapais@promperu.gob.pe
+            </a>
+            </div>
+        </div>
+    </div>
+     
+    <div class="invoice">
         <div style="min-width: 600px">
             <div class="colorful-page-wrapper">
                 <div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
@@ -33,21 +85,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-
-                                <div class="dropdown profile-element pull-right">
-                                    <a data-toggle="dropdown" href="#" aria-expanded="true">
-                                        <span>
-                                            <img alt="image" class="img-circle" src="/assets/images/icons/language.svg">
-                                        </span>
-                                    </a>
-                                    <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                                        <!--ko foreach:ListIdiomas-->
-                                        <li><a data-bind="click:$root.cambiarIdioma,text:DESCRIPCION_CORTO"></a></li>
-                                        <!--/ko-->
-
-                                    </ul>
-                                </div>
-                            </div>
+                             </div>
                         </div>
                     </div>
                 </div>

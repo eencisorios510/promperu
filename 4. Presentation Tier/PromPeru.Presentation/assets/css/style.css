@@ -19,22 +19,16 @@
     --gray: #f2f2f2;
 }
 
+html {
+    font-size: initial;
+}
+
 body,
 input,
 textarea,
 option,
 select {
-    font-family: "ClanOT-Book", sans-serif;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
-
-main {
-    flex: 1;
+    font-family: "ClanOT-Book", sans-serif !important;
 }
 
 p {
@@ -177,6 +171,7 @@ p {
     position: absolute;
     top: 0;
     width: 100%;
+    z-index: 9;
 }
 
 .seccionMenuLogo img {
@@ -420,4 +415,21 @@ p {
 
 .iconoLinkedin:hover {
     color: #0e76a8;
+}
+
+.carousel-indicators {
+    bottom: 70px !important;
+    list-style: none;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.carousel-indicators li {
+    background-color: var(--gray-400);
+    border-radius: 50% !important;
+    cursor: pointer;
+    height: 16px !important;
+    margin: 0 17px !important;
+    width: 16px !important;
+    border: none !important;
 }
