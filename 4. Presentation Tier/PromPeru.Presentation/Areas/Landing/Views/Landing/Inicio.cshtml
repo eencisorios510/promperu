@@ -14,12 +14,12 @@
         <form action="">
             <div class="d-md-flex pb-lg-6">
 
-                <div class="mb-3 mb-lg-2 me-lg-6 position-relative">
+                <div class="mb-3 mb-lg-0 me-lg-3 position-relative">
                     <input type="text" size="35" class="form-control" placeholder="Buscar razón social o documento" data-bind="value:col1,valueUpdate:'afterkeydown'" />
 
                 </div>
 
-                <div class="mb-3 mb-lg-4 me-lg-3">
+                <div class="mb-3 mb-lg-0 me-lg-3">
                     <input type="text" size="35" class="form-control" placeholder="Giro" data-bind="value:col2,valueUpdate:'afterkeydown'" />
                 </div>
                 <div class="mb-3 mb-lg-0 me-lg-3">
@@ -69,8 +69,10 @@
 
         <!--ko foreach:arrayList-->
         <div class="border text-center rounded p-2 p-sm-3 d-flex flex-column" data-bind="click:$root.detalleLicenciatario">
-            <a data-bind="click:$root.detalleLicenciatario" class="mb-3">
-                <img data-bind="attr:{src: ARCHIVO_LOGO}" class="w-100 d-block" alt="" />
+            <a data-bind="click:$root.detalleLicenciatario" class="mb-3 p-4">
+                <div class="img-default">
+                    <img data-bind="attr:{src: ARCHIVO_LOGO}" class="w-100 d-block" alt="" />
+                </div>
             </a>
 
             <div class="flex-1 d-flex align-items-center justify-content-center">
@@ -94,17 +96,16 @@
 
     </div>
 
-    <div class="text-center mb-4">
-        <div class="row" data-bind="if:count()>0">
+    <div class="mb-4">
+        <div class="row text-center" data-bind="if:count()>0">
+            <ul id="pagination" class="pagination w-auto mx-auto"></ul>
+
             <div class="form-group">
-                <div class="col-md-4 pull-left">
+                <div class="">
                     Mostrando <span data-bind="text:(count()==0?0:start()+1)"></span>
                     A <span data-bind="text:(registros()>=count())?count():registros()"></span>
                     De <span data-bind="text:count()"></span>
                     Registros
-                </div>
-                <div class="col-md-8">
-                    <ul id="pagination" class="pagination pull-right"></ul>
                 </div>
             </div>
         </div>
