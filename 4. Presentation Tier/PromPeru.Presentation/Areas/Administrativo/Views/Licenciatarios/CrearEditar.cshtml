@@ -65,7 +65,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NroLicencia </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="NRO_LICENCIA" class="form-control" id="txtNRO_LICENCIA" data-bind="value:NRO_LICENCIA" />
+                                                <input name="NRO_LICENCIA" class="form-control" maxlength="20" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" id="txtNRO_LICENCIA" data-bind="value:NRO_LICENCIA" />
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -164,7 +164,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Anio </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <input name="ANIO" class="form-control" id="txtANIO" data-bind="value:ANIO" />
+                                                <input name="ANIO" class="form-control" id="txtANIO" data-bind="value:ANIO" maxlength="4" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" />
                                             </div>
                                         </div>
                                     </div>

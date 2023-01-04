@@ -13,7 +13,7 @@
                             <label>@Administrativo.Usuarios.CrearEditar.Lbl_Nombres </label>
                         </div>
                         <div class="col-md-9">
-                            <input name="NOMBRES" class="form-control" id="txtNombres" data-bind="value:NOMBRES" />
+                            <input name="NOMBRES" class="form-control" id="txtNombres" data-bind="value:NOMBRES" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" />
                         </div>
                     </div>
                 </div>
@@ -25,7 +25,7 @@
                             <label>@Administrativo.Usuarios.CrearEditar.Lbl_Apellidos </label>
                         </div>
                         <div class="col-md-9">
-                            <input name="APELLIDOS" class="form-control" id="txtApellidos" data-bind="value:APELLIDOS" />
+                            <input name="APELLIDOS" class="form-control" id="txtApellidos" data-bind="value:APELLIDOS" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" />
                         </div>
                     </div>
                 </div>
@@ -71,13 +71,17 @@
             <br />
             <br />
             <div class="form-group">
-                <div class="col-md-12">
+                <div class="col-md-2">
+                </div>
+                <div class="col-md-8">
                     <button id="btnGuardar" class="btn btn-success" data-bind="click:$root.saveUsuario">
                         <i class="fa fa-floppy-o"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Guardar
                     </button>
                     <a class="btn btn-danger" href="@Url.Action("RedirectToLogin", "Login", new { Area = "" })">
                         <i class="fa fa-times"></i>&nbsp;&nbsp;@Administrativo.Usuarios.CrearEditar.Btn_Cancelar
                     </a>
+                </div>
+                <div class="col-md-2">
                 </div>
             </div>
         </form>

@@ -1,4 +1,5 @@
 ﻿
+
 @model PromPeru.Entities.Usuarios
 @{
     ViewBag.Title = "Login";
@@ -6,7 +7,9 @@
 }
 <div class="row">
     <div class="col-md-12">
-        <form class="m-t form-valide-form" data-bind="with:form">
+        @using (Html.BeginForm("ValidateLogin", "Login", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
             <div data-bind="if: $root.showMensaje()">
                 <div data-bind="attr: { class: 'callout callout-' + $root.classMensaje() }">
                     <h4 data-bind="text: $root.titleMensaje"></h4>
@@ -15,47 +18,34 @@
             </div>
             <fieldset>
                 <div class="form-group">
-                    <h2 class="text-center"><strong style="color:black" >@General.Login.Lbl_IniciarSesion</strong></h2>
+                    <h2 class="text-center"><strong style="color:black">@General.Login.Lbl_IniciarSesion</strong></h2>
                 </div>
                 <div class="form-group">
                     <div class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input type="text" class="form-control" data-bind="textInput:EMAIL" id="txtUsuario" name="EMAIL" placeholder="@General.Login.Phl_CorreoElectronico">
+                        @Html.TextBoxFor(x => x.EMAIL, new { @class = "form-control", autofocus = "autofocus" })
+
                     </div>
+                    @Html.ValidationMessageFor(x => x.EMAIL, null, new { @class = "text-danger" })
                 </div>
                 <div class="form-group">
                     <div class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="password" class="form-control" data-bind="value:CLAVE" id="txtPassword" name="CLAVE" placeholder="@General.Login.Phl_Contraseña">
+                        @Html.PasswordFor(x => x.CLAVE, new { @class = "form-control" })
+                        <span class="input-group-btn">
+                            <button id="verPassword" class="btn btn-default" type="button">
+                                <i class="glyphicon glyphicon-eye-open"></i>
+                            </button>
+                        </span>
                     </div>
+                    @Html.ValidationMessageFor(x => x.CLAVE, null, new { @class = "text-danger" })
                 </div>
-                <!--ko if: $root.showChaptcha() -->
-                <div class="row">
-                    <div class="col-md-10">
-                        <img style="padding-left:80px" data-bind="attr:{src:'data:jpeg;'+'base64,'+$root.base64Captcha()}" />
-                    </div>
-                    <div class="col-md-2 text-justify">
-                        <button type="button" class="btn btn-info block full-width m-b" data-bind="click:$root.generateCaptcha">
-                            <i class="glyphicon glyphicon-refresh"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="input-group">
-                        <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="text" class="form-control" data-bind="value:CAPTCHA" name="CAPTCHA" id="txtCaptcha" maxlength="6" placeholder="Captcha">
-                    </div>
-                </div>
-                <!--/ko-->
-                <button type="button" id="btnLogin" style="background-color: red !important; border-radius: 23px;" class="btn btn-warning block full-width m-b" data-bind="click:$root.checkForm,ladda:$root.isLoading">
-                    @General.Login.Btn_Ingreso
-                </button>
-                @*<div class="form-group">
-                    <a data-bind="click:$root.recoverPassword"><small>@General.Login.Lnk_OlvidoContraseña</small></a>
-                </div>*@
+
+                <input id="Submit" type="submit" style="background-color: red !important; border-radius: 23px;" class="btn btn-warning block full-width m-b" value="Ingresar" data-bind="ladda:$root.isLoading" />
+
                 <button type="button" style="border-color: red !important; color: red !important; background-color: white !important; border-radius: 23px; " class="btn rounded-pill btn-sm btn-light block full-width m-b" data-bind="click:$root.newCuenta,ladda:$root.isLoading">@General.Login.Lnk_CrearCuenta</button>
             </fieldset>
-        </form>
+        }
     </div>
 </div>
 
@@ -68,7 +58,7 @@
     @Scripts.Render("~/plugins/sweetAlert")
     @Scripts.Render("~/plugins/ladda")
 
-<script>
+    <script>
 
         var timeout;
 
@@ -284,7 +274,14 @@
             }
         });
 
+        $('#verPassword').on('mousedown', function () {
+            $('#Password').attr("type", "text");
+        });
 
-</script>
+        $('#verPassword').on('mouseup mouseleave', function () {
+            $('#Password').attr("type", "password");
+        });
+
+
+    </script>
 }
-

@@ -35,6 +35,12 @@ namespace PromPeru.Presentation
                         "~/Scripts/jquery.base64.js"
                        ));
 
+            bundles.Add(new ScriptBundle("~/bundles/jquery2").Include(
+                        "~/Scripts/jquery/jquery-{version}.js"
+                        , "~/Scripts/jquery/jquery.validate.js"
+                        , "~/Scripts/jquery/jquery.validate.unobtrusive.js"
+                        ));
+
             //knockout
             bundles.Add(new ScriptBundle("~/bundles/knockoutJS").Include(
                        "~/Scripts/knockout-{version}.js",

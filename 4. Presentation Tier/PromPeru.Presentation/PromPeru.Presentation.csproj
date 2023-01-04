@@ -1657,6 +1657,22 @@
     <Content Include="Scripts\jquery-2.1.1.min.js" />
     <Content Include="Scripts\jquery-3.1.1.min.js" />
     <Content Include="Scripts\jquery.base64.js" />
+    <Content Include="Scripts\jquery\bootstrap.js" />
+    <Content Include="Scripts\jquery\bootstrap.min.js" />
+    <None Include="Scripts\jquery\jquery-1.10.2.intellisense.js" />
+    <None Include="Scripts\jquery\jquery-2.1.0.intellisense.js" />
+    <Content Include="Scripts\jquery\jquery-2.1.0.js" />
+    <Content Include="Scripts\jquery\jquery-2.1.0.min.js" />
+    <None Include="Scripts\jquery\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery\jquery.validate.js" />
+    <Content Include="Scripts\jquery\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\jquery\modernizr-2.6.2.js" />
+    <Content Include="Scripts\jquery\PrimeNumberOnlyValidation.js" />
+    <Content Include="Scripts\jquery\respond.js" />
+    <Content Include="Scripts\jquery\respond.min.js" />
+    <None Include="Scripts\jquery\_references.js" />
     <Content Include="Scripts\knockout-3.5.1.debug.js" />
     <Content Include="Scripts\knockout-3.5.1.js" />
     <Content Include="Scripts\knockout.mapping.min.js" />
@@ -2104,6 +2120,7 @@
     <Content Include="Views\Shared\_HeaderLanding.cshtml" />
     <Content Include="Views\Shared\_LayoutLanding.cshtml" />
     <Content Include="Views\Login\newCuenta.cshtml" />
+    <Content Include="Scripts\jquery\jquery-2.1.0.min.map" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

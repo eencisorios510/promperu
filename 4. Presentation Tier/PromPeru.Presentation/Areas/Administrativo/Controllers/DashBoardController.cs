@@ -56,6 +56,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
        
         public ActionResult _Menu()
         {
+
             ViewModelMenu model = new ViewModelMenu();
    
               model.menu = proxy.GetAllMenu();

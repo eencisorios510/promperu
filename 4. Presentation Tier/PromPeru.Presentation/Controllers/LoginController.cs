@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using System.Web.Security;
 using PromPeru.Entities;
@@ -10,9 +10,12 @@ using PromPeru.Presentation.helpers;
 using System.Transactions;
 using PromPeru;
 using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace PromPeru.Presentation
 {
+
+
     [ErrorFilter]
     public class LoginController : Controller
     {
@@ -59,6 +62,7 @@ namespace PromPeru.Presentation
         public ActionResult newCuenta() { return View(); }
 
         [HttpGet]
+        //[ValidateAntiForgeryToken]
         public JsonResult LoginValidarIntentos(string EMAIL)
         {
            Usuarios usuario = proxy.ValidarIntentosUsuario(EMAIL);
@@ -71,7 +75,7 @@ namespace PromPeru.Presentation
         public ActionResult Login(string URL)
         {
             Usuarios model = new Usuarios();
-            model.INTENTOS = 0;
+            //model.INTENTOS = 0;
 
             if (User.Identity.IsAuthenticated && Session["VALIDACION"] != null)
             {
@@ -80,79 +84,65 @@ namespace PromPeru.Presentation
             return View("login", model);
         }
 
-        [HttpPost, ValidateInput(false)]
-        public JsonResult LoginUser(Usuarios model)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ValidateLogin(Usuarios model)
         {
-            if (model.INTENTOS >= 3)
+            if (ModelState.IsValid)
             {
-                if (model.CAPTCHA == Session["CAPTCHA"].ToString())
+                Response response = new Response();
+
+                Usuarios usuario = proxy.ValidarLogin(model.EMAIL, model.CLAVE);
+                if (usuario != null)
                 {
-                    return ValidateLogin(model);
+                    if (usuario.ACTIVO == "SI")
+                    {
+                        HttpCookie cookie = Request.Cookies["URL_ADM"];
+                        Session["ID_USUARIOS"] = usuario.ID_USUARIOS;
+                        Session["USER"] = usuario;
+                        Session["IDIOMA"] = "10";
+                        Session["TIPOUSUARIO"] = usuario.TIPO;
+                        Session["EMAIL"] = usuario.EMAIL ?? string.Empty;
+                        Session["INTENTOS"] = 0;
+                        Session["FUNCIONARIO"] = (usuario.NOMBRES ?? string.Empty) + " " + (usuario.APELLIDOS ?? string.Empty);
+
+                        FormsAuthentication.SetAuthCookie(Constants.USUARIO_ADM, false);
+                        //response.href = cookie.Value;
+                        response.status = true;
+                        return RedirectToAction("DashBoard", "DashBoard", new { Area = "Administrativo" });
+                    }
+                    else if (usuario.ACTIVO == "BL")
+                    {
+                        response.status = false;
+                        response.titleMessage = "Bloqueado";
+                        response.message = General.Login.Msg_Bloqueado;
+                        return RedirectToAction("Login", "Login", new { Area = "" });
+                    }
+                    else
+                    {
+                        response.status = false;
+                        response.titleMessage = "Deshabilitado";
+                        response.message = General.Login.Msg_Deshabilitado;
+                        return RedirectToAction("Login", "Login", new { Area = "" });
+                    }
                 }
                 else
                 {
-                    Response response = new Response();
                     response.status = false;
-                    response.titleMessage = "Advertencia";
-                    response.message = "CAPTCHA no coincide, ingrese nuevamente.";
-                    return Json(response, JsonRequestBehavior.AllowGet);
+                    response.titleMessage = "Error";
+                    response.message = General.Login.Msg_UsuarioIncorrecto;
+                    return RedirectToAction("Login", "Login", new { Area = "" });
                 }
             }
             else
-                return ValidateLogin(model);
-        }
-
-        public JsonResult ValidateLogin(Usuarios model)
-        {
-            Response response = new Response();
-
-            Usuarios usuario = proxy.ValidarLogin(model.EMAIL, model.CLAVE);
-            if (usuario != null)
             {
-               if (usuario.ACTIVO == "SI")
-               {
-                       HttpCookie cookie = Request.Cookies["URL_ADM"];
-                       Session["ID_USUARIOS"] = usuario.ID_USUARIOS;
-                       Session["USER"] = usuario;
-                       Session["IDIOMA"] = "10";
-                       Session["TIPOUSUARIO"] = usuario.TIPO;
-                       Session["EMAIL"] = usuario.EMAIL ?? string.Empty;
-                       Session["INTENTOS"] = 0;
-                       Session["FUNCIONARIO"] = (usuario.NOMBRES ?? string.Empty) + " " + (usuario.APELLIDOS ?? string.Empty);
-              
-                       FormsAuthentication.SetAuthCookie(Constants.USUARIO_ADM, false);
-                       if (cookie != null)
-                       {
-                           response.status = true;
-                           response.href = cookie.Value;
-                       }
-                       else
-                       {
-                           response.status = true;
-                           response.href = Url.Action("DashBoard", "DashBoard", new { Area = "Administrativo" });
-                       }
-               }
-               else if (usuario.ACTIVO == "BL")
-               {
-                   response.status = false;
-                   response.titleMessage = "Bloqueado";
-                   response.message = General.Login.Msg_Bloqueado;
-               }
-               else
-               {
-                   response.status = false;
-                   response.titleMessage = "Deshabilitado";
-                   response.message = General.Login.Msg_Deshabilitado;
-               }
-            }
-            else
-            {
-                response.status = false;
-                response.titleMessage = "Error";
-                response.message = General.Login.Msg_UsuarioIncorrecto;
+                return RedirectToAction("Login", "Login", new { Area = "" });
+
             }
 
-            return Json(response, JsonRequestBehavior.AllowGet);
+          
+
+           // return Json(response, JsonRequestBehavior.AllowGet);
         }
         public ActionResult RedirectToLogin()
         {
