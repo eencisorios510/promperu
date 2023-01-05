@@ -17,7 +17,7 @@
                         <span>@Administrativo.Idiomas.CrearEditar.Lbl_CrearIdiomas </span>
                     </div>
                     <div data-bind="if: (ID_IDIOMAS() != 0)">
-                        <span>@Administrativo.Idiomas.CrearEditar.Lbl_EditarIdiomas </span><span data-bind="text:ID_IDIOMAS"></span>
+                        <span>@Administrativo.Idiomas.CrearEditar.Lbl_EditarIdiomas </span>
                     </div>
                 </li>
             </ul>
@@ -30,10 +30,6 @@
                     <div class="panel-heading">
                         <h2>
                             @Administrativo.Idiomas.CrearEditar.Lbl_CodigoIdioma
-                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                            <Lbl>
-                               <span data-bind="text:ID_IDIOMAS == 0?'':ID_IDIOMAS"></span>
-                            </Lbl>
                         </h2>
                     </div>
                     <div class="panel-body">
@@ -49,7 +45,7 @@
                                             <label>* @Administrativo.Idiomas.CrearEditar.Lbl_DescripcionCorta </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <input name="DESCRIPCION_CORTO" class="form-control" id="txtDescripcionCorta" data-bind="value:DESCRIPCION_CORTO" />
+                                            <input name="DESCRIPCION_CORTO" maxlength="2" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" class="form-control" id="txtDescripcionCorta" data-bind="value:DESCRIPCION_CORTO" />
                                         </div>
                                     </div>
                                 </div>
@@ -61,7 +57,7 @@
                                             <label>* @Administrativo.Idiomas.CrearEditar.Lbl_DescripcionLarga </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <input name="DESCRIPCION_LARGO" class="form-control" id="txtDescripcionLarga" data-bind="value:DESCRIPCION_LARGO" />
+                                            <input name="DESCRIPCION_LARGO" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" class="form-control" id="txtDescripcionLarga" data-bind="value:DESCRIPCION_LARGO" />
                                         </div>
                                     </div>
                                 </div>
@@ -104,7 +100,7 @@
     @Scripts.Render("~/plugins/clockpickerSecond")
     @Scripts.Render("~/plugins/validate")
 
-    <script>
+<script>
 
         function Idioma(item) {
             var self = this;
@@ -179,7 +175,16 @@
         $("#form-valide-idiomas").validate({
             rules: {
                 "DESCRIPCION_CORTO": {
-                    required: true
+                    required: true,
+                    remote: {
+                            url: '@Url.Action("ValidarDescripcionCorta", "Idiomas", new { Area = "Administrativo" })',
+                            type: "POST",
+                            data: {
+                                DESCRIPCION_CORTO: function () {
+                                    return $("#txtDescripcionCorta").val();
+                                }
+                            }
+                        }
                 },
                 "DESCRIPCION_LARGO": {
                     required: true
@@ -187,7 +192,8 @@
             },
             messages: {
                 "DESCRIPCION_CORTO": {
-                    required: "@Administrativo.Idiomas.CrearEditar.Val_NombreCortoRequerido"
+                    required: "@Administrativo.Idiomas.CrearEditar.Val_NombreCortoRequerido",
+                    remote: "Idioma con este codigo ya existe"
                 },
                 "DESCRIPCION_LARGO": {
                     required: "@Administrativo.Idiomas.CrearEditar.Val_NombreLargoRequerido",
@@ -195,6 +201,6 @@
             }
         });
 
-    </script>
+</script>
 
 }

@@ -23,6 +23,15 @@ namespace PromPeru
             catch (Exception ex)
             { throw ex; }
         }
+        public Idiomas GetOneIdiomaPorDescripcionCorta(string DESCRIPCION_CORTO)
+        {
+            try
+            {
+                return this.BL_Idiomas.GetOneIdiomaPorDescripcionCorta(DESCRIPCION_CORTO);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]
