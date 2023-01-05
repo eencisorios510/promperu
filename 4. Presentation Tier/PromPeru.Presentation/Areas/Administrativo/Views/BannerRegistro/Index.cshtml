@@ -42,7 +42,7 @@
                                     <i data-bind="css:sort()=='0'?classOrder:''"></i>
                                 </th>
                                 <th data-bind="click:function(){order('2')}" class="text-center">
-                                    @Administrativo.BannerRegistro.Index.Tblh_Descripcion
+                                    Descripción
                                     <i data-bind="css:sort()=='1'?classOrder:''"></i>
                                 </th>
                                 <th data-bind="click:function(){order('3')}" class="text-center">
@@ -61,7 +61,7 @@
                         <tbody data-bind="foreach:arrayList">
                             <tr>
                                 <td class="text-center" data-bind="text: DESC_IDIOMA"></td>
-                                <td class="text-center" data-bind="html: DESCRIPCION"></td>
+                                <td class="text-center" data-bind="text: DESCRIPCION"></td>
                                 <td class="text-center" data-bind="text: ARCHIVO"></td>
                                 <td class="text-center" data-bind="text: HABILITADO"></td>
                                 <td class="text-center">

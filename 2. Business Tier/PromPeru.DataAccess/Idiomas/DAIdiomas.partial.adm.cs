@@ -67,6 +67,28 @@ namespace PromPeru.DataAccess
             catch (Exception ex)
             { throw ex; }
         }
+        public Idiomas GetOneIdiomaPorDescripcionLarga(string DESCRIPCION_LARGO)
+        {
+            try
+            {
+                var item = new Idiomas();
+                Instance.DAAsignarProcedure("PROMPERU_IDIOMAS_SELECT_ONE_POR_DESC_LARGO");
+                Instance.DAAgregarParametro("@DESCRIPCION_LARGO", DESCRIPCION_LARGO, SqlDbType.NVarChar, 50, ParameterDirection.Input);
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                    }
+                    else
+                    { return null; }
+                }
+                return item;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

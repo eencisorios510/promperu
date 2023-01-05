@@ -187,7 +187,16 @@
                         }
                 },
                 "DESCRIPCION_LARGO": {
-                    required: true
+                    required: true,
+                    remote: {
+                            url: '@Url.Action("GetOneIdiomaPorDescripcionLarga", "Idiomas", new { Area = "Administrativo" })',
+                            type: "POST",
+                            data: {
+                                DESCRIPCION_LARGO: function () {
+                                    return $("#txtDescripcionLarga").val();
+                                }
+                            }
+                        }
                 }
             },
             messages: {
@@ -197,6 +206,7 @@
                 },
                 "DESCRIPCION_LARGO": {
                     required: "@Administrativo.Idiomas.CrearEditar.Val_NombreLargoRequerido",
+                    remote: "Idioma con esta descripción ya existe"
                 }
             }
         });

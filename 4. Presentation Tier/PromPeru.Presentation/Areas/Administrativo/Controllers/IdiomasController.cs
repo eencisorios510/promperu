@@ -74,6 +74,13 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
             return Json(isValid, JsonRequestBehavior.AllowGet);
         }
+        [HttpPost]
+        public JsonResult GetOneIdiomaPorDescripcionLarga(string DESCRIPCION_LARGO)
+        {
+            bool isValid = proxy.GetOneIdiomaPorDescripcionLarga(DESCRIPCION_LARGO) == null ? true : false;
+
+            return Json(isValid, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }
