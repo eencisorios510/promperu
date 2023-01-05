@@ -30,10 +30,6 @@
                     <div class="panel-heading">
                         <h2>
                             @Administrativo.BannerRegistro.CrearEditar.Lbl_CodigoBannerRegistro
-                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                            <Lbl>
-                                <span data-bind="text:ID_BANNER_REGISTRO == 0?'':ID_BANNER_REGISTRO"></span>
-                            </Lbl>
                         </h2>
                     </div>
                     <div class="panel-body">
@@ -49,7 +45,7 @@
                                             <label>* @Administrativo.BannerRegistro.CrearEditar.Lbl_Idioma </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <select class="form-control" name="ID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE  IDIOMA'">
+                                            <select class="form-control" name="ID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE'">
                                             </select>
                                         </div>
                                     </div>

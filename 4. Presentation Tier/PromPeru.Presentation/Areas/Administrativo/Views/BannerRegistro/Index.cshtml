@@ -19,8 +19,6 @@
                 <h2>
                     <strong>
                         @Administrativo.BannerRegistro.Index.Lbl_ListadoBannerRegistro
-                        &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                        @Administrativo.BannerRegistro.Index.Lbl_ListadoBannerRegistro
                         <a class="btn btn-primary pull-right" data-bind="click:$root.newBannerRegistro"><i class="fa fa-plus"></i></a>
                     </strong>
                 </h2>
@@ -63,7 +61,7 @@
                         <tbody data-bind="foreach:arrayList">
                             <tr>
                                 <td class="text-center" data-bind="text: DESC_IDIOMA"></td>
-                                <td class="text-center" data-bind="text: DESCRIPCION"></td>
+                                <td class="text-center" data-bind="html: DESCRIPCION"></td>
                                 <td class="text-center" data-bind="text: ARCHIVO"></td>
                                 <td class="text-center" data-bind="text: HABILITADO"></td>
                                 <td class="text-center">

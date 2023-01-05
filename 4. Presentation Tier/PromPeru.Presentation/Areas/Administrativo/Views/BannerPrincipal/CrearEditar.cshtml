@@ -17,7 +17,7 @@
                         <span>@Administrativo.BannerPrincipal.CrearEditar.Lbl_CrearBannerPrincipal </span>
                     </div>
                     <div data-bind="if: (ID_BANNER_PRINCIPAL() != 0)">
-                        <span>@Administrativo.BannerPrincipal.CrearEditar.Lbl_EditarBannerPrincipal </span><span data-bind="text:ID_BANNER_PRINCIPAL"></span>
+                        <span>@Administrativo.BannerPrincipal.CrearEditar.Lbl_EditarBannerPrincipal </span>
                     </div>
                 </li>
             </ul>
@@ -30,10 +30,6 @@
                     <div class="panel-heading">
                         <h2>
                             @Administrativo.BannerPrincipal.CrearEditar.Lbl_CodigoBannerPrincipal
-                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                            <Lbl>
-                                <span data-bind="text:ID_BANNER_PRINCIPAL == 0?'':ID_BANNER_PRINCIPAL"></span>
-                            </Lbl>
                         </h2>
                     </div>
                     <div class="panel-body">
@@ -74,7 +70,7 @@
                                             <label>* @Administrativo.BannerPrincipal.CrearEditar.Lbl_Habilitado </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <select class="form-control" name="HABILITADO" data-bind="options:$root.listHabilitado, optionsText:'name', optionsValue:'id',value:HABILITADO,valueAllowUnset: true,optionsCaption:'SELECCIONE HABILITADO'">
+                                            <select class="form-control" name="HABILITADO" data-bind="options:$root.listHabilitado, optionsText:'name', optionsValue:'id',value:HABILITADO,valueAllowUnset: true,optionsCaption:'SELECCIONE'">
                                             </select>
                                         </div>
                                     </div>
