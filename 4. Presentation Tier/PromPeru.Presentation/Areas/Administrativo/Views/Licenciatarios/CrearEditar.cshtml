@@ -4,7 +4,11 @@
     ViewBag.Title = "CrearEditar";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
+<style>
+    textarea {
+        resize: none;
+    }
+</style>
 <div id="licenciatarios" data-bind="with:licenciatario">
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-12">
@@ -30,10 +34,6 @@
                     <div class="panel-heading">
                         <h2>
                             @Administrativo.Licenciatarios.CrearEditar.Lbl_CodigoLicenciatario
-                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                            <Lbl>
-                                <span data-bind="text:ID_LICENCIATARIOS == 0?'':ID_LICENCIATARIOS"></span>
-                            </Lbl>
                         </h2>
                     </div>
                     <div class="panel-body">
@@ -49,7 +49,7 @@
                                             <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NombreDeLicenciatario </label>
                                         </div>
                                         <div class="col-md-10">
-                                            <textarea name="NOMBRE_LICENCIATARIO" id="NOMBRE_LICENCIATARIO" data-bind="value:NOMBRE_LICENCIATARIO" class="form-control" rows="3"></textarea>
+                                            <textarea name="NOMBRE_LICENCIATARIO" id="NOMBRE_LICENCIATARIO" data-bind="value:NOMBRE_LICENCIATARIO" placeholder="Nombre Licenciatario(max 800 caracteres)" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -120,7 +120,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_AplicaEn </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <textarea name="APLICAR_EN" id="APLICAR_EN" data-bind="value:APLICAR_EN" class="form-control" rows="3"></textarea>
+                                                <textarea name="APLICAR_EN" id="APLICAR_EN" data-bind="value:APLICAR_EN" class="form-control" maxlength="800" placeholder="Aplica En(max 800 caracteres)" rows="3"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -164,7 +164,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Anio </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <input name="ANIO" class="form-control" id="txtANIO" data-bind="value:ANIO" maxlength="4" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" />
+                                                <input name="ANIO" class="form-control" id="txtANIO" data-bind="value:ANIO" maxlength="4" placeholder="Año(max 4 caracteres)" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" />
                                             </div>
                                         </div>
                                     </div>
@@ -176,7 +176,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_NroComite </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="NRO_COMITE" class="form-control" id="txtNRO_COMITE" data-bind="value:NRO_COMITE" />
+                                                <input name="NRO_COMITE" class="form-control" id="txtNRO_COMITE" data-bind="value:NRO_COMITE" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" />
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -247,7 +247,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Domicilio </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <textarea name="DOMICILIO" id="DOMICILIO" data-bind="value:DOMICILIO" class="form-control" rows="3"></textarea>
+                                                <textarea name="DOMICILIO" id="DOMICILIO" data-bind="value:DOMICILIO" placeholder="Domicilio(max 800 caracteres)" class="form-control" rows="3"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -272,7 +272,7 @@
                                                 <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Telefono </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="NRO_TELEFONO1" class="form-control" id="txtNRO_TELEFONO1" data-bind="value:NRO_TELEFONO1" />
+                                                <input name="NRO_TELEFONO1" class="form-control" id="txtNRO_TELEFONO1" data-bind="value:NRO_TELEFONO1" maxlength="20" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" />
                                             </div>
                                         </div>
                                         <div class="col-md-2">
@@ -288,7 +288,7 @@
                                                 <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Telefono </label>
                                             </div>
                                             <div class="col-md-8">
-                                                <input name="NRO_TELEFONO2" class="form-control" id="txtNRO_TELEFONO2" data-bind="value:NRO_TELEFONO2" />
+                                                <input name="NRO_TELEFONO2" class="form-control" id="txtNRO_TELEFONO2" data-bind="value:NRO_TELEFONO2" maxlength="20" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" />
                                             </div>
                                         </div>
                                     </div>
@@ -469,7 +469,7 @@
             self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();
             self.VIGENCIA_EDIT = item.VIGENCIA_EDIT ? ko.observable(item.VIGENCIA_G) : ko.observable();
             self.ARCHIVO_LOGO = item.ARCHIVO_LOGO ? ko.observable(item.ARCHIVO_LOGO) : ko.observable();
-            
+
 
             self.listDepartamentos = item.ListDepartamentos;
             self.listProvincias = item.ListProvincias;
@@ -610,6 +610,19 @@
             dictDefaultMessage: "<strong>@General.Dropzone.Msg_SubirArchivosAqui</strong></br>"
         });
 
+        jQuery.validator.addMethod("notspacesatbeginning", function (value, element) {
+            return this.optional(element) || /^[^-\s].*$/i.test(value) && $.trim(value) != '';
+        }, 'No debe iniciar con espacios');
+
+        jQuery.validator.addMethod("isvalidEmail", function (value, element) {
+            var emailReg = new RegExp("^[_A-Za-z0-9-]+(\\.[_A-Za-z0-9-]+)*@@[A-Za-z0-9]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$");
+            return (value.length > 0 && emailReg.test(value))
+        }, 'Email es invalido');
+
+        jQuery.validator.addMethod("isEmail", function (value, element) {
+            return /^([a-zA-Z0-9_.+-])+\@@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/.test(value);
+        });
+
         $("#form-valide-licenciatarios").validate({
             rules: {
                 "ID_GIROS": {
@@ -630,9 +643,9 @@
                 //"ID_DEPARTAMENTOS": {
                 //    required: true
                 //},
-                //"ID_PROVINCIAS": {
-                //    required: true
-                //},
+                "EMAIL": {
+                    isvalidEmail: true
+                },
                 "NRO_LICENCIA": {
                     required: true
                 },
@@ -685,10 +698,10 @@
                 },
                 @*"ID_DEPARTAMENTOS": {
                     required: "@Administrativo.Licenciatarios.CrearEditar.Val_DepartamentoRequerido"
-                },
-                "ID_PROVINCIAS": {
-                    required: "@Administrativo.Licenciatarios.CrearEditar.Val_ProvinciasRequerido"
                 },*@
+                "EMAIL": {
+                    isvalidEmail: "Email invalido"
+                },
                 "NRO_LICENCIA": {
                     required: "@Administrativo.Licenciatarios.CrearEditar.Val_LicenciaRequerido"
                 },
