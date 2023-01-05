@@ -30,10 +30,6 @@
                     <div class="panel-heading">
                         <h2>
                             @Administrativo.Usuarios.CrearEditar.Lbl_CodigoUsuario
-                            &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                            <Lbl>
-                               <span data-bind="text:ID_USUARIOS == 0?'':ID_USUARIOS"></span>
-                            </Lbl>
                         </h2>
                     </div>
                     <div class="panel-body">
@@ -49,7 +45,7 @@
                                             <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Nombres </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <input name="NOMBRES" class="form-control" id="txtNombres" data-bind="value:NOMBRES" />
+                                            <input name="NOMBRES" class="form-control" id="txtNombres" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:NOMBRES" />
                                         </div>
                                     </div>
                                 </div>
@@ -61,7 +57,7 @@
                                             <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Apellidos </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <input name="APELLIDOS" class="form-control" id="txtApellidos" data-bind="value:APELLIDOS" />
+                                            <input name="APELLIDOS" class="form-control" id="txtApellidos" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:APELLIDOS" />
                                         </div>
                                     </div>
                                 </div>
@@ -248,7 +244,20 @@
 
        var vm = new ViewModelUsuario(@Html.HtmlConvertToJson(Model));
 
-        ko.applyBindings(vm, $('#usuarios')[0]);
+    ko.applyBindings(vm, $('#usuarios')[0]);
+
+        jQuery.validator.addMethod("notspacesatbeginning", function (value, element) {
+            return this.optional(element) || /^[^-\s].*$/i.test(value) && $.trim(value) != '';
+        }, 'No debe iniciar con espacios');
+
+        jQuery.validator.addMethod("isvalidEmail", function (value, element) {
+            var emailReg = new RegExp("^[_A-Za-z0-9-]+(\\.[_A-Za-z0-9-]+)*@@[A-Za-z0-9]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$");
+            return (value.length > 0 && emailReg.test(value))
+        }, 'Email es invalido');
+
+        jQuery.validator.addMethod("isEmail", function (value, element) {
+            return /^([a-zA-Z0-9_.+-])+\@@(([a-zA-Z0-9-])+\.)+([a-zA-Z0-9]{2,4})+$/.test(value);
+        });
 
         $("#form-valide-usuarios").validate({
             rules: {
@@ -259,7 +268,8 @@
                     required: true
                 },
                 "EMAIL": {
-                    required: true
+                    required: true,
+                    isvalidEmail: true
                 },
                 "CLAVE": {
                     required: true
@@ -283,7 +293,8 @@
                     required: "@Administrativo.Usuarios.CrearEditar.Val_ApellidoRequerido",
                 },
                 "EMAIL": {
-                    required: "@Administrativo.Usuarios.CrearEditar.Val_EmailRequerido"
+                    required: "@Administrativo.Usuarios.CrearEditar.Val_EmailRequerido",
+                    isvalidEmail: "Email invalido"
                 },
                 "CLAVE": {
                     required: "@Administrativo.Usuarios.CrearEditar.Val_ClaveRequerido",
@@ -291,7 +302,7 @@
                 "CONFIRCLAVE": {
                     required: "@Administrativo.Usuarios.CrearEditar.Val_ConfirmClaveRequerido",
                     equalTo: '@Html.Raw(Administrativo.Usuarios.CrearEditar.Val_ClavesIguales)',
-                
+
                 },
                 "TIPO": {
                     required: "@Administrativo.Usuarios.CrearEditar.Val_TipoRequerido",

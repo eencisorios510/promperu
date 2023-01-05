@@ -19,8 +19,6 @@
                 <h2>
                     <strong>
                         @Administrativo.Usuarios.Index.Lbl_ListadoUsuarios
-                        &nbsp;<span class="fa fa-chevron-circle-right"></span>&nbsp;
-                        @Administrativo.Usuarios.Index.Lbl_ListadoUsuarios
                         <a class="btn btn-primary pull-right" data-bind="click:$root.newUsuario"><i class="fa fa-plus"></i></a>
                     </strong>
                 </h2>
@@ -65,7 +63,17 @@
                                 <td class="text-center" data-bind="text: NOMBRES"></td>
                                 <td class="text-center" data-bind="text: APELLIDOS"></td>
                                 <td class="text-center" data-bind="text: EMAIL"></td>
-                                <td class="text-center" data-bind="text: HABILITADO"></td>
+                                <td class="text-center" >
+                                    <!--ko if:HABILITADO === 'HABILITADO'-->
+                                    <img src="~/images/verde.gif" alt="Aprobado" width="18" height="18" />
+                                    <!--/ko-->
+                                    <!--ko if:HABILITADO === 'DESHABILITADO'-->
+                                    <img src="~/images/rojo.gif" alt="Rechazado" width="18" height="18" />
+                                    <!--/ko-->
+                                    <a data-bind="text: HABILITADO">
+                                
+                                    </a>
+                                </td>
                                 <td class="text-center">
                                     <button type="button" data-bind="click:$root.editUsuario" class="btn btn-info btn-sm">
                                         <i class='fa fa-pencil'></i>&nbsp; @Administrativo.Usuarios.Index.Tblb_Editar
@@ -80,8 +88,8 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Nombre" data-bind="value: col1, valueUpdate:'afterkeydown'" /></th>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Apellido" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Nombre" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col1, valueUpdate:'afterkeydown'" /></th>
+                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Apellido" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
                                 <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Email" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>
                                 <th>&nbsp;</th>
                                 <th>&nbsp;</th>
