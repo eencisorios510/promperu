@@ -60,12 +60,6 @@ namespace PromPeru.Entities
 		/// <summary>
 		/// Gets or sets el valor de: EMAIL.
 		/// </summary>
-		[Display(Name = "Correo electrónico")]
-		[Required(ErrorMessage = "El Email es requerido.")]
-		[RegularExpression(@"\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*",
-			ErrorMessage = "Dirección de Correo electrónico incorrecta.")]
-		[StringLength(50, ErrorMessage = "Longitud máxima 50")]
-		[DataType(System.ComponentModel.DataAnnotations.DataType.EmailAddress)]
 		public string EMAIL
 		{
 			get { return m_email; }
@@ -80,10 +74,6 @@ namespace PromPeru.Entities
 		/// <summary>
 		/// Gets or sets el valor de: CLAVE.
 		/// </summary>
-		[Display(Name = "Contraseña")]
-		[Required(ErrorMessage = "La Contraseña es requerida.")]
-		[StringLength(50, ErrorMessage = "Longitud entre 2 y 50 caracteres.", MinimumLength = 2)]
-		[DataType(System.ComponentModel.DataAnnotations.DataType.Password)]
 		public string CLAVE
 		{
 			get { return m_clave; }
