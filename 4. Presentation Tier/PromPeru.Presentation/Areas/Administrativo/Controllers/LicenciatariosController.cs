@@ -9,6 +9,7 @@ using System.Data;
 using System.IO;
 using System.Web;
 using System.Web.Mvc;
+using OfficeOpenXml;
 
 namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
@@ -42,7 +43,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
         }
         public ActionResult GetListLicenciatarios(Licenciatarios model)
         {
-            var listLicenciatariosAllds = proxy.GetListLicenciatariosAll_Adm_ds(model);
+            var listLicenciatariosAllds = proxy.GetListLicenciatariosAll_Adm(model);
 
             Session["GRID_LICEN"] = listLicenciatariosAllds;
 
@@ -50,22 +51,128 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
         }
 
 
+        //[HttpGet]
+        //public FileResult ExportarGridLicenciatarios()
+        //{
+        //    try
+        //    {
+        //        var ds = Session["GRID_LICEN"] as DataSet;
+        //        var excelApp = OfficeOpenXML.GetInstance();
+        //        var file = excelApp.GetExcelStream(ds, false);
+        //        return File(file, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "LicenciatariosData.xlsx");
+        //    }
+        //    catch (Exception)
+        //    {
+
+        //        throw;
+        //    }
+        //}
+
         [HttpGet]
         public FileResult ExportarGridLicenciatarios()
         {
             try
             {
-                var ds = Session["GRID_LICEN"] as DataSet;
-                var excelApp = OfficeOpenXML.GetInstance();
-                var file = excelApp.GetExcelStream(ds, false);
-                return File(file, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", Guid.NewGuid().ToString() + ".xlsx");
+                string nombreArchivo = CrearExcelLicenciatarios();
+
+
+                string RutaRaiz = Server.MapPath("~/ArchivosLicenciatarios/");
+                string RaizDocumento = RutaRaiz + @"Documentos\";
+                string RutaDocumentoArchivo = System.IO.Path.Combine(RaizDocumento, nombreArchivo);
+
+
+                byte[] fileContent = null;
+
+                if (!System.IO.File.Exists(RutaDocumentoArchivo))
+                {
+                    return null;
+                }
+
+                fileContent = System.IO.File.ReadAllBytes(RutaDocumentoArchivo);
+
+                return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, nombreArchivo);
             }
             catch (Exception)
             {
-
                 throw;
             }
         }
+
+        private string CrearExcelLicenciatarios()
+        {
+            string RutaRaiz = Server.MapPath("~/ArchivosLicenciatarios/");
+
+            string RaizDocumento = RutaRaiz + @"Documentos\";
+            string NombreDocumentoArchivo = "Licenciatarios-" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
+
+            string RutaDocumentoArchivo = System.IO.Path.Combine(RaizDocumento, NombreDocumentoArchivo);
+
+            string RutaPlantillaArchivo = RutaRaiz + @"Plantillas\PlantillaExporLicenciatarios.xlsx";
+
+            if (System.IO.File.Exists(RutaDocumentoArchivo))
+                System.IO.File.Delete(RutaDocumentoArchivo);
+
+            System.IO.File.Copy(RutaPlantillaArchivo, RutaDocumentoArchivo);
+            ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
+            using (ExcelPackage pck = new ExcelPackage(new FileInfo(RutaDocumentoArchivo)))
+            {
+                var ss = pck;
+                var ssss = pck.Workbook;
+                var ws = pck.Workbook.Worksheets[0];
+
+
+                int iFila = 9;
+                var oLista = Session["GRID_LICEN"] as ObservableCollection<Licenciatarios>;
+
+                foreach (var oItem in oLista)
+                {
+                    ws.Cells["C" + 3].Value = DateTime.Now.ToString("dd/MM/yyyy");
+
+
+                    //agregar campos
+                    ws.Cells["A" + iFila].Value = oItem.ID_LICENCIATARIOS;
+                    ws.Cells["B" + iFila].Value = oItem.NRO_LICENCIA;
+                    ws.Cells["C" + iFila].Value = oItem.NOMBRE_LICENCIATARIO;
+
+                    ws.Cells["D" + iFila].Value = oItem.NRO_DOCUMENTO;
+                    ws.Cells["E" + iFila].Value = oItem.DESC_GIRO;
+                    ws.Cells["F" + iFila].Value = oItem.DESC_TIPOUSO;
+                    ws.Cells["G" + iFila].Value = oItem.VIGENCIA;
+                    ws.Cells["H" + iFila].Value = oItem.DESC_CADUCAD;
+                    ws.Cells["I" + iFila].Value = oItem.RENOVACION;
+                    ws.Cells["J" + iFila].Value = oItem.DESC_PAIS;
+                    ws.Cells["K" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["L" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["M" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["N" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["O" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["P" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["Q" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["R" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["S" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["T" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["U" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["V" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["W" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["X" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["Y" + iFila].Value = oItem.ARCHIVO_LOGO;
+                    //ws.Cells["Z" + iFila].Value = oItem.ARCHIVO_LOGO;
+
+
+                    iFila++;
+                }
+
+
+                int iFilaFin = iFila;
+
+                pck.Save();
+                oLista = null;
+            }
+
+
+            return NombreDocumentoArchivo;
+        }
+
         public ActionResult CrearEditar(string ID_LICENCIATARIOS)
         {
             var model = new Licenciatarios();
