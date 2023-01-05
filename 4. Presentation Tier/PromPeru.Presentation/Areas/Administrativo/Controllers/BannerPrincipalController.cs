@@ -119,6 +119,14 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
+
+        [HttpPost]
+        public JsonResult GetOneBannerPrincipalPorIdioma(string ID_IDIOMAS)
+        {
+            bool isValid = proxy.GetOneBannerPrincipalPorIdioma(Convert.ToInt32(ID_IDIOMAS)) == null ? true : false;
+
+            return Json(isValid, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }

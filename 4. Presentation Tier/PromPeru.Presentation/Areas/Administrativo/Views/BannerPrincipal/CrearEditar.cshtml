@@ -4,7 +4,11 @@
     ViewBag.Title = "CrearEditar";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
+<style>
+    textarea {
+        resize: none;
+    }
+</style>
 <div id="bannerPrincipals" data-bind="with:bannerPrincipal">
     <div class="row wrapper border-bottom white-bg page-heading">
         <div class="col-lg-12">
@@ -45,7 +49,7 @@
                                             <label>* @Administrativo.BannerRegistro.CrearEditar.Lbl_Idioma </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <select class="form-control" name="ID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE  IDIOMA'">
+                                            <select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE  IDIOMA'">
                                             </select>
                                         </div>
                                     </div>
@@ -54,7 +58,7 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-sm-2">@Administrativo.BannerRegistro.CrearEditar.Lbl_Descripcion</label>
                                 <div class="col-md-10">
-                                    <textarea name="DESCRIPCION" id="DESCRIPCION" data-bind="value:DESCRIPCION" class="form-control" rows="9"></textarea>
+                                    <textarea name="DESCRIPCION" maxlength="1000" id="DESCRIPCION" data-bind="value:DESCRIPCION" class="form-control" rows="9"></textarea>
                                 </div>
 
                                 @*<div>
@@ -367,7 +371,16 @@
         $("#form-valide-bannerPrincipals").validate({
             rules: {
                 "ID_IDIOMAS": {
-                    required: true
+                    required: true,
+                    remote: {
+                            url: '@Url.Action("GetOneBannerPrincipalPorIdioma", "BannerPrincipal", new { Area = "Administrativo" })',
+                            type: "POST",
+                            data: {
+                                ID_IDIOMAS: function () {
+                                    return $("#cmbID_IDIOMAS").val();
+                                }
+                            }
+                        }
                 },
                 "DESCRIPCION": {
                     required: true
@@ -382,7 +395,8 @@
             },
             messages: {
                 "ID_IDIOMAS": {
-                    required: "@Administrativo.BannerRegistro.CrearEditar.Msg_IdiomaRequerido"
+                    required: "@Administrativo.BannerRegistro.CrearEditar.Msg_IdiomaRequerido",
+                    remote: "Banner Principal con este idioma ya existe"
                 },
                 "DESCRIPCION": {
                     required: "@Administrativo.BannerRegistro.CrearEditar.Val_Descipcion"
