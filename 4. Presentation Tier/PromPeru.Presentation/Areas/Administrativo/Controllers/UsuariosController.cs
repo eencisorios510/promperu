@@ -70,6 +70,13 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 
+        [HttpPost]
+        public JsonResult GetOnePorEmail(string EMAIL)
+        {
+            bool isValid = proxy.GetOnePorEmail(EMAIL) == null ? true : false;
+
+            return Json(isValid, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }

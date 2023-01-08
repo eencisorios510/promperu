@@ -29,6 +29,15 @@ namespace PromPeru.BusinessLogic
             catch (Exception ex)
             { throw ex; }
         }
+        public Usuarios GetOnePorEmail(string EMAIL)
+        {
+            try
+            {
+                return this.Repository.GetOnePorEmail(EMAIL);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         public ObservableCollection<Usuarios> GetListUsuarios_Adm(ref Usuarios item)
         {
             try

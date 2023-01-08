@@ -13,6 +13,7 @@ namespace PromPeru.DataAccess
         #region [ Consultas ]
         Usuarios ValidarLogin(String EMAIL, String CLAVE);
         Usuarios ValidarIntentosUsuario(string EMAIL);
+        Usuarios GetOnePorEmail(string EMAIL);
 
         #endregion
 

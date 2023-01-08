@@ -61,6 +61,29 @@ namespace PromPeru.DataAccess
             catch (Exception ex)
             { throw ex; }
         }
+
+        public Usuarios GetOnePorEmail(string EMAIL)
+        {
+            try
+            {
+                var item = new Usuarios();
+                Instance.DAAsignarProcedure("PROMPERU_USUARIOS_SELECT_ONE_POR_EMAIL");
+                Instance.DAAgregarParametro("@EMAIL", EMAIL, SqlDbType.NVarChar, 100, ParameterDirection.Input);
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                    }
+                    else
+                    { return null; }
+                }
+                return item;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

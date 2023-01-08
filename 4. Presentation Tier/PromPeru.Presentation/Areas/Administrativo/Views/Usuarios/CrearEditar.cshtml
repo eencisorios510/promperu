@@ -17,7 +17,7 @@
                         <span>@Administrativo.Usuarios.CrearEditar.Lbl_CrearUsuarios </span>
                     </div>
                     <div data-bind="if: (ID_USUARIOS() != 0)">
-                        <span>@Administrativo.Usuarios.CrearEditar.Lbl_EditarUsuarios </span><span data-bind="text:ID_USUARIOS"></span>
+                        <span>@Administrativo.Usuarios.CrearEditar.Lbl_EditarUsuarios </span>
                     </div>
                 </li>
             </ul>
@@ -269,7 +269,16 @@
                 },
                 "EMAIL": {
                     required: true,
-                    isvalidEmail: true
+                    isvalidEmail: true,
+                    remote: {
+                            url: '@Url.Action("GetOnePorEmail", "Usuarios", new { Area = "Administrativo" })',
+                            type: "POST",
+                            data: {
+                                EMAIL: function () {
+                                    return $("#txtMail").val();
+                                }
+                            }
+                        }
                 },
                 "CLAVE": {
                     required: true
@@ -294,7 +303,8 @@
                 },
                 "EMAIL": {
                     required: "@Administrativo.Usuarios.CrearEditar.Val_EmailRequerido",
-                    isvalidEmail: "Email invalido"
+                    isvalidEmail: "Email invalido",
+                    remote: "Usuario con este email ya existe"
                 },
                 "CLAVE": {
                     required: "@Administrativo.Usuarios.CrearEditar.Val_ClaveRequerido",

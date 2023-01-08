@@ -13,6 +13,7 @@ namespace PromPeru.BusinessLogic
         #region [ Consultas ]
         Usuarios ValidarLogin(String EMAIL, String CLAVE);
         Usuarios ValidarIntentosUsuario(string EMAIL);
+        Usuarios GetOnePorEmail(string EMAIL);
         ObservableCollection<Usuarios> GetListUsuarios_Adm(ref Usuarios item);
         #endregion
 

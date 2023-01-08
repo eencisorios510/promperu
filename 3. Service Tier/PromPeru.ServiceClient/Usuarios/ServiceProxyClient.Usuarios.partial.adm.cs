@@ -32,6 +32,15 @@ namespace PromPeru
             catch (Exception ex)
             { throw ex; }
         }
+        public Usuarios GetOnePorEmail(string EMAIL)
+        {
+            try
+            {
+                return this.BL_Usuarios.GetOnePorEmail(EMAIL);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         public ObservableCollection<Usuarios> GetListUsuarios_Adm(ref Usuarios item)
         {
             try
