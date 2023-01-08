@@ -32,41 +32,70 @@
                         <legend>Filtros</legend>
                         <div class="form-group">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <select class="form-control" data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS', value:col1,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select>
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Idioma </label>
                                     </div>
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Titulo" data-bind="value: col2, valueUpdate:'afterkeydown'" />
+                                    <div class="col-md-9">
+                                        <select class="form-control" data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS', value:col1,valueAllowUnset: true"></select>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Subtitulo" data-bind="value: col3, valueUpdate:'afterkeydown'" />
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Titulo </label>
                                     </div>
-                                    <div class="col-md-6">
-
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Titulo" data-bind="value: col2" />
                                     </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <a class="btn btn-primary pull-right" data-bind="valueUpdate:'click'"><i class="fa fa-search"></i>&nbsp;Buscar</a>
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_CampoBusqueda" data-bind="value: col4, valueUpdate:'afterkeydown'" />
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Subtitulo </label>
                                     </div>
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_BotonBusqueda" data-bind="value: col5, valueUpdate:'afterkeydown'" />
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Subtitulo" data-bind="value: col3" />
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_ResultadoBusqueda" data-bind="value: col6, valueUpdate:'afterkeydown'" />
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Campo Busqueda </label>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_CampoBusqueda" data-bind="value: col4" />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Boton Busqueda </label>
                                     </div>
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_BotonBusqueda" data-bind="value: col5" />
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Resultado Busqueda </label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_ResultadoBusqueda" data-bind="value: col6" />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+
                                 </div>
                             </div>
                         </div>

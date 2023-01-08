@@ -24,6 +24,59 @@
                 </h2>
             </div>
             <div class="ibox-content">
+                <br />
+                <div class="row">
+                    <fieldset>
+                        <legend>Filtros</legend>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Nombre </label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Nombre" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col1, valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Apellido </label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Apellido" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col2, valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <a class="btn btn-primary pull-right" data-bind="valueUpdate:'click'"><i class="fa fa-search"></i>&nbsp;Buscar</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Email </label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Email" data-bind="value: col3, valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                             
+                                    </div>
+                                    <div class="col-md-9">
+
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <br />
                 <div class="row">
                     <div class="form-group">
                         <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Mostrar</label>
@@ -63,7 +116,7 @@
                                 <td class="text-center" data-bind="text: NOMBRES"></td>
                                 <td class="text-center" data-bind="text: APELLIDOS"></td>
                                 <td class="text-center" data-bind="text: EMAIL"></td>
-                                <td class="text-center" >
+                                <td class="text-center">
                                     <!--ko if:HABILITADO === 'HABILITADO'-->
                                     <img src="~/images/verde.gif" alt="Aprobado" width="18" height="18" />
                                     <!--/ko-->
@@ -71,7 +124,7 @@
                                     <img src="~/images/rojo.gif" alt="Rechazado" width="18" height="18" />
                                     <!--/ko-->
                                     <a data-bind="text: HABILITADO">
-                                
+
                                     </a>
                                 </td>
                                 <td class="text-center">
@@ -86,16 +139,6 @@
                                 </td>
                             </tr>
                         </tbody>
-                        <tfoot>
-                            <tr>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Nombre" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col1, valueUpdate:'afterkeydown'" /></th>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Apellido" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Email" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>
-                                <th>&nbsp;</th>
-                                <th>&nbsp;</th>
-                                <th>&nbsp;</th>
-                            </tr>
-                        </tfoot>
                     </table>
                 </div>
                 <div class="row" data-bind="if:count()>0">

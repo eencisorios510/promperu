@@ -27,60 +27,112 @@
             <div class="ibox-content">
                 <br />
                 <div class="row">
-                    <fieldset>
-                        <legend>Filtros</legend>
-                        <div class="form-group">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" data-bind="value: col1, valueUpdate:'afterkeydown'" />
-                                    </div>
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario" data-bind="value: col2, valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Giro" data-bind="value: col3, valueUpdate:'afterkeydown'" />
-                                    </div>
-                                    <div class="col-md-6">
-                                        <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col4,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <div class="input-group">
-                                            <input class="form-control input-sm date" readonly="readonly" data-bind="value:col5, valueUpdate:'afterkeydown'" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
-                                            <span class="input-group-addon">
-                                                <i class="icon-append fa fa-calendar"></i>
-                                            </span>
-                                            <span class="input-group-addon">
-                                                <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearVigencia()}"></a>
-                                            </span>
+                    <br />
+                    <div class="row">
+                        <fieldset>
+                            <legend>Filtros</legend>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Nro Licencia </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" data-bind="value: col1" />
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Pais" data-bind="value: col6, valueUpdate:'afterkeydown'" />
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Licenciatario </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario" data-bind="value: col2" />
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="col-md-6">
-                                        <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id', value:col7,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id', value:col8,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select>
+                                    <div class="col-md-2">
+                                        <a class="btn btn-primary pull-right" data-bind="valueUpdate:'click'"><i class="fa fa-search"></i>&nbsp;Buscar</a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </fieldset>
-                </div>
-                <br />
-                <div class="row">
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Giro </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Giro" data-bind="value: col3" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Tipo Uso </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col4,valueAllowUnset: true"></select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Vigencia </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <input class="form-control input-sm date" readonly="readonly" data-bind="value:col5" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
+                                                <span class="input-group-addon">
+                                                    <i class="icon-append fa fa-calendar"></i>
+                                                </span>
+                                                <span class="input-group-addon">
+                                                    <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearVigencia()}"></a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Pais </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Pais" data-bind="value: col6" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Caducadas </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id', value:col7,valueAllowUnset: true"></select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="col-md-3">
+                                            <label>Renovadas </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id', value:col8,valueAllowUnset: true"></select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
                     <br />
                     <div class="form-group">
                         <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Mostrar</label>

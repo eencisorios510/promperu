@@ -24,6 +24,36 @@
                 </h2>
             </div>
             <div class="ibox-content">
+                <br />
+                <div class="row">
+                    <fieldset>
+                        <legend>Filtros</legend>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Descripción Corta</label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="Descripción Corta" data-bind="value: col1" />
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="col-md-3">
+                                        <label>Descripción Larga </label>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <input class="form-control input-sm" type="text" placeholder="Descripción Larga" data-bind="value: col2" />
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <a class="btn btn-primary pull-right" data-bind="valueUpdate:'click'"><i class="fa fa-search"></i>&nbsp;Buscar</a>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <br />
                 <div class="row">
                     <div class="form-group">
                         <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Mostrar</label>
@@ -61,19 +91,19 @@
                                 </td>
                                 <td>
                                     <button type="button" data-bind="click:$root.deleteIdioma" class="btn btn-danger btn-sm text-center">
-                                    <i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Administrativo.Idiomas.Index.Tblh_Eliminar
+                                        <i class='fa fa-trash-o'></i>&nbsp;&nbsp;@Administrativo.Idiomas.Index.Tblh_Eliminar
                                     </button>
                                 </td>
                             </tr>
                         </tbody>
-                        <tfoot>
+                        @*<tfoot>
                             <tr>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Idiomas.Index.Tblh_DescripcionCorta" data-bind="value: col1, valueUpdate:'afterkeydown'" /></th>
-                                <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Idiomas.Index.Tblh_DescripcionLarga" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
+                                <th></th>
+                                <th></th>
                                 <th>&nbsp;</th>
                                 <th>&nbsp;</th>
                             </tr>
-                        </tfoot>
+                        </tfoot>*@
                     </table>
                 </div>
                 <div class="row" data-bind="if:count()>0">
