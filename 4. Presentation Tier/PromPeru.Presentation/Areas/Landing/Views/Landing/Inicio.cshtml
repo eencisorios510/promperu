@@ -180,7 +180,7 @@
 
             vm.detalleLicenciatario = function (item) {
                 debugger;
-                var url = '@Url.Action("Detalle", "Landing", new { Area = "Landing" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS_E);
+                var url = '@Url.Action("Detalle", "Landing", new { Area = "Landing" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS);
                 window.location = url;
             };
 
