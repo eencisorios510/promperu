@@ -99,7 +99,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_MarcaSolicitada </label>
                                             </div>
                                             <div class="col-md-9">
-                                                <input name="MARCA_SOLICITADA" class="form-control" id="txtMARCA_SOLICITADA" data-bind="value:MARCA_SOLICITADA" />
+                                                <input name="MARCA_SOLICITADA" class="form-control" id="txtMARCA_SOLICITADA" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:MARCA_SOLICITADA" />
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -164,7 +164,12 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Anio </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <input name="ANIO" class="form-control" id="txtANIO" data-bind="value:ANIO" maxlength="4" placeholder="Año(max 4 caracteres)" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" />
+                                                <div class="input-group">
+                                                    <input class="form-control input-sm date-picker-YYYY" name="ANIO" id="txtANIO" readonly="readonly" data-bind="value:ANIO" placeholder="Seleccione Año" />
+                                                    <span class="input-group-addon">
+                                                        <i class="icon-append fa fa-calendar"></i>
+                                                    </span>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -247,7 +252,7 @@
                                                 <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Domicilio </label>
                                             </div>
                                             <div class="col-md-10">
-                                                <textarea name="DOMICILIO" id="DOMICILIO" data-bind="value:DOMICILIO" placeholder="Domicilio(max 800 caracteres)" class="form-control" rows="3"></textarea>
+                                                <textarea name="DOMICILIO" id="DOMICILIO" data-bind="value:DOMICILIO" maxlength="800" placeholder="Domicilio(max 800 caracteres)" class="form-control" rows="3"></textarea>
                                             </div>
                                         </div>
                                     </div>
@@ -560,6 +565,8 @@
 
     ko.applyBindings(vm, $('#licenciatarios')[0]);
 
+
+
             $('.date').datepicker({
                 language: '@Request.UserLanguages[0]',
                 todayBtn: "linked",
@@ -568,6 +575,18 @@
                 calendarWeeks: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd',
+            });
+
+               $('.date-picker-YYYY').datepicker({
+                language: '@Request.UserLanguages[0]',
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                yearRange: true,
+                autoclose: true,
+                viewMode: "years",
+                minViewMode: "years",
+                format: 'yyyy',
             });
 
         var uploadFiles = $("div#dropzoneForm").dropzone({
