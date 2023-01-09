@@ -49,8 +49,17 @@
                                             <label>* @Administrativo.BannerRegistro.CrearEditar.Lbl_Idioma </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE'">
+                                            @*<select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE'">
+        </select>*@
+                                            <input type="hidden" id="hdID_BANNER_REGISTRO" data-bind="value:ID_BANNER_REGISTRO" />
+                                            <!-- ko if:ID_BANNER_REGISTRO() == 0 -->
+                                            <select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
                                             </select>
+                                            <!-- /ko -->
+                                            <!-- ko if:ID_BANNER_REGISTRO() != 0 -->
+                                            <select class="form-control" disabled name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
+                                            </select>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
@@ -369,7 +378,7 @@
 
         $("#form-valide-bannerRegistros").validate({
             rules: {
-                "ID_IDIOMAS": {
+                @*"ID_IDIOMAS": {
                     required: true,
                     remote: {
                             url: '@Url.Action("GetOneBannerRegistroPorIdioma", "BannerRegistro", new { Area = "Administrativo" })',
@@ -380,6 +389,26 @@
                                 }
                             }
                         }
+
+                },*@
+                "ID_IDIOMAS": {
+                    required: true,
+                    remote: function () {
+
+                        if ($("#hdID_BANNER_REGISTRO").val() > 0) {
+                            return false;
+                        }
+
+                                    return {
+                                            url: '@Url.Action("GetOneBannerRegistroPorIdioma", "BannerRegistro", new { Area = "Administrativo" })',
+                                            type: "POST",
+                                            data: {
+                                                ID_IDIOMAS: function () {
+                                                    return $("#cmbID_IDIOMAS").val();
+                                                }
+                                            }
+                                    }
+                                }
 
                 },
                 "DESCRIPCION": {

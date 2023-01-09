@@ -49,8 +49,17 @@
                                             <label>* @Administrativo.BannerRegistro.CrearEditar.Lbl_Idioma </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE  IDIOMA'">
+                                            @*<select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE  IDIOMA'">
+        </select>*@
+                                            <input type="hidden" id="hdID_BANNER_PRINCIPAL" data-bind="value:ID_BANNER_PRINCIPAL" />
+                                            <!-- ko if:ID_BANNER_PRINCIPAL() == 0 -->
+                                            <select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
                                             </select>
+                                            <!-- /ko -->
+                                            <!-- ko if:ID_BANNER_PRINCIPAL() != 0 -->
+                                            <select class="form-control" disabled name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
+                                            </select>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
@@ -370,7 +379,7 @@
 
         $("#form-valide-bannerPrincipals").validate({
             rules: {
-                "ID_IDIOMAS": {
+                @*"ID_IDIOMAS": {
                     required: true,
                     remote: {
                             url: '@Url.Action("GetOneBannerPrincipalPorIdioma", "BannerPrincipal", new { Area = "Administrativo" })',
@@ -381,6 +390,26 @@
                                 }
                             }
                         }
+                },*@
+                "ID_IDIOMAS": {
+                    required: true,
+                    remote: function () {
+
+                        if ($("#hdID_BANNER_PRINCIPAL").val() > 0) {
+                            return false;
+                        }
+
+                                    return {
+                                            url: '@Url.Action("GetOneBannerPrincipalPorIdioma", "BannerPrincipal", new { Area = "Administrativo" })',
+                                            type: "POST",
+                                            data: {
+                                                ID_IDIOMAS: function () {
+                                                    return $("#cmbID_IDIOMAS").val();
+                                                }
+                                            }
+                                    }
+                                }
+
                 },
                 "DESCRIPCION": {
                     required: true
