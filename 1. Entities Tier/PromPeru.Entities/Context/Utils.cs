@@ -86,6 +86,49 @@ namespace PromPeru.Entities
         //    catch (Exception ex)
         //    { throw ex; }
         //}
+
+        public static string Encriptar(string par_password)
+        {
+            string cifrado, prueba;
+            long longitud, counter, caracter, semilla;
+            cifrado = "";
+            longitud = (par_password).Trim().Length;
+            for (counter = 1; counter <= longitud; counter++)
+            {
+                caracter = Convert.ToChar(Mid(par_password, Convert.ToInt32(counter), 1));
+                semilla = counter;
+                caracter = caracter + semilla;
+                prueba = Convert.ToString((char)caracter);
+                cifrado = cifrado + Convert.ToString((char)caracter);
+            }
+            return cifrado;
+        }
+
+
+
+
+        public static string Desencriptar(string par_passwordencrypt)
+        {
+            long longitud, counter, caracter, semilla;
+            string cifrado, prueba;
+            cifrado = "";
+            longitud = (par_passwordencrypt).Trim().Length;
+            var loopTo = longitud;
+            for (counter = 1; counter <= loopTo; counter++)
+            {
+                caracter = Convert.ToChar(Mid(par_passwordencrypt, Convert.ToInt32(counter), 1));
+                semilla = counter;
+                caracter = caracter - semilla;
+                prueba = Convert.ToString((char)caracter);
+                cifrado = cifrado + Convert.ToString((char)caracter);
+            }
+            return cifrado;
+        }
+        public static string Mid(string param, int startIndex, int length)
+        {
+            string result = param.Substring(startIndex - 1, length);
+            return result;
+        }
         public static string ObtieneEdad(string fecha)
         {
             if (!string.IsNullOrEmpty(fecha))

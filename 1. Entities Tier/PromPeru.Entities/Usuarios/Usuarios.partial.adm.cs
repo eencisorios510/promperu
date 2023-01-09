@@ -23,10 +23,10 @@ namespace PromPeru.Entities
         public string COL2 { get; set; }
         public string COL3 { get; set; }
         public string COL4 { get; set; }
-        //public string ID_USUARIOS_E
-        //{
-        //    get { return Utils.Encrypt(ID_USUARIOS); }
-        //}
+        public string ID_USUARIOS_E
+        {
+            get { return Utils.Encriptar(Convert.ToString(ID_USUARIOS)); }
+        }
         public string CAPTCHA { get; set; }
 		public string USUARIO { get; set; }
         public string CONFIRCLAVE { get; set; }
