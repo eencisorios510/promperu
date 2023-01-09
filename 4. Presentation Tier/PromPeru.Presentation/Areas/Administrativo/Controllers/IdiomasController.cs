@@ -42,8 +42,8 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new Idiomas();
             if (!String.IsNullOrEmpty(ID_IDIOMAS))
             {
-                int ID_IDIOMASP = Convert.ToInt32(Utils.Decrypt(ID_IDIOMAS));
-                model = proxy.GetOneIdioma(Convert.ToInt32(ID_IDIOMASP));
+                //int ID_IDIOMASP = Convert.ToInt32(Utils.Decrypt(ID_IDIOMAS));
+                model = proxy.GetOneIdioma(Convert.ToInt32(ID_IDIOMAS));
             }
             return View(model);
         }

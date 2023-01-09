@@ -24,8 +24,6 @@ D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\bin\Debug\Newtonsoft.Json.dll
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\bin\Debug\Newtonsoft.Json.xml
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.AssemblyReference.cache
-D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\Interop.ASPENCRYPTLib.dll
-D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.ResolveComReference.cache
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CoreCompileInputs.cache
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CopyComplete
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.dll

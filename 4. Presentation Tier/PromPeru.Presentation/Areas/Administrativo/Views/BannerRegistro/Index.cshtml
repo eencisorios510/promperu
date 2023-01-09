@@ -202,7 +202,7 @@
             };
 
             vm.editBannerRegistro = function (item) {
-                var url = '@Url.Action("CrearEditar", "BannerRegistro", new { Area = "Administrativo" })?ID_BANNER_REGISTRO=' + ko.toJS(item.ID_BANNER_REGISTRO_E);
+                var url = '@Url.Action("CrearEditar", "BannerRegistro", new { Area = "Administrativo" })?ID_BANNER_REGISTRO=' + ko.toJS(item.ID_BANNER_REGISTRO);
                 window.location = url;
             };
 

@@ -21,10 +21,10 @@ namespace PromPeru.Entities
         public int COUNT { get; set; }
         public string COL1 { get; set; }
         public string COL2 { get; set; }
-        public string ID_IDIOMAS_E
-        {
-            get { return Utils.Encrypt(ID_IDIOMAS); }
-        }
+        //public string ID_IDIOMAS_E
+        //{
+        //    get { return Utils.Encrypt(ID_IDIOMAS); }
+        //}
         public string USUARIO { get; set; }
         public string FULLLICENCIATARIO { get; set; }
         #endregion

@@ -202,7 +202,7 @@
             };
 
             vm.editBannerPrincipal = function (item) {
-                var url = '@Url.Action("CrearEditar", "BannerPrincipal", new { Area = "Administrativo" })?ID_BANNER_PRINCIPAL=' + ko.toJS(item.ID_BANNER_PRINCIPAL_E);
+                var url = '@Url.Action("CrearEditar", "BannerPrincipal", new { Area = "Administrativo" })?ID_BANNER_PRINCIPAL=' + ko.toJS(item.ID_BANNER_PRINCIPAL);
                 window.location = url;
             };
 

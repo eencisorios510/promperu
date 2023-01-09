@@ -292,7 +292,7 @@
 
             vm.editDescripcion = function (item) {
 
-                var url = '@Url.Action("TipoDescripcion", "Licenciatarios", new { Area = "Administrativo" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS_E);
+                var url = '@Url.Action("TipoDescripcion", "Licenciatarios", new { Area = "Administrativo" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS);
                 window.location = url;
             };
 
@@ -309,7 +309,7 @@
             };
 
             vm.editLicenciatario = function (item) {
-                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS_E);
+                var url = '@Url.Action("CrearEditar", "Licenciatarios", new { Area = "Administrativo" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS);
                 window.location = url;
             };
 

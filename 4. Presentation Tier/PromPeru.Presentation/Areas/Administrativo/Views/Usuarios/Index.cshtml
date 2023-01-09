@@ -194,7 +194,7 @@
             };
 
             vm.editUsuario = function (item) {
-                var url = '@Url.Action("CrearEditar", "Usuarios", new { Area = "Administrativo" })?ID_USUARIOS=' + ko.toJS(item.ID_USUARIOS_E);
+                var url = '@Url.Action("CrearEditar", "Usuarios", new { Area = "Administrativo" })?ID_USUARIOS=' + ko.toJS(item.ID_USUARIOS);
                 window.location = url;
             };
 

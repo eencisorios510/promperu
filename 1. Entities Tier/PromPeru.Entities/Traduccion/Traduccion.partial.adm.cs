@@ -26,10 +26,10 @@ namespace PromPeru.Entities
         public string COL4 { get; set; }
         public string COL5 { get; set; }
         public string COL6 { get; set; }
-        public string ID_TRADUCCION_E
-        {
-            get { return Utils.Encrypt(ID_TRADUCCION); }
-        }
+        //public string ID_TRADUCCION_E
+        //{
+        //    get { return Utils.Encrypt(ID_TRADUCCION); }
+        //}
         public string USUARIO { get; set; }
         public string FULLLICENCIATARIO { get; set; }
         public string DESC_IDIOMA { get; set; }

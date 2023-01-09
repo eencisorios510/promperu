@@ -152,7 +152,7 @@
             };
 
             vm.editIdioma = function (item) {
-                var url = '@Url.Action("CrearEditar", "Idiomas", new { Area = "Administrativo" })?ID_IDIOMAS=' + ko.toJS(item.ID_IDIOMAS_E);
+                var url = '@Url.Action("CrearEditar", "Idiomas", new { Area = "Administrativo" })?ID_IDIOMAS=' + ko.toJS(item.ID_IDIOMAS);
                 window.location = url;
             };
 

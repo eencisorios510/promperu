@@ -46,19 +46,19 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             var model = new Licenciatarios();
             if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
             {
-                int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
-                model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+                //int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
+                model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS));
                 var listaInteres = proxy.GetListLicenciatarios_TePuedeInteresar_Lnd(new Licenciatarios() { ID_GIROS = model.ID_GIROS});
-                var listaInteres2 = listaInteres.Where(x=>x.ID_LICENCIATARIOS != ID_LICENCIATARIOSP).ToList();
+                var listaInteres2 = listaInteres.Where(x=>x.ID_LICENCIATARIOS != Convert.ToInt32(ID_LICENCIATARIOS)).ToList();
                 model.ListLicenciatariosTePuedeInteresar = listaInteres2;
                 var idIdioma = Session["IDIOMA"];//ESPANOL IDIOMA POR DEFECTO
                 if (idIdioma == null)
                 {
                     idIdioma = 10;
                 }
-                var licenIdioma = proxy.GetOnePorIdiomaIdLicenciatario(ID_LICENCIATARIOSP, Convert.ToInt32(idIdioma));
+                var licenIdioma = proxy.GetOnePorIdiomaIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS), Convert.ToInt32(idIdioma));
                 if (licenIdioma != null)
-                model.DESCRIPCION = proxy.GetOnePorIdiomaIdLicenciatario(ID_LICENCIATARIOSP,Convert.ToInt32(idIdioma)).DESCRIPCION;
+                model.DESCRIPCION = proxy.GetOnePorIdiomaIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS), Convert.ToInt32(idIdioma)).DESCRIPCION;
 
             }
             return View(model);

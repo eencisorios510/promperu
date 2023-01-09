@@ -24,10 +24,10 @@ namespace PromPeru.Entities
         public string COL2 { get; set; }
         public string COL3 { get; set; }
         public string COL4 { get; set; }
-        public string ID_BANNER_PRINCIPAL_E
-        {
-            get { return Utils.Encrypt(ID_BANNER_PRINCIPAL); }
-        }
+        //public string ID_BANNER_PRINCIPAL_E
+        //{
+        //    get { return Utils.Encrypt(ID_BANNER_PRINCIPAL); }
+        //}
         public string USUARIO { get; set; }
         public int ID_IDIOMAS { get; set; }
         public string DESCRIPCION { get; set; }

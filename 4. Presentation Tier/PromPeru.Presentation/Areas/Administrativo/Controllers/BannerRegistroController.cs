@@ -47,8 +47,8 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new BannerRegistro();
             if (!String.IsNullOrEmpty(ID_BANNER_REGISTRO))
             {
-                int ID_BANNER_REGISTROP = Convert.ToInt32(Utils.Decrypt(ID_BANNER_REGISTRO));
-                model = proxy.GetOneBannerRegistro(Convert.ToInt32(ID_BANNER_REGISTROP));
+                //int ID_BANNER_REGISTROP = Convert.ToInt32(Utils.Decrypt(ID_BANNER_REGISTRO));
+                model = proxy.GetOneBannerRegistro(Convert.ToInt32(ID_BANNER_REGISTRO));
             }
             model.ListIdiomas = proxy.GetAllIdiomas();
             return View(model);

@@ -43,8 +43,8 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new Usuarios();
             if (!String.IsNullOrEmpty(ID_USUARIOS))
             {
-                int ID_USUARIOSP = Convert.ToInt32(Utils.Decrypt(ID_USUARIOS));
-                model = proxy.GetOneUsuario(Convert.ToInt32(ID_USUARIOSP));
+                //int ID_USUARIOSP = Convert.ToInt32(Utils.Decrypt(ID_USUARIOS));
+                model = proxy.GetOneUsuario(Convert.ToInt32(ID_USUARIOS));
                 model.CONFIRCLAVE = model.CLAVE;
             }
             return View(model);

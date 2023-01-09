@@ -184,8 +184,8 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new Licenciatarios();
             if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
             {
-                int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
-                model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+                //int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
+                model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS));
 
                 model.EXIST_ARCHIVO = true;
                 string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoLogo"];
@@ -269,9 +269,9 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new Licenciatarios();
             if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
             {
-                int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
-                model.ListLicenciatarioIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
-                model.ID_LICENCIATARIOS = ID_LICENCIATARIOSP;
+                //int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
+                model.ListLicenciatarioIdioma = proxy.GetLicenciatarioIdiomaByIdLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS));
+                model.ID_LICENCIATARIOS = Convert.ToInt32(ID_LICENCIATARIOS);
             }
             model.ListIdiomas = proxy.GetAllIdiomas();
 

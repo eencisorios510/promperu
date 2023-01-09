@@ -1,4 +1,4 @@
-﻿using ASPENCRYPTLib;
+﻿
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -44,48 +44,48 @@ namespace PromPeru.Entities
             public string ID_ELIM { get; set; }
         }
 
-        public static string Encrypt(object message)
-        {
-            try
-            {
-                var msg = Convert.ToString(message);
-                ICryptoManager objCM = new CryptoManager();
-                ICryptoContext objContext = objCM.OpenContext("", true, Missing.Value);
-                ICryptoKey objKey = objContext.GenerateKeyFromPassword("promperu");
-                ICryptoBlob objBlob = objKey.EncryptText(msg);
-                return objBlob.Hex;
-            }
-            catch (Exception ex)
-            { throw ex; }
-        }
+        //public static string Encrypt(object message)
+        //{
+        //    try
+        //    {
+        //        var msg = Convert.ToString(message);
+        //        ICryptoManager objCM = new CryptoManager();
+        //        ICryptoContext objContext = objCM.OpenContext("", true, Missing.Value);
+        //        ICryptoKey objKey = objContext.GenerateKeyFromPassword("promperu");
+        //        ICryptoBlob objBlob = objKey.EncryptText(msg);
+        //        return objBlob.Hex;
+        //    }
+        //    catch (Exception ex)
+        //    { throw ex; }
+        //}
 
-        public static string Decrypt(string message)
-        {
-            try
-            {
-                if (message == "undefined")
-                {
-                    return null;
-                }
-                if (!string.IsNullOrEmpty(message))
-                {
-                    ICryptoManager objCM = new CryptoManager();
-                    ICryptoContext objContext = objCM.OpenContext("", true, Missing.Value);
-                    ICryptoKey objKey = objContext.GenerateKeyFromPassword("promperu");
-                    ICryptoBlob objBlob = objCM.CreateBlob();
-                    objBlob.Hex = message;
-                    var a = objKey.DecryptText(objBlob);
-                    return a;
-                }
-                else
-                {
-                    return message;
-                }
+        //public static string Decrypt(string message)
+        //{
+        //    try
+        //    {
+        //        if (message == "undefined")
+        //        {
+        //            return null;
+        //        }
+        //        if (!string.IsNullOrEmpty(message))
+        //        {
+        //            ICryptoManager objCM = new CryptoManager();
+        //            ICryptoContext objContext = objCM.OpenContext("", true, Missing.Value);
+        //            ICryptoKey objKey = objContext.GenerateKeyFromPassword("promperu");
+        //            ICryptoBlob objBlob = objCM.CreateBlob();
+        //            objBlob.Hex = message;
+        //            var a = objKey.DecryptText(objBlob);
+        //            return a;
+        //        }
+        //        else
+        //        {
+        //            return message;
+        //        }
 
-            }
-            catch (Exception ex)
-            { throw ex; }
-        }
+        //    }
+        //    catch (Exception ex)
+        //    { throw ex; }
+        //}
         public static string ObtieneEdad(string fecha)
         {
             if (!string.IsNullOrEmpty(fecha))

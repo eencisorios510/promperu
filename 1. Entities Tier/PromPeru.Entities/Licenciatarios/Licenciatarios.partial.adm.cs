@@ -24,10 +24,10 @@ namespace PromPeru.Entities
         public string COL6 { get; set; }
         public int COL7 { get; set; }
         public int COL8 { get; set; }
-        public string ID_LICENCIATARIOS_E
-        {
-            get { return Utils.Encrypt(ID_LICENCIATARIOS); }
-        }
+        //public string ID_LICENCIATARIOS_E
+        //{
+        //    get { return Utils.Encrypt(ID_LICENCIATARIOS); }
+        //}
 
         public string USUARIO { get; set; }
         public string DESC_GIRO { get; set; }
