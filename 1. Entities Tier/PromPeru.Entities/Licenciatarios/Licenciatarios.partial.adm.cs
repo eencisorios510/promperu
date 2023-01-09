@@ -67,6 +67,7 @@ namespace PromPeru.Entities
             }
         }
         public string ARCHIVO_LOGO { get; set; }
+        public bool EXIST_ARCHIVO { get; set; }
         public string Titulo { get; set; }
 
         public int RANGO_FECHA_INVALIDO { get; set; }

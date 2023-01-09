@@ -21,7 +21,7 @@
                         <span>@Administrativo.Licenciatarios.CrearEditar.Lbl_CrearLicenciatarios </span>
                     </div>
                     <div data-bind="if: (ID_LICENCIATARIOS() != 0)">
-                        <span>@Administrativo.Licenciatarios.CrearEditar.Lbl_EditarLicenciatarios </span><span data-bind="text:ID_LICENCIATARIOS"></span>
+                        <span>@Administrativo.Licenciatarios.CrearEditar.Lbl_EditarLicenciatarios </span>
                     </div>
                 </li>
             </ul>
@@ -302,7 +302,7 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <div class="col-md-2">
-                                                <label>@Administrativo.Licenciatarios.CrearEditar.Lbl_Email </label>
+                                                <label>* @Administrativo.Licenciatarios.CrearEditar.Lbl_Email </label>
                                             </div>
                                             <div class="col-md-10">
                                                 <input name="EMAIL" class="form-control" id="txtEMAIL" data-bind="value:EMAIL" />
@@ -391,10 +391,12 @@
                                     </div>
                                     <input type="hidden" name="ARCHIVO" id="hdArchivo" />
                                 </div>
-                                <div class="col-md-6" data-bind="if: (ID_LICENCIATARIOS() != 0)">
+                                <div class="col-md-6" data-bind="if: (ID_LICENCIATARIOS() != 0 && EXIST_ARCHIVO)">
+
                                     <a data-bind="attr:{href: '@Url.Action("DownLoadFile_Logo","Home", new { Area = "Administrativo" })?doc=' + ARCHIVO_LOGO()}">
                                         <i class="fa fa-download"></i>
                                     </a>
+
                                 </div>
                             </div>
 
@@ -439,7 +441,8 @@
 
 <script>
     Dropzone.autoDiscover = false;
-        function Licenciatario(item) {
+    function Licenciatario(item) {
+        debugger;
             var self = this;
             self.ID_LICENCIATARIOS = item.ID_LICENCIATARIOS ? ko.observable(item.ID_LICENCIATARIOS) : ko.observable(0);
             self.NOMBRE_LICENCIATARIO = item.NOMBRE_LICENCIATARIO ? ko.observable(item.NOMBRE_LICENCIATARIO) : ko.observable();
@@ -450,12 +453,14 @@
             self.ID_TIPOUSOS = item.ID_TIPOUSOS ? ko.observable(item.ID_TIPOUSOS) : ko.observable();
             self.APLICAR_EN = item.APLICAR_EN ? ko.observable(item.APLICAR_EN) : ko.observable();
             self.ID_AMBITOS = item.ID_AMBITOS ? ko.observable(item.ID_AMBITOS) : ko.observable();
+        
             self.VIGENCIA = item.VIGENCIA ? ko.observable(item.VIGENCIA) : ko.observable();
+            self.EXIST_ARCHIVO = item.EXIST_ARCHIVO ? ko.observable(item.EXIST_ARCHIVO) : ko.observable();
+
             self.LICENCIA = item.LICENCIA ? ko.observable(item.LICENCIA) : ko.observable();
             self.ANIO = item.ANIO ? ko.observable(item.ANIO) : ko.observable();
             self.NRO_COMITE = item.NRO_COMITE ? ko.observable(item.NRO_COMITE) : ko.observable();
             self.ID_CADUCADAS = item.ID_CADUCADAS ? ko.observable(item.ID_CADUCADAS) : ko.observable();
-
             self.RENOVACION = item.RENOVACION ? ko.observable(item.RENOVACION) : ko.observable();
             self.ID_PAISES = item.ID_PAISES ? ko.observable(item.ID_PAISES) : ko.observable();
             self.ID_DEPARTAMENTOS = item.ID_DEPARTAMENTOS ? ko.observable(item.ID_DEPARTAMENTOS) : ko.observable();
@@ -472,7 +477,7 @@
             self.RS_INSTAGRAM = item.RS_INSTAGRAM ? ko.observable(item.RS_INSTAGRAM) : ko.observable();
             self.RS_YOUTUBE = item.RS_YOUTUBE ? ko.observable(item.RS_YOUTUBE) : ko.observable();
             self.RS_LINKEDIN = item.RS_LINKEDIN ? ko.observable(item.RS_LINKEDIN) : ko.observable();
-            self.VIGENCIA_EDIT = item.VIGENCIA_EDIT ? ko.observable(item.VIGENCIA_G) : ko.observable();
+           self.VIGENCIA_EDIT = ko.observable(item.VIGENCIA_G)
             self.ARCHIVO_LOGO = item.ARCHIVO_LOGO ? ko.observable(item.ARCHIVO_LOGO) : ko.observable();
 
 

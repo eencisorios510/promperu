@@ -10,6 +10,8 @@ using System.IO;
 using System.Web;
 using System.Web.Mvc;
 using OfficeOpenXml;
+using static System.Net.WebRequestMethods;
+using Antlr.Runtime.Misc;
 
 namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
@@ -47,7 +49,11 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
             Session["GRID_LICEN"] = listLicenciatariosAllds;
 
-            return Json(new { data = proxy.GetListLicenciatarios_Adm(ref model), model.COUNT }, JsonRequestBehavior.AllowGet);
+
+            var result = proxy.GetListLicenciatarios_Adm(ref model);
+
+
+            return Json(new { data = result, model.COUNT }, JsonRequestBehavior.AllowGet);
         }
 
 
@@ -180,6 +186,23 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             {
                 int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
                 model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOSP));
+
+                model.EXIST_ARCHIVO = true;
+                string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoLogo"];
+                if (model.ARCHIVO_LOGO != null)
+                {
+                    var sFileLocation = Path.Combine(directorio_virtual, model.ARCHIVO_LOGO);
+
+                    if (!System.IO.File.Exists(sFileLocation))
+                    {
+                        model.EXIST_ARCHIVO = false;
+                    }
+                }
+                else
+                {
+                    model.EXIST_ARCHIVO = false;
+                }
+
             }
             model.ListDepartamentos = proxy.GetAllDepartamentos();
             model.ListProvincias = proxy.GetAllProvincias();
