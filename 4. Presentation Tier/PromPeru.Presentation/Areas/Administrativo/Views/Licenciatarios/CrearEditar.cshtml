@@ -391,11 +391,19 @@
                                     </div>
                                     <input type="hidden" name="ARCHIVO" id="hdArchivo" />
                                 </div>
-                                <div class="col-md-6" data-bind="if: (ID_LICENCIATARIOS() != 0 && EXIST_ARCHIVO)">
 
+                                <div class="col-md-6" data-bind="if: (ID_LICENCIATARIOS() != 0)">
+                                    <!-- ko if: EXIST_ARCHIVO() -->
                                     <a data-bind="attr:{href: '@Url.Action("DownLoadFile_Logo","Home", new { Area = "Administrativo" })?doc=' + ARCHIVO_LOGO()}">
                                         <i class="fa fa-download"></i>
                                     </a>
+                                    <!-- /ko -->
+                                    <!-- ko if: !EXIST_ARCHIVO() -->
+                                    <a>
+                                        No hay archivo cargado
+                                    </a>
+                                    <!-- /ko -->
+
 
                                 </div>
                             </div>
