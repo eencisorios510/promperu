@@ -65,7 +65,7 @@
                                 </div>
                                 <div class="col-md-5">
                                     <div class="col-md-3">
-                                        <label>Campo Busqueda </label>
+                                        <label>Campo Búsqueda </label>
                                     </div>
                                     <div class="col-md-9">
                                         <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_CampoBusqueda" data-bind="value: col4" />
@@ -80,7 +80,7 @@
                             <div class="row">
                                 <div class="col-md-5">
                                     <div class="col-md-3">
-                                        <label>Boton Busqueda </label>
+                                        <label>Boton Búsqueda </label>
                                     </div>
                                     <div class="col-md-9">
                                         <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_BotonBusqueda" data-bind="value: col5" />
@@ -88,7 +88,7 @@
                                 </div>
                                 <div class="col-md-5">
                                     <div class="col-md-3">
-                                        <label>Resultado Busqueda </label>
+                                        <label>Resultado Búsqueda </label>
                                     </div>
                                     <div class="col-md-9">
                                         <input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_ResultadoBusqueda" data-bind="value: col6" />
@@ -128,15 +128,15 @@
                                     <i data-bind="css:sort()=='3'?classOrder:''"></i>
                                 </th>
                                 <th data-bind="click:function(){order('4')}" class="text-center">
-                                    @Administrativo.Traduccion.Index.Tblh_CampoBusqueda
+                                    Campo Búsqueda
                                     <i data-bind="css:sort()=='4'?classOrder:''"></i>
                                 </th>
                                 <th data-bind="click:function(){order('5')}" class="text-center">
-                                    @Administrativo.Traduccion.Index.Tblh_BotonBusqueda
+                                    Boton Búsqueda
                                     <i data-bind="css:sort()=='5'?classOrder:''"></i>
                                 </th>
                                 <th data-bind="click:function(){order('6')}" class="text-center">
-                                    @Administrativo.Traduccion.Index.Tblh_ResultadoBusqueda
+                                    Resultado Búsqueda
                                     <i data-bind="css:sort()=='6'?classOrder:''"></i>
                                 </th>
                                 <th class="text-center"> @Administrativo.Traduccion.Index.Tblh_Editar</th>
@@ -164,18 +164,6 @@
                                 </td>
                             </tr>
                         </tbody>
-                        @*<tfoot>
-                    <tr>
-                        <th><select class="form-control" data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS', value:col1,  valueUpdate:'afterkeydown',valueAllowUnset: true"></select> </th>
-                        <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Titulo" data-bind="value: col2, valueUpdate:'afterkeydown'" /></th>
-                        <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_Subtitulo" data-bind="value: col3, valueUpdate:'afterkeydown'" /></th>
-                        <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_CampoBusqueda" data-bind="value: col4, valueUpdate:'afterkeydown'" /></th>
-                        <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_BotonBusqueda" data-bind="value: col5, valueUpdate:'afterkeydown'" /></th>
-                        <th><input class="form-control input-sm" type="text" placeholder="@Administrativo.Traduccion.Index.Tblh_ResultadoBusqueda" data-bind="value: col6, valueUpdate:'afterkeydown'" /></th>
-                        <th>&nbsp;</th>
-                        <th>&nbsp;</th>
-                    </tr>
-                </tfoot>*@
                     </table>
                 </div>
                 <div class="row" data-bind="if:count()>0">

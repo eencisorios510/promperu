@@ -45,8 +45,15 @@
                                             <label>* @Administrativo.Traduccion.CrearEditar.Lbl_Idioma </label>
                                         </div>
                                         <div class="col-md-6">
+                                            <input type="hidden" id="hdID_TRADUCCION" data-bind="value:ID_TRADUCCION" />
+                                            <!-- ko if:ID_TRADUCCION() == 0 -->
                                             <select class="form-control" name="ID_IDIOMAS" id="cmbIdioma" data-bind="options:listIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
                                             </select>
+                                            <!-- /ko -->
+                                            <!-- ko if:ID_TRADUCCION() != 0 -->
+                                            <select class="form-control" disabled name="ID_IDIOMAS" id="cmbIdioma" data-bind="options:listIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
+                                            </select>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
@@ -58,7 +65,7 @@
                                             <label>* @Administrativo.Traduccion.CrearEditar.Lbl_Titulo </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <textarea name="TITULO" id="TITULO" data-bind="value:TITULO" class="form-control" rows="3"></textarea>
+                                            <textarea name="TITULO" id="TITULO" data-bind="value:TITULO" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -70,7 +77,7 @@
                                             <label>* @Administrativo.Traduccion.CrearEditar.Lbl_SubTitulo </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <textarea name="SUBTITULO" id="SUBTITULO" data-bind="value:SUBTITULO" class="form-control" rows="3"></textarea>
+                                            <textarea name="SUBTITULO" id="SUBTITULO" data-bind="value:SUBTITULO" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -82,7 +89,7 @@
                                             <label>* @Administrativo.Traduccion.CrearEditar.Lbl_CampoBusqueda </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <input name="CAMPO_BUSQUEDA" class="form-control" id="txtCAMPO_BUSQUEDA" data-bind="value:CAMPO_BUSQUEDA" />
+                                            <input name="CAMPO_BUSQUEDA" class="form-control" id="txtCAMPO_BUSQUEDA" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:CAMPO_BUSQUEDA" />
                                         </div>
                                     </div>
                                 </div>
@@ -94,7 +101,7 @@
                                             <label>* @Administrativo.Traduccion.CrearEditar.Lbl_BotonBusqueda </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <input name="BOTON_BUSQUEDA" class="form-control" id="txtBOTON_BUSQUEDA" data-bind="value:BOTON_BUSQUEDA" />
+                                            <input name="BOTON_BUSQUEDA" class="form-control" id="txtBOTON_BUSQUEDA" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:BOTON_BUSQUEDA" />
                                         </div>
                                     </div>
                                 </div>
@@ -106,7 +113,7 @@
                                             <label>* @Administrativo.Traduccion.CrearEditar.Lbl_ResultadoBusqueda </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <textarea name="RESULTADO_BUSQUEDA" id="RESULTADO_BUSQUEDA" data-bind="value:RESULTADO_BUSQUEDA" class="form-control" rows="3"></textarea>
+                                            <textarea name="RESULTADO_BUSQUEDA" id="RESULTADO_BUSQUEDA" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:RESULTADO_BUSQUEDA" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -118,7 +125,7 @@
                                             <label> @Administrativo.Traduccion.CrearEditar.Lbl_NohayResultado </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <textarea name="NOHAY_RESULTADOS" id="TXTNOHAY_RESULTADOS" data-bind="value:NOHAY_RESULTADOS" class="form-control" rows="3"></textarea>
+                                            <textarea name="NOHAY_RESULTADOS" id="TXTNOHAY_RESULTADOS" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:NOHAY_RESULTADOS" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
                                 </div>
@@ -130,14 +137,11 @@
                                             <label> @Administrativo.Traduccion.CrearEditar.Lbl_TituloSugerencias </label>
                                         </div>
                                         <div class="col-md-6">
-                                            <textarea name="TITULO_SUGERENCIAS" id="TITULO_SUGERENCIAS" data-bind="value:TITULO_SUGERENCIAS" class="form-control" rows="3"></textarea>
+                                            <textarea name="TITULO_SUGERENCIAS" id="TITULO_SUGERENCIAS" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value:TITULO_SUGERENCIAS" class="form-control" rows="3"></textarea>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
-
-
                             <br />
                             <br />
                             <div class="form-group">
@@ -257,16 +261,23 @@
             rules: {
                 "ID_IDIOMAS": {
                     required: true,
-                    remote: {
-                            url: '@Url.Action("ValidarIdIdioma", "Traduccion", new { Area = "Administrativo" })',
-                            type: "POST",
-                            data: {
-                                ID_IDIOMAS: function () {
-                                    return $("#cmbIdioma").val();
-                                }
-                            }
+                    remote: function () {
+
+                        if ($("#hdID_TRADUCCION").val() > 0) { 
+                            return false;
                         }
-                    
+
+                                    return {
+                                            url: '@Url.Action("ValidarIdIdioma", "Traduccion", new { Area = "Administrativo" })',
+                                            type: "POST",
+                                            data: {
+                                                ID_IDIOMAS: function () {
+                                                    return $("#cmbIdioma").val();
+                                                }
+                                            }
+                                    } 
+                                }
+
                 },
                 "TITULO": {
                     required: true
@@ -287,7 +298,7 @@
             messages: {
                 "ID_IDIOMAS": {
                     required: "@Administrativo.Traduccion.CrearEditar.Val_IdiomaRequerido",
-                    remote: "Traduccion con este idioma ya existe"
+                    remote: "Traducción con este idioma ya existe"
                 },
                 "TITULO": {
                     required: "@Administrativo.Traduccion.CrearEditar.Val_TituloRequerido",
@@ -296,13 +307,13 @@
                     required: "@Administrativo.Traduccion.CrearEditar.Val_SubtituloRequerido"
                 },
                 "CAMPO_BUSQUEDA": {
-                    required: "@Administrativo.Traduccion.CrearEditar.Val_CampoBusquedaRequerido",
+                    required: "El campo búsqueda es requerido",
                 },
                 "BOTON_BUSQUEDA": {
-                    required: "@Administrativo.Traduccion.CrearEditar.Val_BotonBusquedaRequerido"
+                    required: "Boton búsqueda es requerido"
                 },
                 "RESULTADO_BUSQUEDA": {
-                    required: "@Administrativo.Traduccion.CrearEditar.Val_ResultBusquedaRequerido",
+                    required: "Resultado búsqueda  es requerido",
                 }
             }
         });
