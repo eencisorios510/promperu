@@ -48,24 +48,25 @@ namespace PromPeru.Presentation
             return RedirectToAction("Login", "Login", new { area = "" });
         }
 
-        [HttpGet]
-        public ActionResult GenerateCaptcha()
-        {
-            var captcha = Utils.GenerateCaptcha();
-            Session["CAPTCHA"] = captcha.Key;
-            return Json(captcha.Value, JsonRequestBehavior.AllowGet);
-        }
+        //[HttpGet]
+        //public ActionResult GenerateCaptcha()
+        //{
+        //    var captcha = Utils.GenerateCaptcha();
+        //    Session["CAPTCHA"] = captcha.Key;
+        //    return Json(captcha.Value, JsonRequestBehavior.AllowGet);
+        //}
 
         public ActionResult newCuenta() { return View(); }
 
-        [HttpGet]
-        public JsonResult LoginValidarIntentos(string EMAIL)
-        {
-            Usuarios usuario = proxy.ValidarIntentosUsuario(EMAIL);
-            var INTENTOS = usuario.INTENTOS;
+        //[HttpGet]
+        //[ValidateAntiForgeryToken]
+        //public JsonResult LoginValidarIntentos(string EMAIL)
+        //{
+        //    Usuarios usuario = proxy.ValidarIntentosUsuario(EMAIL);
+        //    var INTENTOS = usuario.INTENTOS;
 
-            return Json(new { INTENTOS = INTENTOS }, JsonRequestBehavior.AllowGet);
-        }
+        //    return Json(new { INTENTOS = INTENTOS }, JsonRequestBehavior.AllowGet);
+        //}
 
         [HttpGet]
         public ActionResult Login(string URL)
@@ -80,33 +81,18 @@ namespace PromPeru.Presentation
             return View("login", model);
         }
 
-        [HttpPost, ValidateInput(false)]
-        public JsonResult LoginUser(Usuarios model)
+        [HttpPost]
+        //[ValidateAntiForgeryToken]
+        public JsonResult LoginUser(string EMAIL, string CLAVE)
         {
-            if (model.INTENTOS >= 3)
-            {
-                if (model.CAPTCHA == Session["CAPTCHA"].ToString())
-                {
-                    return ValidateLogin(model);
-                }
-                else
-                {
-                    Response response = new Response();
-                    response.status = false;
-                    response.titleMessage = "Advertencia";
-                    response.message = "CAPTCHA no coincide, ingrese nuevamente.";
-                    return Json(response, JsonRequestBehavior.AllowGet);
-                }
-            }
-            else
-                return ValidateLogin(model);
+                return ValidateLogin(EMAIL, CLAVE);
         }
 
-        public JsonResult ValidateLogin(Usuarios model)
+        public JsonResult ValidateLogin(string EMAIL, string CLAVE)
         {
             Response response = new Response();
 
-            Usuarios usuario = proxy.ValidarLogin(model.EMAIL, model.CLAVE);
+            Usuarios usuario = proxy.ValidarLogin(EMAIL, CLAVE);
             if (usuario != null)
             {
                 if (usuario.ACTIVO == "SI")

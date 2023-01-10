@@ -7,6 +7,7 @@
 <div class="row">
     <div class="col-md-12">
         <form class="m-t form-valide-form" data-bind="with:form">
+            @Html.AntiForgeryToken()
             <div data-bind="if: $root.showMensaje()">
                 <div data-bind="attr: { class: 'callout callout-' + $root.classMensaje() }">
                     <h4 data-bind="text: $root.titleMensaje"></h4>
@@ -17,6 +18,7 @@
                 <div class="form-group">
                     <h2 class="text-center"><strong style="color:black">@General.Login.Lbl_IniciarSesion</strong></h2>
                 </div>
+
                 <div class="form-group">
                     <div class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
@@ -34,30 +36,30 @@
                         </span>
                     </div>
                 </div>
-                <!--ko if: $root.showChaptcha() -->
-                <div class="row">
-                    <div class="col-md-10">
-                        <img style="padding-left:80px" data-bind="attr:{src:'data:jpeg;'+'base64,'+$root.base64Captcha()}" />
-                    </div>
-                    <div class="col-md-2 text-justify">
-                        <button type="button" class="btn btn-info block full-width m-b" data-bind="click:$root.generateCaptcha">
-                            <i class="glyphicon glyphicon-refresh"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="input-group">
-                        <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input type="text" class="form-control" data-bind="value:CAPTCHA" name="CAPTCHA" id="txtCaptcha" maxlength="6" placeholder="Captcha">
-                    </div>
-                </div>
-                <!--/ko-->
+
+                <!--<div class="row">
+            <div class="col-md-10">
+                <img style="padding-left:80px" data-bind="attr:{src:'data:jpeg;'+'base64,'+$root.base64Captcha()}" />
+            </div>
+            <div class="col-md-2 text-justify">
+                <button type="button" class="btn btn-info block full-width m-b" data-bind="click:$root.generateCaptcha">
+                    <i class="glyphicon glyphicon-refresh"></i>
+                </button>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="input-group">
+                <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
+                <input type="text" class="form-control" data-bind="value:CAPTCHA" name="CAPTCHA" id="txtCaptcha" maxlength="6" placeholder="Captcha">
+            </div>
+        </div>-->
+
                 <button type="button" id="btnLogin" style="background-color: red !important; border-radius: 23px;" class="btn btn-warning block full-width m-b" data-bind="click:$root.checkForm,ladda:$root.isLoading">
                     @General.Login.Btn_Ingreso
                 </button>
                 @*<div class="form-group">
-                        <a data-bind="click:$root.recoverPassword"><small>@General.Login.Lnk_OlvidoContraseña</small></a>
-                    </div>*@
+                <a data-bind="click:$root.recoverPassword"><small>@General.Login.Lnk_OlvidoContraseña</small></a>
+            </div>*@
                 <button type="button" style="border-color: red !important; color: red !important; background-color: white !important; border-radius: 23px; " class="btn rounded-pill btn-sm btn-light block full-width m-b" data-bind="click:$root.newCuenta,ladda:$root.isLoading">@General.Login.Lnk_CrearCuenta</button>
             </fieldset>
         </form>
@@ -83,17 +85,18 @@
             self.classMensaje = model.classMensaje ? ko.observable(model.classMensaje) : ko.observable();
             self.showMensaje = model.showmensaje ? ko.observable(model.showmensaje) : ko.observable(false);
             self.mensaje = model.mensaje ? ko.observable(model.mensaje) : ko.observable();
-            self.showChaptcha = ko.observable(false);
+            //self.showChaptcha = ko.observable(false);
             self.base64Captcha = ko.observable();
             self.expiredCaptcha = ko.observable(false);
             self.isLoading = ko.observable(false);
             self.isSuccess = ko.observable(false);
-
+            var token = $('input[name="__RequestVerificationToken"]').val();
             self.form = {
+                __RequestVerificationToken: ko.observable(token),
                 EMAIL: ko.observable(),
                 CLAVE: ko.observable(),
                 INTENTOS: ko.observable(0),
-                CAPTCHA: ko.observable()
+                CAPTCHA: ko.observable(),
             }
 
             self.validateForm = function () {
@@ -125,26 +128,26 @@
             }
 
             self.obtenerIntentos = function () {
-                $.getJSON("@Url.Action("LoginValidarIntentos", "Login")",
-                    { EMAIL: self.form.EMAIL() },
+                @*$.getJSON("@Url.Action("LoginValidarIntentos", "Login")",
+                    { __RequestVerificationToken: token,EMAIL: self.form.EMAIL() },
                     function (response) {
                         self.form.INTENTOS(response.INTENTOS);
                         if (self.form.INTENTOS() == 3) {
-                            self.showChaptcha(true);
+                            //self.showChaptcha(true);
                             self.generateCaptcha();
                         }
                         if (self.form.INTENTOS() > 3) {
                             if (!self.base64Captcha()) {
-                                self.showChaptcha(true);
+                                //self.showChaptcha(true);
                                 self.generateCaptcha();
                             }
-                        }
+                        }*@
                         self.validateForm();
-                    }
-                );
+                //    }
+                //);
             }
 
-            self.generateCaptcha = function () {
+            @*self.generateCaptcha = function () {
                 self.form.CAPTCHA('');
                 $('.form-valide-form').validate().element('#txtCaptcha');
                 $.getJSON('@Url.Action("GenerateCaptcha", "Login")', function (response) {
@@ -155,34 +158,47 @@
                 timeout = setTimeout(function () {
                     self.expiredCaptcha(true);
                 }, 20000);
-            }
+            }*@
 
             self.sendForm = function () {
                 self.titleMensaje('');
                 self.classMensaje('info');
                 self.showMensaje(false);
+                var sss = ko.toJSON(self.form);
+                debugger;
                 $.ajax({
-                    contentType: 'application/json',
+                    contentType: "application/json",
                     type: 'POST',
+                    
+                    //headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
                     url: '@Url.Action("LoginUser", "Login")',
+                    //headers: { "__RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+                    //data: {
+                    //    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
+                    //    EMAIL: 'eencisorios510@gmail.com',//self.form.EMAIL(),
+                    //    CLAVE: '45694949'//self.form.CLAVE(),
+                    //},
                     data: ko.toJSON(self.form),
-                    beforeSend: () => { self.isLoading(true); self.showChaptcha(false); },
+                    beforeSend: () => {
+                        self.isLoading(true);
+                        //self.showChaptcha(false);
+                    },
                     success: function (response) {
                         switch (response.status) {
                             case true:
-                                self.showChaptcha(false);
+                                //self.showChaptcha(false);
                                 window.location.href = response.href;
                                 setTimeout(function () {
                                     self.isLoading(false);
                                 }, 5000);
                                 break;
                             case false:
-                                if (self.form.INTENTOS() > 3) {
-                                    self.form.CAPTCHA('');
-                                    self.base64Captcha('');
-                                    self.showChaptcha(true);
-                                    self.generateCaptcha();
-                                }
+                                //if (self.form.INTENTOS() > 3) {
+                                //    self.form.CAPTCHA('');
+                                //    self.base64Captcha('');
+                                    //self.showChaptcha(true);
+                                    //self.generateCaptcha();
+                                //}
 
                                 self.isLoading(false);
                                 self.showMensaje(true);
