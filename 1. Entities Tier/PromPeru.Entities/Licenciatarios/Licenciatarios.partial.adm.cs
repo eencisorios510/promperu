@@ -28,7 +28,8 @@ namespace PromPeru.Entities
         //{
         //    get { return Utils.Encrypt(ID_LICENCIATARIOS); }
         //}
-
+        public int LIC_CADUCADAS { get; set; }
+        public int LIC_VIGENTES { get; set; }
         public string USUARIO { get; set; }
         public string DESC_GIRO { get; set; }
         public string DESC_TIPOUSO { get; set; }

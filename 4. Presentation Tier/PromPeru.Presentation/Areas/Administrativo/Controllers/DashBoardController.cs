@@ -45,15 +45,15 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
         public ActionResult _DashBoard()
         {
-            return PartialView();
+            return PartialView(proxy.GetDashBoard());
         }
         public ActionResult _TopNavbar()
         {
             var model = new Usuarios();
             return PartialView(model);
         }
+      
 
-       
         public ActionResult _Menu()
         {
 

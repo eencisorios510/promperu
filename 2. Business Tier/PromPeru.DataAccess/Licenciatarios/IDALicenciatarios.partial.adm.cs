@@ -16,6 +16,7 @@ namespace PromPeru.DataAccess
         ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm( Licenciatarios item);
         DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request);
         bool SaveLicenciatarioCargaArchivo(ref Licenciatarios item);
+        Licenciatarios GetDashBoard();
         #endregion
 
         #region [ Metodos ]

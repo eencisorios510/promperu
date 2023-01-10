@@ -16,6 +16,7 @@ namespace PromPeru.BusinessLogic
         ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm( Licenciatarios item);
         DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request);
         bool SaveLicenciatarioCargaArchivo(ref Licenciatarios item);
+        Licenciatarios GetDashBoard();
         ObservableCollection<Licenciatarios> GetAllLicenciatarios_Carga(byte[] archivo, string USUARIO, ref int Invalidos);
         bool SaveLicenciatarioCargaArchivoAll(ref ObservableCollection<Licenciatarios> licenciatarios, ref Licenciatarios resumen);
         #endregion

@@ -50,6 +50,15 @@ namespace PromPeru.BusinessLogic
             catch (Exception ex)
             { throw ex; }
         }
+        public Licenciatarios GetDashBoard()
+        {
+            try
+            {
+                return this.Repository.GetDashBoard();
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         public bool SaveLicenciatarioCargaArchivoAll(ref ObservableCollection<Licenciatarios> licenciatarios, ref Licenciatarios resumen)
         {
             try

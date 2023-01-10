@@ -1,14 +1,74 @@
-﻿
+﻿@model PromPeru.Entities.Licenciatarios
 @{
     ViewBag.Title = "DashBoard";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<div class="content">
+<div class="row wrapper border-bottom white-bg page-heading">
     <div class="row">
-        <div class="col-md-12">
-            <label>Bienvenido..</label>
+        <div class="col-md-6">
+            <div class="panel panel-success">
+                <div class="panel-heading">
+                    <h3>Licenciatarios</h3>
+                </div>
+                <div class="panel-body">
+                    <div id="container_1"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+
         </div>
     </div>
-    <br />
-    <br />
 </div>
+@section Scripts {
+    @Scripts.Render("~/plugins/highcharts")
+
+<script>
+        Highcharts.setOptions({ colors: ['#00897b', '#c62828', '#D8D8D8', '#DDDF00', '#9B9512', '#A9F5E1', '#287670', '#214F9A', '#107829'] });
+
+        Highcharts.chart('container_1', {
+            chart: {
+                renderTo: "Licenciatarios",
+                type: 'pie',
+                size: 80
+            },
+            exporting: {
+                enabled: false
+            },
+            title: {
+                text: "Licenciatarios"
+            },
+            plotOptions: {
+                pie: {
+                    allowPointSelect: true,
+                    cursor: 'pointer',
+                    dataLabels: {
+                        enabled: false,
+                    },
+                    showInLegend: true
+                }
+            },
+            legend: {
+                layout: 'vertical',
+                align: 'left',
+                verticalAlign: 'top',
+                floating: true,
+                x: 1,
+                y: 45
+            },
+            series: [{
+                name: "Cantidad",
+                colorByPoint: true,
+                data: [{
+                    name: "Vigentes",
+                    y: @Html.Raw(Model.LIC_VIGENTES),
+                }, {
+                    name: "Caducadas",
+                    y: @Html.Raw(Model.LIC_CADUCADAS),
+                }]
+            }]
+        });
+
+
+</script>
+}

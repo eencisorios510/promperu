@@ -73,6 +73,15 @@ namespace PromPeru
             catch (Exception ex)
             { throw ex; }
         }
+        public Licenciatarios GetDashBoard()
+        {
+            try
+            {
+                return this.BL_Licenciatarios.GetDashBoard();
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]

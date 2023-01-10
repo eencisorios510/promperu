@@ -229,6 +229,28 @@ namespace PromPeru.DataAccess
 
 
         }
+
+        public Licenciatarios GetDashBoard()
+        {
+            try
+            {
+                Licenciatarios item = new Licenciatarios();
+                Instance.DAAsignarProcedure("PROMPERU_DASHBOARD");
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                    }
+                    else
+                    { return null; }
+                }
+                return item;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         #endregion
 
         #region [ Metodos ]
