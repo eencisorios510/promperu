@@ -4941,12 +4941,12 @@ table.table-mail tr td {
     }
 
 .panel-success {
-    border-color: #1c84c6;
+    border-color: #da291c;
 }
 
     .panel-success > .panel-heading {
-        background-color: #1c84c6;
-        border-color: #1c84c6;
+        background-color: #da291c;
+        border-color: #da291c;
         color: #ffffff;
     }
 
@@ -11116,7 +11116,7 @@ body.md-skin {
 }
 
 table.dataTable thead tr {
-    background-color: #247bbe;
+    background-color: #da291c;
     color: white;
 }
 
