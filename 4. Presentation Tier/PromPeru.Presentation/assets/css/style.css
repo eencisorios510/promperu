@@ -1,6 +1,7 @@
 @import "heading.css";
 @import "fonts.css";
 @import "menu.css";
+@import url('fonts.css');
 
 * {
     -webkit-font-smoothing: antialiased;

@@ -1668,6 +1668,13 @@
     <Content Include="Areas\Administrativo\Views\Inportacion\Index.cshtml" />
     <Content Include="images\ArchivosPromPeru\Importacion\Licenciatariosv1.xlsx" />
     <Content Include="Areas\Administrativo\Views\Licenciatarios\TipoDescripcion.cshtml" />
+    <Content Include="fonts\.DS_Store" />
+    <Content Include="fonts\ClanOT-Black.woff" />
+    <Content Include="fonts\ClanOT-Black.woff2" />
+    <Content Include="fonts\ClanOT-Bold.woff" />
+    <Content Include="fonts\ClanOT-Bold.woff2" />
+    <Content Include="fonts\ClanOT-Book.woff" />
+    <Content Include="fonts\ClanOT-Book.woff2" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />
