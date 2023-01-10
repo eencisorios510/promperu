@@ -57,9 +57,9 @@
                 <button type="button" id="btnLogin" style="background-color: red !important; border-radius: 23px;" class="btn btn-warning block full-width m-b" data-bind="click:$root.checkForm,ladda:$root.isLoading">
                     @General.Login.Btn_Ingreso
                 </button>
-                @*<div class="form-group">
+                <div class="form-group">
                 <a data-bind="click:$root.recoverPassword"><small>@General.Login.Lnk_OlvidoContraseña</small></a>
-            </div>*@
+            </div>
                 <button type="button" style="border-color: red !important; color: red !important; background-color: white !important; border-radius: 23px; " class="btn rounded-pill btn-sm btn-light block full-width m-b" data-bind="click:$root.newCuenta,ladda:$root.isLoading">@General.Login.Lnk_CrearCuenta</button>
             </fieldset>
         </form>
@@ -75,7 +75,7 @@
     @Scripts.Render("~/plugins/sweetAlert")
     @Scripts.Render("~/plugins/ladda")
 
-    <script>
+<script>
 
         var timeout;
 
@@ -115,6 +115,10 @@
                         self.showMensaje(false);
                     }, 5000);
                 }
+            }
+
+            self.recoverPassword = function () {
+                window.location.href = '@Url.Action("RecoverPassword", "Login")'
             }
 
             self.checkForm = function () {
@@ -169,7 +173,7 @@
                 $.ajax({
                     contentType: "application/json",
                     type: 'POST',
-                    
+
                     //headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
                     url: '@Url.Action("LoginUser", "Login")',
                     //headers: { "__RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
@@ -314,6 +318,6 @@
         $('#verPassword').on('mouseup mouseleave', function () {
             $('#txtPassword').attr("type", "password");
         });
-    </script>
+</script>
 }
 

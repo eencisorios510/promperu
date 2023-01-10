@@ -238,7 +238,7 @@ namespace PromPeru.Presentation
         public string HTML_DESPEDIDA { get; set; }
         public string HTML_TABLA_TITULO { get; set; }
         public string HTML_PIEPAGINA { get; set; }
-        public string HTML_URL_WEBCONTROL { get; set; }
+        public string HTML_URL_PROMPERU { get; set; }
         public string HTML_ATENTAMENTE { get; set; }
         public string HTML_MENSAJEDISPUTA { get; set; }
         public string HTML_PRINT_TICKET { get; set; }

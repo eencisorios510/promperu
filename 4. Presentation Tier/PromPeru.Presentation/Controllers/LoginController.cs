@@ -156,7 +156,64 @@ namespace PromPeru.Presentation
             bool result = proxy.SaveUsuario(ref model);
             return Json(result, JsonRequestBehavior.AllowGet);
         }
+        public ActionResult RecoverPassword()
+        {
+            return View();
+        }
 
+        [HttpPost]
+        public JsonResult GetOnePorEmail(string EMAIL)
+        {
+            bool isValid = proxy.GetOnePorEmail(EMAIL) == null ? true : false;
+
+            return Json(isValid, JsonRequestBehavior.AllowGet);
+        }
+
+        [HttpPost]
+        [Obsolete]
+        public JsonResult RecoverPassword(string EMAIL)
+        {
+            bool success = false;
+            var IP = Request.UserHostAddress;
+            string NEWPASSWORD = Utils.GenerarClave();
+            string correo = "";
+
+            Usuarios usua = proxy.GetOnePorEmail(EMAIL);
+            EmailPassword(usua.NOMBRES, usua.APELLIDOS, NEWPASSWORD, usua.EMAIL, IP);
+            success = proxy.UpdateClaveUsuario(EMAIL, NEWPASSWORD);
+            correo = EMAIL;
+
+            
+            return Json(new { success = success, correo = correo }, JsonRequestBehavior.AllowGet);
+        }
+
+        public void EmailPassword(string NOMBRES, string APELLIDOS, string NEWPASSWORD, string EMAIL, string IP)
+        {
+            string TIEMPO_FULL = DateTime.Now.ToString("HH:mm:ss");
+            string FECHA_FULL = DateTime.Now.ToString("dd-MM-yyyy");
+            string LONG_OWNER = "PromPeru";
+            var mail_params = new HtmlCuerpoCorreoArgs();
+
+            mail_params.HTML_RECEPTOR = "Estimado(a) Usuario :" + NOMBRES + " " + APELLIDOS;
+            mail_params.HTML_CUERPO = "Adjuntamos Nueva clave de acceso para acceder a web PromPeru";
+            mail_params.HTML_TABLA_TITULO = String.Empty;
+            mail_params.HTML_DESPEDIDA = "Atentamente,<br><b>Sistema Web " + LONG_OWNER + "</b><br><br>" + TIEMPO_FULL + " | " + FECHA_FULL + "<br><br>";
+            mail_params.HTML_PIEPAGINA = "PromPeru";
+
+            mail_params.HTML_TABLA_PARAMETROS = new List<KeyValuePair<string, string>>();
+            if (!string.IsNullOrEmpty(EMAIL)) { 
+                mail_params.HTML_TABLA_PARAMETROS.Add(new KeyValuePair<string, string>("Email :", EMAIL));
+            }
+            mail_params.HTML_TABLA_PARAMETROS.Add(new KeyValuePair<string, string>("Nueva Clave :", NEWPASSWORD));
+            mail_params.HTML_TABLA_PARAMETROS.Add(new KeyValuePair<string, string>("IP :", IP));
+            string htmlString = RazorViewToString.RenderRazorViewToString(this, "~/Views/Shared/TemplateEmail.cshtml", mail_params);
+
+            //if (!Request.IsLocal)
+            //{
+                Correo mail = new Correo(ConfigurationManager.AppSettings["CorreoEnvio"].ToString(), EMAIL, "Cambio de Clave", htmlString, null);
+                new SendEmail().EnviarEmail(mail);
+           // }
+        }
         #endregion
 
     }

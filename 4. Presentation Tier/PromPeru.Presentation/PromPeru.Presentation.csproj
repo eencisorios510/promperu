@@ -232,6 +232,7 @@
     <Compile Include="helpers\AuthorizeUserFilterAttribute.cs" />
     <Compile Include="helpers\MemoryPostedFile .cs" />
     <Compile Include="helpers\OfficeOpenXML.cs" />
+    <Compile Include="helpers\SendEmail.cs" />
     <Compile Include="helpers\SessionFilterAttribute.cs" />
     <Compile Include="helpers\ErrorFilterAttribute.cs" />
     <Compile Include="helpers\Helpers.cs" />
@@ -2136,6 +2137,8 @@
     <Content Include="Views\Shared\_LayoutLanding.cshtml" />
     <Content Include="Views\Login\newCuenta.cshtml" />
     <Content Include="Scripts\jquery\jquery-2.1.0.min.map" />
+    <Content Include="Views\Login\RecoverPassword.cshtml" />
+    <Content Include="Views\Shared\TemplateEmail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

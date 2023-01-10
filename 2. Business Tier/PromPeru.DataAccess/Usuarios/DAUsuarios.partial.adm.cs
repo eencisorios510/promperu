@@ -84,10 +84,27 @@ namespace PromPeru.DataAccess
             catch (Exception ex)
             { throw ex; }
         }
+
+        public bool UpdateClaveUsuario(string EMAIL, string NEWPASSWORD)
+        {
+            try
+            {
+                Instance.DAAsignarProcedure("PROMPERU_UPDATE_USUARIO_CAMBIOCLAVE");
+                Instance.DAAgregarParametro("@EMAIL", EMAIL, SqlDbType.NVarChar, 50, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@NEWPASSWORD", NEWPASSWORD, SqlDbType.NVarChar, 20, ParameterDirection.Input, true);
+                if (Instance.DAExecuteNonQuery() > 0)
+                { return true; }
+                else
+                { return false; }
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+
         #endregion
 
         #region [ Metodos ]
 
         #endregion
     }
-}
+        }

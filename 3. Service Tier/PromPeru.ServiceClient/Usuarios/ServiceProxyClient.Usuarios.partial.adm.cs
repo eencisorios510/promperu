@@ -41,6 +41,16 @@ namespace PromPeru
             catch (Exception ex)
             { throw ex; }
         }
+
+        public bool UpdateClaveUsuario(string EMAIL, string NEWPASSWORD)
+        {
+            try
+            {
+                return this.BL_Usuarios.UpdateClaveUsuario(EMAIL, NEWPASSWORD);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         public ObservableCollection<Usuarios> GetListUsuarios_Adm(ref Usuarios item)
         {
             try

@@ -98,10 +98,9 @@ namespace General {
         
         /// <summary>
         ///   Busca una cadena traducida similar a Esta acción Ingresará a una sesión en la cual podrá agregar nuevos trabajadores 
-        ///a la nómina de su empresa, para posteriormente ser aprobados por un agente 
-        ///de Anglo American Chile, y así autorizar su ingreso a faena.
+        ///a la nómina de su empresa, para posteriormente ser aprobados por un agente, y así autorizar su ingreso a faena.
         ///Si no conoce las normas, requisitos y procedimientos de los tipos de Pases 
-        ///para ingresar a Faena CONSULTE .
+        ///para ingresar .
         /// </summary>
         public static string Lbl_InicioSession_Detalle_Ctta {
             get {

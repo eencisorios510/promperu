@@ -14,6 +14,7 @@ namespace PromPeru.BusinessLogic
         Usuarios ValidarLogin(String EMAIL, String CLAVE);
         Usuarios ValidarIntentosUsuario(string EMAIL);
         Usuarios GetOnePorEmail(string EMAIL);
+        bool UpdateClaveUsuario(string EMAIL, string NEWPASSWORD);
         ObservableCollection<Usuarios> GetListUsuarios_Adm(ref Usuarios item);
         #endregion
 

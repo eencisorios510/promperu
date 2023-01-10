@@ -121,7 +121,7 @@
     <value>Login for External Services Companies</value>
   </data>
   <data name="Lbl_InicioSession_Detalle_Ctta" xml:space="preserve">
-    <value>This action will enter a session in which you can add new workers to your company's payroll, to be later approved by an agent of Anglo American Chile, and thus authorize its entry to work.If you do not know the rules, requirements and procedures of the types of Passes to enter Faena CONSULT</value>
+    <value>This action will enter a session in which you can add new workers to your company's payroll, to be later approved by an agent , and thus authorize its entry to work.If you do not know the rules, requirements and procedures of the types of Passes to enter Faena CONSULT</value>
   </data>
   <data name="Lnk_Consulte_TiposPase" xml:space="preserve">
     <value>HERE</value>
