@@ -227,7 +227,7 @@
             self.CODIGO_POSTAL1 = item.CODIGO_POSTAL1 ? ko.observable(item.CODIGO_POSTAL1) : ko.observable();
             self.NRO_TELEFONO1 = item.NRO_TELEFONO1 ? ko.observable(item.NRO_TELEFONO1) : ko.observable();
             self.DESCRIPCION = item.DESCRIPCION ? ko.observable(item.DESCRIPCION) : ko.observable();
-             
+
             self.PAGINA_WEB = item.PAGINA_WEB ? ko.observable(item.PAGINA_WEB) : ko.observable();
             self.RS_FACEBOOK = item.RS_FACEBOOK ? ko.observable(item.RS_FACEBOOK) : ko.observable();
             self.RS_TWITTER = item.RS_TWITTER ? ko.observable(item.RS_TWITTER) : ko.observable();
@@ -247,6 +247,11 @@
 
        var vm = new ViewModelLicenciatario(@Html.HtmlConvertToJson(Model));
 
+         vm.detalleLicenciatario = function (item) {
+                debugger;
+                var url = '@Url.Action("Detalle", "Landing", new { Area = "Landing" })?ID_LICENCIATARIOS=' + ko.toJS(item.ID_LICENCIATARIOS);
+                window.location = url;
+         };
 
          vm.TITULO_SUGERENCIAS = ko.observable();
 
