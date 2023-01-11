@@ -105,11 +105,11 @@ namespace PromPeru.DataAccess
 					}
 					if (item.Instance == InstanceEntity.New || item.Instance == InstanceEntity.Modify)
 					{
-						Instance.DAAgregarParametro("@EMAIL", item.EMAIL, SqlDbType.NVarChar, 100, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@CLAVE", item.CLAVE, SqlDbType.NVarChar, 100, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@TIPO", item.TIPO, SqlDbType.NVarChar, 16, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@NOMBRES", item.NOMBRES, SqlDbType.NVarChar, 100, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@APELLIDOS", item.APELLIDOS, SqlDbType.NVarChar, 100, ParameterDirection.Input);
+						Instance.DAAgregarParametro("@EMAIL", item.EMAIL, SqlDbType.NVarChar, 100, ParameterDirection.Input, true);
+						Instance.DAAgregarParametro("@CLAVE", item.CLAVE, SqlDbType.NVarChar, 100, ParameterDirection.Input, true);
+						Instance.DAAgregarParametro("@TIPO", item.TIPO, SqlDbType.NVarChar, 16, ParameterDirection.Input, true);
+						Instance.DAAgregarParametro("@NOMBRES", item.NOMBRES, SqlDbType.NVarChar, 100, ParameterDirection.Input, true);
+						Instance.DAAgregarParametro("@APELLIDOS", item.APELLIDOS, SqlDbType.NVarChar, 100, ParameterDirection.Input, true);
 						Instance.DAAgregarParametro("@ACTIVO", item.ACTIVO, SqlDbType.NVarChar, 4, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@FECHAVENCE", item.FECHAVENCE, SqlDbType.NVarChar, 16, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@USUARIO", item.USUARIO, SqlDbType.NVarChar, 40, ParameterDirection.Input);
