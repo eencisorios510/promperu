@@ -105,7 +105,7 @@ namespace PromPeru.DataAccess
 					{
 						Instance.DAAgregarParametro("@ID_LICENCIATARIOS", item.ID_LICENCIATARIOS, SqlDbType.Int, 4, ParameterDirection.Input);
 						Instance.DAAgregarParametro("@ID_IDIOMAS", item.ID_IDIOMAS, SqlDbType.Int, 4, ParameterDirection.Input);
-						Instance.DAAgregarParametro("@DESCRIPCION", item.DESCRIPCION, SqlDbType.NVarChar, 1000, ParameterDirection.Input);
+						Instance.DAAgregarParametro("@DESCRIPCION", item.DESCRIPCION, SqlDbType.NVarChar, 1000, ParameterDirection.Input,true);
 
 					}
 
