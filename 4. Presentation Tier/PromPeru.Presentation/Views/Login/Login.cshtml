@@ -168,21 +168,16 @@
                 self.titleMensaje('');
                 self.classMensaje('info');
                 self.showMensaje(false);
-                var sss = ko.toJSON(self.form);
+                var token = $('input[name="__RequestVerificationToken"]').val();
                 debugger;
                 $.ajax({
-                    contentType: "application/json",
-                    type: 'POST',
-
-                    //headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-                    url: '@Url.Action("LoginUser", "Login")',
-                    //headers: { "__RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-                    //data: {
-                    //    __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
-                    //    EMAIL: 'eencisorios510@gmail.com',//self.form.EMAIL(),
-                    //    CLAVE: '45694949'//self.form.CLAVE(),
-                    //},
-                    data: ko.toJSON(self.form),
+                    type: "POST",
+                    url: "/Login/LoginUser",
+                    data: {
+                        __RequestVerificationToken: token
+                        , EMAIL: self.form.EMAIL()
+                        , CLAVE: self.form.CLAVE()
+                    },
                     beforeSend: () => {
                         self.isLoading(true);
                         //self.showChaptcha(false);

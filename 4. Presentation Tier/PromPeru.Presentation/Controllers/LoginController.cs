@@ -82,7 +82,7 @@ namespace PromPeru.Presentation
         }
 
         [HttpPost]
-        //[ValidateAntiForgeryToken]
+        [ValidateAntiForgeryToken]
         public JsonResult LoginUser(string EMAIL, string CLAVE)
         {
                 return ValidateLogin(EMAIL, CLAVE);
