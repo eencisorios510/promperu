@@ -69,7 +69,12 @@
                                             <label>* @Administrativo.Usuarios.CrearEditar.Lbl_Email </label>
                                         </div>
                                         <div class="col-md-6">
+                                            <!-- ko if:ID_USUARIOS() == 0 -->
                                             <input name="EMAIL" class="form-control" id="txtMail" data-bind="value:EMAIL" />
+                                            <!-- /ko -->
+                                            <!-- ko if:ID_USUARIOS() != 0 -->
+                                            <input name="EMAIL" disabled class="form-control" id="txtMail" data-bind="value:EMAIL" />
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
