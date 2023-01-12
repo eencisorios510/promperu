@@ -35,7 +35,7 @@
                                         <label>Nombre </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Nombre" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col1, valueUpdate:'afterkeydown'" />
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Nombre" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)"  id="txtcol1"/>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -43,11 +43,11 @@
                                         <label>Apellido </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Apellido" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" data-bind="value: col2, valueUpdate:'afterkeydown'" />
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Apellido" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)"  id="txtcol2" />
                                     </div>
                                 </div>
                                 <div class="col-md-2">
-                                    <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="valueUpdate:'click'"><i class="fa fa-search"></i>&nbsp;Buscar</a>
+                                    <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="click:$root.search"><i class="fa fa-search"></i>&nbsp;Buscar</a>
                                 </div>
                             </div>
                         </div>
@@ -58,7 +58,7 @@
                                         <label>Email </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Email" data-bind="value: col3, valueUpdate:'afterkeydown'" />
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.Usuarios.Index.Tblh_Email"  id="txtcol3" />
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -191,6 +191,16 @@
             vm.newUsuario = function () {
                 var url = '@Url.Action("CrearEditar", "Usuarios", new { Area = "Administrativo" })?ID_USUARIOS=' + '';
                 window.location = url;
+            };
+
+            vm.search = function () {
+                var col1 = $("#txtcol1").val();
+                var col2 = $("#txtcol2").val();
+                var col3 = $("#txtcol3").val();
+                vm.col1(col1);
+                vm.col2(col2);
+                vm.col3(col3);
+
             };
 
             vm.editUsuario = function (item) {

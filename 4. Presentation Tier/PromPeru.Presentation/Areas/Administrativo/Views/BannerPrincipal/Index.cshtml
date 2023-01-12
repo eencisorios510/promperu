@@ -35,7 +35,7 @@
                                         <label>Idioma </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <select class="form-control" data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS', value:col1,valueAllowUnset: true"></select>
+                                        <select class="form-control" data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS',valueAllowUnset: true" id="txtcol1"></select>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -43,11 +43,11 @@
                                         <label>Descripción </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="Descripción" data-bind="value: col2" />
+                                        <input class="form-control input-sm" type="text" placeholder="Descripción" id="txtcol2"  />
                                     </div>
                                 </div>
                                 <div class="col-md-2">
-                                    <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="valueUpdate:'click'"><i class="fa fa-search"></i>&nbsp;Buscar</a>
+                                    <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="click:$root.search"><i class="fa fa-search"></i>&nbsp;Buscar</a>
                                 </div>
                             </div>
                         </div>
@@ -58,7 +58,7 @@
                                         <label>Archivo </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.BannerPrincipal.Index.Tblh_Archivo"  data-bind="value: col3" />
+                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.BannerPrincipal.Index.Tblh_Archivo" id="txtcol3" />
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -66,7 +66,7 @@
                                         <label>Habilitado </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <select class="form-control" data-bind="options:$root.listHabilitado, optionsText: 'name', optionsValue: 'id', value:col4,valueAllowUnset: true"></select>
+                                        <select class="form-control" data-bind="options:$root.listHabilitado, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol4"></select>
                                     </div>
                                 </div>
                                 <div class="col-md-2">
@@ -195,6 +195,17 @@
                 { name: "DESHABILITADO", id: "NO" }
             ]);
 
+            vm.search = function () {
+                var col1 = $("#txtcol1").val();
+                var col2 = $("#txtcol2").val();
+                var col3 = $("#txtcol3").val();
+                var col4 = $("#txtcol4").val();
+                vm.col1(col1);
+                vm.col2(col2);
+                vm.col3(col3);
+                vm.col4(col4);
+
+            };
 
             vm.newBannerPrincipal = function () {
                 var url = '@Url.Action("CrearEditar", "BannerPrincipal", new { Area = "Administrativo" })?ID_BANNER_PRINCIPAL=' + '';
