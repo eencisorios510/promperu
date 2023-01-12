@@ -115,7 +115,7 @@ namespace Administrativo.Idiomas {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Descripcion Corta.
+        ///   Busca una cadena traducida similar a Descripción Corta.
         /// </summary>
         public static string Lbl_DescripcionCorta {
             get {
@@ -124,7 +124,7 @@ namespace Administrativo.Idiomas {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Descripcion Larga.
+        ///   Busca una cadena traducida similar a Descripción Larga.
         /// </summary>
         public static string Lbl_DescripcionLarga {
             get {
@@ -358,7 +358,7 @@ namespace Administrativo.Idiomas {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Descripcion Corta es requerido.
+        ///   Busca una cadena traducida similar a Descripción Corta es requerido.
         /// </summary>
         public static string Val_NombreCortoRequerido {
             get {
@@ -367,7 +367,7 @@ namespace Administrativo.Idiomas {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Descripcion  Larga es requerido.
+        ///   Busca una cadena traducida similar a Descripción Larga es requerido.
         /// </summary>
         public static string Val_NombreLargoRequerido {
             get {

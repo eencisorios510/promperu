@@ -142,7 +142,7 @@
     <value>EMPRESA</value>
   </data>
   <data name="Lbl_DescripcionLarga" xml:space="preserve">
-    <value>Descripcion Larga</value>
+    <value>Descripción Larga</value>
   </data>
   <data name="Lbl_ApellidosDenunciante" xml:space="preserve">
     <value>Apellidos Denunciante</value>
@@ -214,12 +214,12 @@
     <value>Rut Infractor</value>
   </data>
   <data name="Lbl_DescripcionCorta" xml:space="preserve">
-    <value>Descripcion Corta</value>
+    <value>Descripción Corta</value>
   </data>
   <data name="Val_NombreCortoRequerido" xml:space="preserve">
-    <value>Descripcion Corta es requerido</value>
+    <value>Descripción Corta es requerido</value>
   </data>
   <data name="Val_NombreLargoRequerido" xml:space="preserve">
-    <value>Descripcion  Larga es requerido</value>
+    <value>Descripción Larga es requerido</value>
   </data>
 </root>
