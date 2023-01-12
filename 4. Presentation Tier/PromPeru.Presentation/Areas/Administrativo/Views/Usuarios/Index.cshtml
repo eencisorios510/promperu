@@ -181,11 +181,6 @@
 
             var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListUsuarios", "Usuarios", new { Area = "Administrativo" })', 0);
 
-            @*self.listActivos = ko.observableArray([
-                { name: "@Administrativo.Usuarios.Index.Opt_Todos", id: "" },
-                { name: "HABILITADO", id: "SI" },
-                { name: "DESHABILITADO", id: "NO" }
-            ]);*@
 
 
             vm.newUsuario = function () {

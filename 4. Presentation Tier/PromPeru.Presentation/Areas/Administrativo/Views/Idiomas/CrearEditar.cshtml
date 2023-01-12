@@ -45,7 +45,13 @@
                                             <label>* Descripción Corta </label>
                                         </div>
                                         <div class="col-md-6">
+                                            <input type="hidden" id="hdID_IDIOMAS" data-bind="value:ID_IDIOMAS" />
+                                            <!-- ko if:ID_IDIOMAS() == 0 -->
                                             <input name="DESCRIPCION_CORTO" maxlength="2" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" class="form-control" id="txtDescripcionCorta" data-bind="value:DESCRIPCION_CORTO" />
+                                            <!-- /ko -->
+                                            <!-- ko if:ID_IDIOMAS() != 0 -->
+                                            <input name="DESCRIPCION_CORTO" disabled maxlength="2" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" class="form-control" id="txtDescripcionCorta" data-bind="value:DESCRIPCION_CORTO" />
+                                            <!-- /ko -->
                                         </div>
                                     </div>
                                 </div>
@@ -176,27 +182,25 @@
             rules: {
                 "DESCRIPCION_CORTO": {
                     required: true,
-                    remote: {
-                            url: '@Url.Action("ValidarDescripcionCorta", "Idiomas", new { Area = "Administrativo" })',
-                            type: "POST",
-                            data: {
-                                DESCRIPCION_CORTO: function () {
-                                    return $("#txtDescripcionCorta").val();
-                                }
-                            }
-                        }
+                    remote: function () {
+
+                                    if ($("#hdID_IDIOMAS").val() > 0) {
+                                        return false;
+                                    }
+
+                                    return {
+                                            url: '@Url.Action("ValidarDescripcionCorta", "Idiomas", new { Area = "Administrativo" })',
+                                            type: "POST",
+                                            data: {
+                                                DESCRIPCION_CORTO: function () {
+                                                    return $("#txtDescripcionCorta").val();
+                                                }
+                                            }
+                                    }
+                     }
                 },
                 "DESCRIPCION_LARGO": {
                     required: true,
-                    remote: {
-                            url: '@Url.Action("GetOneIdiomaPorDescripcionLarga", "Idiomas", new { Area = "Administrativo" })',
-                            type: "POST",
-                            data: {
-                                DESCRIPCION_LARGO: function () {
-                                    return $("#txtDescripcionLarga").val();
-                                }
-                            }
-                        }
                 }
             },
             messages: {
@@ -205,8 +209,7 @@
                     remote: "Idioma con este codigo ya existe"
                 },
                 "DESCRIPCION_LARGO": {
-                    required: "@Administrativo.Idiomas.CrearEditar.Val_NombreLargoRequerido",
-                    remote: "Idioma con esta descripción ya existe"
+                    required: "@Administrativo.Idiomas.CrearEditar.Val_NombreLargoRequerido"
                 }
             }
         });
