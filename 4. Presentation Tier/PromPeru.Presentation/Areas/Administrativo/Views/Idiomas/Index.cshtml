@@ -35,7 +35,7 @@
                                         <label>Descripción Corta</label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="Descripción Corta" data-bind="value: col1" />
+                                        <input class="form-control input-sm" type="text" id="txtcol1" placeholder="Descripción Corta" />
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -43,11 +43,11 @@
                                         <label>Descripción Larga </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="Descripción Larga" data-bind="value: col2" />
+                                        <input class="form-control input-sm" type="text" id="txtcol2" placeholder="Descripción Larga" />
                                     </div>
                                 </div>
                                 <div class="col-md-2">
-                                    <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="valueUpdate:'click'"><i class="fa fa-search"></i>&nbsp;Buscar</a>
+                                    <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="click:$root.search"><i class="fa fa-search"></i>&nbsp;Buscar</a>
                                 </div>
                             </div>
                         </div>
@@ -156,6 +156,14 @@
                 window.location = url;
             };
 
+            vm.search = function () {
+                var col1 = $("#txtcol1").val();
+                var col2 = $("#txtcol2").val();
+                vm.col1(col1);
+                vm.col2(col2);
+             
+            };
+            
             vm.deleteIdioma = function (item) {
                 debugger;
 
