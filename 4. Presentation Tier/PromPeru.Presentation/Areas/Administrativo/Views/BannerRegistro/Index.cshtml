@@ -35,7 +35,7 @@
                                         <label>Idioma </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <select class="form-control" data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS',valueAllowUnset: true" id="txtcol1"></select>
+                                        <select class="form-control"  data-bind="options:$root.listIdiomas, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_IDIOMAS',valueAllowUnset: true" id="txtcol1"></select>
                                     </div>
                                 </div>
                                 <div class="col-md-5">
@@ -43,7 +43,7 @@
                                         <label>Descripción </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.BannerRegistro.Index.Tblh_Descripcion"  id="txtcol2" />
+                                        <input class="form-control input-sm" type="text"  onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.BannerRegistro.Index.Tblh_Descripcion"  id="txtcol2" />
                                     </div>
                                 </div>
                                 <div class="col-md-2">
@@ -58,7 +58,7 @@
                                         <label>Archivo </label>
                                     </div>
                                     <div class="col-md-9">
-                                        <input class="form-control input-sm" type="text" placeholder="@Administrativo.BannerRegistro.Index.Tblh_Archivo"  id="txtcol3" />
+                                        <input class="form-control input-sm"  onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" type="text" placeholder="@Administrativo.BannerRegistro.Index.Tblh_Archivo"  id="txtcol3" />
                                     </div>
                                 </div>
                                 <div class="col-md-5">

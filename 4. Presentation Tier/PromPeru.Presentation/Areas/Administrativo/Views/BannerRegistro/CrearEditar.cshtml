@@ -49,8 +49,6 @@
                                             <label>* @Administrativo.BannerRegistro.CrearEditar.Lbl_Idioma </label>
                                         </div>
                                         <div class="col-md-6">
-                                            @*<select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE'">
-        </select>*@
                                             <input type="hidden" id="hdID_BANNER_REGISTRO" data-bind="value:ID_BANNER_REGISTRO" />
                                             <!-- ko if:ID_BANNER_REGISTRO() == 0 -->
                                             <select class="form-control" name="ID_IDIOMAS" id="cmbID_IDIOMAS" data-bind="options:ListIdiomas, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_IDIOMAS',value:ID_IDIOMAS,valueAllowUnset: true,optionsCaption:'SELECCIONE IDIOMA'">
@@ -67,13 +65,8 @@
                             <div class="form-group">
                                 <label class="col-md-2 col-sm-2">* Descripción </label>
                                 <div class="col-md-10">
-                                    <textarea name="DESCRIPCION" id="DESCRIPCION" maxlength="1000" data-bind="value:DESCRIPCION" class="form-control" rows="9"></textarea>
+                                    <textarea name="DESCRIPCION" id="DESCRIPCION"  maxlength="800" data-bind="value:DESCRIPCION" class="form-control" rows="9"></textarea>
                                 </div>
-                                @*<div>
-            <div class="ibox-content no-padding">
-                <textarea name="DESCRIPCION" class="summernote" maxlength="1000" data-bind="summernote: { height: 720}, value:DESCRIPCION"></textarea>
-            </div>
-        </div>*@
                             </div>
                             <div class="form-group">
                                 <div class="row">
@@ -424,11 +417,11 @@
             },
             messages: {
                 "ID_IDIOMAS": {
-                    required: "@Administrativo.BannerRegistro.CrearEditar.Msg_IdiomaRequerido",
+                    required: "Idioma Requerido",
                     remote: "Banner Registro con este idioma ya existe"
 
                 },
-                "DESCRIPCION": { required: '@Administrativo.BannerRegistro.CrearEditar.Val_Descipcion' },
+                "DESCRIPCION": { required: 'Descripción Requerido' },
                 "HABILITADO": {
                     required: "@Administrativo.BannerRegistro.CrearEditar.Val_HabilitadoRequerido"
                 },

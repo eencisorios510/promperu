@@ -203,6 +203,9 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
                     model.EXIST_ARCHIVO = false;
                 }
 
+            }else
+            {
+                model.VIGENCIA = DateTime.Now.ToString("yyyyMMdd");
             }
             model.ListDepartamentos = proxy.GetAllDepartamentos();
             model.ListProvincias = proxy.GetAllProvincias();
