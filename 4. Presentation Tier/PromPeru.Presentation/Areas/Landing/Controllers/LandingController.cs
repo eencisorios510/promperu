@@ -54,6 +54,14 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
 
                 var listaInteres = proxy.GetListLicenciatarios_TePuedeInteresar_Lnd(new Licenciatarios() { ID_GIROS = model.ID_GIROS});
                 var listaInteres2 = listaInteres.Where(x=>x.ID_LICENCIATARIOS != Convert.ToInt32(ID_LICENCIATARIOS)).ToList();
+
+                foreach (var item in listaInteres2)
+                {
+                    if (item.ARCHIVO_LOGO == null)
+                        item.ARCHIVO_LOGO = "DefaulEnterprise.jpeg";
+                }
+
+
                 model.ListLicenciatariosTePuedeInteresar = listaInteres2;
                 var idIdioma = Session["IDIOMA"];//ESPANOL IDIOMA POR DEFECTO
                 if (idIdioma == null)
