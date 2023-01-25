@@ -14,15 +14,17 @@
 
     <div onclick="history.back()"
          class="d-inline-flex align-items-center text-decoration-none text-dark small mb-4 cursor-pointer">
-        <div class="iconoCirculo">
+        <a href="@Url.Action("Inicio", "Landing", new { Area = "Landing" })" style="color:white" class="iconoCirculo">
             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="24" height="24" viewBox="0 0 24 24">
                 <path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z" />
             </svg>
-        </div>
-
-        <div class="ms-2">
+        </a>
+        <a class="ms-2" style="color:black;text-decoration:none" href="@Url.Action("Inicio", "Landing", new { Area = "Landing" })">
             Volver atrás
-        </div>
+        </a>
+        @*<div class="ms-2">
+            Volver atrás
+        </div>*@
     </div>
 
     <h1 class="font-h3 font-lg-h1 mb-3 fw-bold bg-danger text-white rounded px-4 py-3 py-lg-2" data-bind="text:NOMBRE_LICENCIATARIO"></h1>
