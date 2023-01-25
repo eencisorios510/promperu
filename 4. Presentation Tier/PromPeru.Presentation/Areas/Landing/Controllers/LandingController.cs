@@ -132,6 +132,13 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             return Json(true, JsonRequestBehavior.AllowGet);
         }
 
+        public JsonResult GetGiros()
+        {
+            var result = proxy.GetAllGiros();
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
         #endregion
 
     }

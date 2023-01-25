@@ -25,7 +25,7 @@ namespace PromPeru.DataAccess
                 Instance.DAAgregarParametro("@COLUMN", item.COLUMN, SqlDbType.NVarChar, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@DIRECTION", item.DIRECTION, SqlDbType.NVarChar, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@NOMBRE_LICENCIATARIO", item.COL1, SqlDbType.NVarChar, 200, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@GIRO", item.COL2, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_GIROS", item.COL2, SqlDbType.Int, 4, ParameterDirection.Input);
                
 
                 using (IDataReader reader = Instance.DAExecuteReader())

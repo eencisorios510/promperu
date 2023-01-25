@@ -62,7 +62,7 @@ namespace PromPeru.DataAccess
                 Instance.DAAgregarParametro("@DIRECTION", item.DIRECTION, SqlDbType.NVarChar, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@NRO_LICENCIA", item.COL1, SqlDbType.NVarChar, 20, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@NOMBRE_LICENCIATARIO", item.COL2, SqlDbType.NVarChar, 200, ParameterDirection.Input);
-                Instance.DAAgregarParametro("@GIRO", item.COL3, SqlDbType.NVarChar, 20, ParameterDirection.Input);
+                Instance.DAAgregarParametro("@ID_GIROS", item.COL3, SqlDbType.Int, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@ID_TIPOUSOS", item.COL4, SqlDbType.Int, 4, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@VIGENCIA", item.COL5_BD, SqlDbType.NVarChar, 8, ParameterDirection.Input);
                 Instance.DAAgregarParametro("@PAIS", item.COL6, SqlDbType.NVarChar, 20, ParameterDirection.Input);

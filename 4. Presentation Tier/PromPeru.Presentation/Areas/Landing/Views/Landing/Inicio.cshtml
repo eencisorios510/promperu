@@ -27,7 +27,8 @@
                 </div>
 
                 <div class="mb-3 mb-lg-0 me-lg-3">
-                    <input type="text" size="35" class="form-control" placeholder="Giro" id="txtcol2" />
+                    @*<input type="text" size="35" class="form-control" placeholder="Giro" id="txtcol2" />*@
+                    <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol2"></select>
                 </div>
                 <div class="mb-3 mb-lg-0 me-lg-3">
                     <button type="button" class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search"  style="background-color: #da291c !important; border-color: #da291c !important; ">
@@ -148,7 +149,7 @@
     @Scripts.Render("~/plugins/lazyloading")
 
 
-    <script>
+<script>
 
         function Licenciatario(item) {
             self = this;
@@ -167,6 +168,14 @@
          vm.TITULO = ko.observable();
          vm.SUBTITULO = ko.observable();
          vm.CAMPO_BUSQUEDA = ko.observable();
+
+         vm.listGiros = ko.observableArray();
+            $.getJSON('@Url.Action("GetGiros", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listGiros.push(data[i])
+                }
+            });
 
          vm.search = function () {
              var col1 = $("#txtcol1").val();
@@ -201,6 +210,6 @@
     });
 
 
-    </script>
+</script>
 
 }
