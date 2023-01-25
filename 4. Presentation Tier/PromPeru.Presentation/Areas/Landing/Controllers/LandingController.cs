@@ -41,8 +41,8 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             var result = proxy.GetOnePorIdioma(Convert.ToInt32(idIdioma));
             return Json((result), JsonRequestBehavior.AllowGet);
         }
-        public ActionResult Detalle(string ID_LICENCIATARIOS)
-        {
+        public ActionResult Detalle(string ID_LICENCIATARIOS,string SECTION)
+                {
             var model = new Licenciatarios();
             if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
             {

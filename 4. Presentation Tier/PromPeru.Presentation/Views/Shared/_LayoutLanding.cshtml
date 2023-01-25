@@ -68,7 +68,10 @@
 
         @Html.Action("_HeaderLanding", "Landing")
         <main>
-            @RenderBody()
+            <section id="detalle">
+                @RenderBody()
+            </section>
+      
         </main>
         @Html.Action("_FooterLanding", "Landing")
 
