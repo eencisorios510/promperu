@@ -56,24 +56,6 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             return Json(new { data = result, model.COUNT }, JsonRequestBehavior.AllowGet);
         }
 
-
-        //[HttpGet]
-        //public FileResult ExportarGridLicenciatarios()
-        //{
-        //    try
-        //    {
-        //        var ds = Session["GRID_LICEN"] as DataSet;
-        //        var excelApp = OfficeOpenXML.GetInstance();
-        //        var file = excelApp.GetExcelStream(ds, false);
-        //        return File(file, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "LicenciatariosData.xlsx");
-        //    }
-        //    catch (Exception)
-        //    {
-
-        //        throw;
-        //    }
-        //}
-
         [HttpGet]
         public FileResult ExportarGridLicenciatarios()
         {

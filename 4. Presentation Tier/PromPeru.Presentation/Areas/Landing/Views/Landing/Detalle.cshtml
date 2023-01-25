@@ -22,9 +22,6 @@
         <a class="ms-2" style="color:black;text-decoration:none" href="@Url.Action("Inicio", "Landing", new { Area = "Landing" })">
             Volver atrás
         </a>
-        @*<div class="ms-2">
-            Volver atrás
-        </div>*@
     </div>
 
     <h1 class="font-h3 font-lg-h1 mb-3 fw-bold bg-danger text-white rounded px-4 py-3 py-lg-2" data-bind="text:NOMBRE_LICENCIATARIO"></h1>
@@ -75,8 +72,7 @@
 
             <div class="col-md-4 text-center">
                 <div class="border rounded overflow-hidden d-inline-block">
-                    <img src="../assets/images/alpaga.jpg" srcset="../assets/images/alpaga@2x.jpg 2x" class="img-fluid"
-                         alt="" />
+                    <img data-bind="attr:{src: ARCHIVO_LOGO}" class="w-100 d-block" alt="" />
                 </div>
             </div>
         </div>
@@ -239,6 +235,9 @@
             self.CODIGO_POSTAL1 = item.CODIGO_POSTAL1 ? ko.observable(item.CODIGO_POSTAL1) : ko.observable();
             self.NRO_TELEFONO1 = item.NRO_TELEFONO1 ? ko.observable(item.NRO_TELEFONO1) : ko.observable();
             self.DESCRIPCION = item.DESCRIPCION ? ko.observable(item.DESCRIPCION) : ko.observable();
+            self.ARCHIVO_LOGO = item.ARCHIVO_LOGO ? ko.observable(item.ARCHIVO_LOGO) : ko.observable();
+
+
 
             self.PAGINA_WEB = item.PAGINA_WEB ? ko.observable(item.PAGINA_WEB) : ko.observable();
             self.RS_FACEBOOK = item.RS_FACEBOOK ? ko.observable(item.RS_FACEBOOK) : ko.observable();

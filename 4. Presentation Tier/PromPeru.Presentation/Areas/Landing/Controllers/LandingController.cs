@@ -46,8 +46,12 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             var model = new Licenciatarios();
             if (!String.IsNullOrEmpty(ID_LICENCIATARIOS))
             {
-                //int ID_LICENCIATARIOSP = Convert.ToInt32(Utils.Decrypt(ID_LICENCIATARIOS));
                 model = proxy.GetOneLicenciatario(Convert.ToInt32(ID_LICENCIATARIOS));
+
+                if (model.ARCHIVO_LOGO == null)
+                    model.ARCHIVO_LOGO = "DefaulEnterprise.jpeg";
+                model.ARCHIVO_LOGO = "/images/ArchivosPromPeru/Logo/" + model.ARCHIVO_LOGO;
+
                 var listaInteres = proxy.GetListLicenciatarios_TePuedeInteresar_Lnd(new Licenciatarios() { ID_GIROS = model.ID_GIROS});
                 var listaInteres2 = listaInteres.Where(x=>x.ID_LICENCIATARIOS != Convert.ToInt32(ID_LICENCIATARIOS)).ToList();
                 model.ListLicenciatariosTePuedeInteresar = listaInteres2;
@@ -110,7 +114,6 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
                     item.ARCHIVO_LOGO = "DefaulEnterprise.jpeg";
                 item.ARCHIVO_LOGO = "/images/ArchivosPromPeru/Logo/"+ item.ARCHIVO_LOGO;
             }
-            //DefaulEnterprise.jpeg
             return Json(new { data = result, model.COUNT }, JsonRequestBehavior.AllowGet);
         }
 

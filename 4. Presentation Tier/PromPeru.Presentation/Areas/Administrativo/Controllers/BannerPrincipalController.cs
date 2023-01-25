@@ -49,7 +49,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new BannerPrincipal();
             if (!String.IsNullOrEmpty(ID_BANNER_PRINCIPAL))
             {
-                //int ID_BANNER_PRINCIPALP = Convert.ToInt32(Utils.Decrypt(ID_BANNER_PRINCIPAL));
+
                 model = proxy.GetOneBannerPrincipal(Convert.ToInt32(ID_BANNER_PRINCIPAL));
             }
             model.ListIdiomas = proxy.GetAllIdiomas();

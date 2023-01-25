@@ -43,7 +43,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new Traduccion();
             if (!String.IsNullOrEmpty(ID_TRADUCCION))
             {
-                //int ID_TRADUCCIONP = Convert.ToInt32(Utils.Decrypt(ID_TRADUCCION));
+
                 model = proxy.GetOneTraduccion(Convert.ToInt32(ID_TRADUCCION));
             }
 

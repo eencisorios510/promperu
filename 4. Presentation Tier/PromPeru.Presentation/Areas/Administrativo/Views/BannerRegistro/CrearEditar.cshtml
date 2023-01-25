@@ -267,9 +267,6 @@
             }
         };
 
-       @*var vm = new ViewModelBannerRegistro(@Html.HtmlConvertToJson(Model));
-
-        ko.applyBindings(vm, $('#bannerRegistros')[0]);*@
 
     $(document).ready(function () {
         var vm = new ViewModelBannerRegistro(@Html.HtmlConvertToJson(Model));
@@ -371,19 +368,6 @@
 
         $("#form-valide-bannerRegistros").validate({
             rules: {
-                @*"ID_IDIOMAS": {
-                    required: true,
-                    remote: {
-                            url: '@Url.Action("GetOneBannerRegistroPorIdioma", "BannerRegistro", new { Area = "Administrativo" })',
-                            type: "POST",
-                            data: {
-                                ID_IDIOMAS: function () {
-                                    return $("#cmbID_IDIOMAS").val();
-                                }
-                            }
-                        }
-
-                },*@
                 "ID_IDIOMAS": {
                     required: true,
                     remote: function () {

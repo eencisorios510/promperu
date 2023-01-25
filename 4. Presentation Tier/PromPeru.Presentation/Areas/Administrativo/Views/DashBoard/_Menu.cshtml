@@ -10,28 +10,6 @@
         {
             <li>
                 <a class="submenu" href="@Url.Content(menu.LINK)" title="Widgets" data-id="@menu.CODMENU"><i class="@menu.ICONO"></i><span>@menu.DESCMENU</span></a>
-                @*<ul class="nav nav-second-level collapse filter-@menu.CODMENU">
-                    @if (menu.CODMENU > 1)
-                    {
-                        <li>
-                            <div class="form-group">
-                                <div class="input-group">
-                                    <span class="input-group-addon">
-                                        <i class="icon fa fa-search"></i>
-                                    </span>
-                                    <input type="text" class="form-control filter-li-@menu.CODMENU" onkeyup="FiltrarItems(@menu.CODMENU,0)" placeholder="Buscar">
-                                </div>
-                            </div>
-                        </li>
-                    }
-                    @foreach (var subMenu in Model.submenu.Where(var => var.CODMENU == menu.CODMENU).ToList())
-                    {
-                      
-                            <li><a href="@Url.Content(subMenu.LINK)" title="@subMenu.DESCRIPCION"><i class="@subMenu.ICONO"></i>@Html.Raw(subMenu.DESCRIPCION)</a></li>
-
-
-                    }
-                </ul>*@
             </li>
         }
     }
