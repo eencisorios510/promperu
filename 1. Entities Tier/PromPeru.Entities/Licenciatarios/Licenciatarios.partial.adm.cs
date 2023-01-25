@@ -18,7 +18,7 @@ namespace PromPeru.Entities
         public int COUNT { get; set; }
         public string COL1 { get; set; }
         public string COL2 { get; set; }
-        public string COL3 { get; set; }
+        public int COL3 { get; set; }
         public int COL4 { get; set; }
         public string COL5 { get; set; }
         public string COL6 { get; set; }

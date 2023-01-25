@@ -61,7 +61,7 @@
                                             <label>Giro </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Giro" id="txtcol3" />
+                                            <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol3"></select>
                                         </div>
                                     </div>
                                     <div class="col-md-5">
@@ -256,6 +256,13 @@
 
             var vm = new myApp.LazyLoadingViewModel('@Url.Action("GetListLicenciatarios", "Licenciatarios", new { Area = "Administrativo" })', 0);
 
+            vm.listGiros = ko.observableArray();
+            $.getJSON('@Url.Action("GetGiros", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listGiros.push(data[i])
+                }
+            });
 
             vm.listTipoUsos = ko.observableArray([
                 { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },

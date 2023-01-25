@@ -271,6 +271,13 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
             var model = new { result, modelTipoDescripcion };
             return Json(model, JsonRequestBehavior.AllowGet);
         }
+
+        public JsonResult GetGiros()
+        {
+            var result = proxy.GetAllGiros();
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }
