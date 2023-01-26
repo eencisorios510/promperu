@@ -22,6 +22,16 @@ namespace PromPeru.BusinessLogic
             catch (Exception ex)
             { throw ex; }
         }
+
+        public Licenciatarios GetDashBoard_With_Filters(Licenciatarios item)
+        {
+            try
+            {
+                return this.Repository.GetDashBoard_With_Filters(item);
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
         public ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm(Licenciatarios item)
         {
             try

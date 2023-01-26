@@ -16,6 +16,7 @@ namespace PromPeru
 
         #region [ Consultas ]
         ObservableCollection<Licenciatarios> GetListLicenciatarios_Adm(ref Licenciatarios item);
+        Licenciatarios GetDashBoard_With_Filters(Licenciatarios item);
         ObservableCollection<Licenciatarios> GetListLicenciatariosAll_Adm(Licenciatarios item);
         DataSet GetListLicenciatariosAll_Adm_ds(Licenciatarios request);
         Licenciatarios GetDashBoard();

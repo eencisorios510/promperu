@@ -1,4 +1,5 @@
-﻿using PromPeru.Entities;
+﻿using DocumentFormat.OpenXml.EMMA;
+using PromPeru.Entities;
 using PromPeru.Presentation.helpers;
 using System.Collections.ObjectModel;
 using System.Web.Mvc;
@@ -45,14 +46,46 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
         public ActionResult _DashBoard()
         {
-            return PartialView(proxy.GetDashBoard());
+            var result = new Licenciatarios();
+            result.COL1 = null;
+            result.COL2 = null;
+            result.COL3 = null;
+            result.COL4 = 0;
+            result.COL5 = null;
+            result.COL6 = null;
+            result.COL7 = null;
+            result.COL8 = 0;
+            result.COL9 = 0;
+            result.COL10 = 0;
+            result.COL11 = null;
+            result.COL12 = null;
+            result.COL13 = null;
+            result.COL14 = null;
+            result.COL15 = null;
+            result.COL16 = "";
+            result.COL17 = null;
+            result.COL18 = null;
+            result.COL19 = null;
+            result.COL20 = 0;
+            result.COL21 = 0;
+            result.COL22 = null;
+
+            var data = proxy.GetDashBoard_With_Filters(result);
+            return PartialView(data);
         }
         public ActionResult _TopNavbar()
         {
             var model = new Usuarios();
             return PartialView(model);
         }
-      
+
+        public JsonResult GetListLicenciatarios_Dashboard(Licenciatarios model)
+        {
+            var result = proxy.GetDashBoard_With_Filters(model);
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
 
         public ActionResult _Menu()
         {

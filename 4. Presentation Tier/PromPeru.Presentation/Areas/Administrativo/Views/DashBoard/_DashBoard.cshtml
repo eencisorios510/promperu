@@ -1,74 +1,552 @@
 ﻿@model PromPeru.Entities.Licenciatarios
 @{
-    ViewBag.Title = "DashBoard";
+    ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<div class="row wrapper border-bottom white-bg page-heading">
-    <div class="row">
-        <div class="col-md-6">
-            <div class="panel panel-success">
-                <div class="panel-heading">
-                    <h3>Licenciatarios</h3>
+
+<div id="dashboard" class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-12">
+        <div class="ibox float-e-margins">
+            <div class="ibox-content">
+                <br />
+                <div class="row">
+                    <br />
+                    <div class="row">
+                        <fieldset>
+                            <legend>Filtros</legend>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*Nº DE LICENCIA*@
+                                        <div class="col-md-3">
+                                            <label>Nro Licencia </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" id="txtcol1" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*N° DOC*@
+                                        <div class="col-md-3">
+                                            <label>Nro Documento </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" placeholder="Nro Documento" id="txtcol2" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*LICENCIATARIO*@
+                                        <div class="col-md-3">
+                                            <label>Licenciatario </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario" id="txtcol3" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*GIRO*@
+                                        <div class="col-md-3">
+                                            <label>Giro </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol4"></select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*@*@
+                                        <div class="col-md-3">
+                                            <label>Email </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Email" id="txtcol5" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*WEB*@
+                                        <div class="col-md-3">
+                                            <label>Web </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Web" id="txtcol6" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*DOMICILIO*@
+                                        <div class="col-md-3">
+                                            <label>Domicilio </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Domicilio" id="txtcol7" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*PROVINCIA*@
+                                        <div class="col-md-3">
+                                            <label>Provincia </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_PROVINCIAS" id="txtcol8" data-bind="options:$root.listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*DEPARTAMENTO*@
+                                        <div class="col-md-3">
+                                            <label>Departamento </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_DEPARTAMENTOS" id="txtcol9" data-bind="options:$root.listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*PAIS*@
+                                        <div class="col-md-3">
+                                            <label>Pais </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_PAISES" id="txtcol10" data-bind="options:$root.listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*NUMTEL*@
+                                        <div class="col-md-3">
+                                            <label>Telefono </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Telefono" id="txtcol11" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*MARCA SOLICITADA*@
+                                        <div class="col-md-3">
+                                            <label>Marca Solicitada </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Marca Solicitada" id="txtcol12" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*TIPO DE USO*@
+                                        <div class="col-md-3">
+                                            <label>Tipo Uso </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol13"></select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*APLICA EN*@
+                                        <div class="col-md-3">
+                                            <label>Aplica En </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Aplica En" id="txtcol14" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*ÁMBITO*@
+                                        <div class="col-md-3">
+                                            <label>Ambito </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*VIGENCIA*@
+                                        <div class="col-md-3">
+                                            <label>Vigencia </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <input class="form-control input-sm date" readonly="readonly" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
+                                                <span class="input-group-addon">
+                                                    <i class="icon-append fa fa-calendar"></i>
+                                                </span>
+                                                <span class="input-group-addon">
+                                                    <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearVigencia()}"></a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*LICENCIA*@
+                                        <div class="col-md-3">
+                                            <label>Licencia </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Licencia" id="txtcol17" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*N° COMITÉ*@
+                                        <div class="col-md-3">
+                                            <label>Nro Comite </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Nro Comite" id="txtcol18" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*AÑO*@
+                                        <div class="col-md-3">
+                                            <label>Año </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" id="txtcol19" placeholder="Seleccione Año" />
+                                                <span class="input-group-addon">
+                                                    <i class="icon-append fa fa-calendar"></i>
+                                                </span>
+                                                <span class="input-group-addon">
+                                                    <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearAnio()}"></a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*CADUCADA*@
+                                        <div class="col-md-3">
+                                            <label>Caducadas </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol20"></select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*RENOVACION*@
+                                        <div class="col-md-3">
+                                            <label>Renovadas </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol21"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="col-md-3">
+                                            <label>Descripcion </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Descripcion" id="txtcol22" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+
+                                    </div>
+                                    <div class="col-md-4">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="click:$root.search"><i class="fa fa-search"></i>&nbsp;Buscar</a>
+                    </div>
                 </div>
-                <div class="panel-body">
-                    <div id="container_1"></div>
+                <div style="overflow-x: auto;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="panel panel-success">
+                                <div class="panel-heading">
+                                    <h3>Licenciatarios</h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div id="container_1"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-
-        </div>
     </div>
 </div>
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles")
+    @Styles.Render("~/plugins/paginationStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+
+}
+
 @section Scripts {
+    @Scripts.Render("~/plugins/pagination")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/lazyloading")
+    @Scripts.Render("~/plugins/dataPicker")
     @Scripts.Render("~/plugins/highcharts")
 
 <script>
-        Highcharts.setOptions({ colors: ['#00897b', '#c62828', '#D8D8D8', '#DDDF00', '#9B9512', '#A9F5E1', '#287670', '#214F9A', '#107829'] });
 
-        Highcharts.chart('container_1', {
-            chart: {
-                renderTo: "Licenciatarios",
-                type: 'pie',
-                size: 80
-            },
-            exporting: {
-                enabled: false
-            },
-            title: {
-                text: "Licenciatarios"
-            },
-            plotOptions: {
-                pie: {
-                    allowPointSelect: true,
-                    cursor: 'pointer',
-                    dataLabels: {
-                        enabled: false,
-                    },
-                    showInLegend: true
+    function ViewModelDasboard(model) {
+        var vm = this;
+
+            vm.listGiros = ko.observableArray();
+            $.getJSON('@Url.Action("GetGiros", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listGiros.push(data[i])
                 }
-            },
-            legend: {
-                layout: 'vertical',
-                align: 'left',
-                verticalAlign: 'top',
-                floating: true,
-                x: 1,
-                y: 45
-            },
-            series: [{
-                name: "Cantidad",
-                colorByPoint: true,
-                data: [{
-                    name: "Vigentes",
-                    y: @Html.Raw(Model.LIC_VIGENTES),
-                }, {
-                    name: "Caducadas",
-                    y: @Html.Raw(Model.LIC_CADUCADAS),
+            });
+
+            vm.listPaises = ko.observableArray();
+            $.getJSON('@Url.Action("GetPaises", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listPaises.push({ ID_PAISES: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listPaises.push(data[i])
+                }
+            });
+
+            vm.listDepartamentos = ko.observableArray();
+            $.getJSON('@Url.Action("GetDepartamentos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listDepartamentos.push({ ID_DEPARTAMENTOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listDepartamentos.push(data[i])
+                }
+            });
+
+            vm.listProvincias = ko.observableArray();
+            $.getJSON('@Url.Action("GetProvincias", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listProvincias.push({ ID_PROVINCIAS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listProvincias.push(data[i])
+                }
+            });
+
+            vm.listAmbitos = ko.observableArray();
+            $.getJSON('@Url.Action("GetAmbitos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listAmbitos.push({ ID_AMBITOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listAmbitos.push(data[i])
+                }
+            });
+
+            vm.listTipoUsos = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "Evento", id: "1" },
+                { name: "Institucional", id: "2" },
+                { name: "Producto", id: "3" },
+                { name: "Servicio", id: "4" }
+            ]);
+
+            vm.clearVigencia = function () {
+                $("#txtcol16").val("");
+            };
+
+            vm.clearAnio = function () {
+                $("#txtcol19").val("");
+            };
+
+            vm.listCaducadas = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "No Vigentes", id: "1" },
+                { name: "Vigentes", id: "2" }
+            ]);
+
+
+            vm.listRenovados = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "SI", id: "1" },
+                { name: "NO", id: "0" }
+            ]);
+
+
+            vm.search = function () {
+
+                var dato = {
+                    'COL1': $('#txtcol1').val(),
+                    'COL2': $('#txtcol2').val(),
+                    'COL3': $('#txtcol3').val(),
+                    'COL4': $('#txtcol4').val(),
+                    'COL5': $('#txtcol5').val(),
+                    'COL6': $('#txtcol6').val(),
+                    'COL7': $('#txtcol7').val(),
+                    'COL8': $('#txtcol8').val(),
+                    'COL9': $('#txtcol9').val(),
+                    'COL10': $('#txtcol10').val(),
+                    'COL11': $('#txtcol11').val(),
+                    'COL12': $('#txtcol12').val(),
+                    'COL13': $('#txtcol13').val(),
+                    'COL14': $('#txtcol14').val(),
+                    'COL15': $('#txtcol15').val(),
+                    'COL16': $('#txtcol16').val(),
+                    'COL17': $('#txtcol17').val(),
+                    'COL18': $('#txtcol18').val(),
+                    'COL19': $('#txtcol19').val(),
+                    'COL20': $('#txtcol20').val(),
+                    'COL21': $('#txtcol21').val(),
+                    'COL22': $('#txtcol22').val()
+                };
+
+                $.getJSON('@Url.Action("GetListLicenciatarios_Dashboard", "DashBoard", new { Area = "Administrativo" })', dato, function (data) {
+
+                   Highcharts.setOptions({ colors: ['#00897b', '#c62828', '#D8D8D8', '#DDDF00', '#9B9512', '#A9F5E1', '#287670', '#214F9A', '#107829'] });
+
+                    Highcharts.chart('container_1', {
+                        chart: {
+                            renderTo: "Licenciatarios",
+                            type: 'pie',
+                            size: 80
+                        },
+                        exporting: {
+                            enabled: false
+                        },
+                        title: {
+                            text: "Licenciatarios"
+                        },
+                        plotOptions: {
+                            pie: {
+                                allowPointSelect: true,
+                                cursor: 'pointer',
+                                dataLabels: {
+                                    enabled: false,
+                                },
+                                showInLegend: true
+                            }
+                        },
+                        legend: {
+                            layout: 'vertical',
+                            align: 'left',
+                            verticalAlign: 'top',
+                            floating: true,
+                            x: 1,
+                            y: 45
+                        },
+                        series: [{
+                            name: "Cantidad",
+                            colorByPoint: true,
+                            data: [{
+                                name: "Vigentes",
+                                y: data.LIC_VIGENTES,
+                            }, {
+                                name: "Caducadas",
+                                y: data.LIC_CADUCADAS,
+                            }]
+                        }]
+                    });
+
+                });
+
+
+
+            };
+         };
+    var vm = new ViewModelDasboard(@Html.HtmlConvertToJson(Model));
+
+    ko.applyBindings(vm, $('#dashboard')[0]);
+
+
+
+
+
+             Highcharts.setOptions({ colors: ['#00897b', '#c62828', '#D8D8D8', '#DDDF00', '#9B9512', '#A9F5E1', '#287670', '#214F9A', '#107829'] });
+
+            Highcharts.chart('container_1', {
+                chart: {
+                    renderTo: "Licenciatarios",
+                    type: 'pie',
+                    size: 80
+                },
+                exporting: {
+                    enabled: false
+                },
+                title: {
+                    text: "Licenciatarios"
+                },
+                plotOptions: {
+                    pie: {
+                        allowPointSelect: true,
+                        cursor: 'pointer',
+                        dataLabels: {
+                            enabled: false,
+                        },
+                        showInLegend: true
+                    }
+                },
+                legend: {
+                    layout: 'vertical',
+                    align: 'left',
+                    verticalAlign: 'top',
+                    floating: true,
+                    x: 1,
+                    y: 45
+                },
+                series: [{
+                    name: "Cantidad",
+                    colorByPoint: true,
+                    data: [{
+                        name: "Vigentes",
+                        y: @Html.Raw(Model.LIC_VIGENTES),
+                    }, {
+                        name: "Caducadas",
+                        y: @Html.Raw(Model.LIC_CADUCADAS),
+                    }]
                 }]
-            }]
-        });
+            });
+
+                $('.date').datepicker({
+                    language: '@Request.UserLanguages[0]',
+                    todayBtn: "linked",
+                    keyboardNavigation: false,
+                    forceParse: false,
+                    calendarWeeks: true,
+                    autoclose: true,
+                    format: 'yyyy-mm-dd',
+                });
+
+               $('.date-picker-YYYY').datepicker({
+                language: '@Request.UserLanguages[0]',
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                yearRange: true,
+                autoclose: true,
+                viewMode: "years",
+                minViewMode: "years",
+                format: 'yyyy',
+               });
+
 
 
 </script>
+
 }
+
+
