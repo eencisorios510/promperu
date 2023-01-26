@@ -2,7 +2,7 @@
 
 var myApp = (function (myApp) {
 
-    myApp.LazyLoadingViewModel = function (url, tab = 0, model = null, columns = 13, filtros = null) {
+    myApp.LazyLoadingViewModel = function (url, tab = 0, model = null, columns = 25, filtros = null) {
         var self = this;
         self.callDiferida = ko.observable(true);
         self.start = ko.observable(0);

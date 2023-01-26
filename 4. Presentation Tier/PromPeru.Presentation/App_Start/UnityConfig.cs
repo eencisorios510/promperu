@@ -63,7 +63,9 @@ namespace PromPeru.Presentation
             container.RegisterType<PromPeru.DataAccess.IDAGiros, PromPeru.DataAccess.DAGiros>();
             container.RegisterType<PromPeru.DataAccess.IDABannerPrincipal, PromPeru.DataAccess.DABannerPrincipal>();
             container.RegisterType<PromPeru.DataAccess.IDABannerRegistro, PromPeru.DataAccess.DABannerRegistro>();
-            container.RegisterType<PromPeru.DataAccess.IDATraduccion, PromPeru.DataAccess.DATraduccion>();           
+            container.RegisterType<PromPeru.DataAccess.IDATraduccion, PromPeru.DataAccess.DATraduccion>();
+            container.RegisterType<PromPeru.DataAccess.IDAAmbitos, PromPeru.DataAccess.DAAmbitos>();
+            container.RegisterType<PromPeru.DataAccess.IDATipousos, PromPeru.DataAccess.DATipousos>();
 
 
 
@@ -84,6 +86,8 @@ namespace PromPeru.Presentation
             container.RegisterType<PromPeru.BusinessLogic.IBLBannerPrincipal, PromPeru.BusinessLogic.BLBannerPrincipal>();
             container.RegisterType<PromPeru.BusinessLogic.IBLBannerRegistro, PromPeru.BusinessLogic.BLBannerRegistro>();
             container.RegisterType<PromPeru.BusinessLogic.IBLTraduccion, PromPeru.BusinessLogic.BLTraduccion>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLAmbitos, PromPeru.BusinessLogic.BLAmbitos>();
+            container.RegisterType<PromPeru.BusinessLogic.IBLTipousos, PromPeru.BusinessLogic.BLTipousos>();
 
             //----------------------[END BUSINESS LOGIC CLASS/INTERFACE MAPPING]-------------------------------------------
 

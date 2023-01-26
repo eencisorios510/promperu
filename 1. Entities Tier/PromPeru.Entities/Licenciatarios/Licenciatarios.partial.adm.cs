@@ -17,13 +17,27 @@ namespace PromPeru.Entities
         public string DIRECTION { get; set; }
         public int COUNT { get; set; }
         public string COL1 { get; set; }
-        public int COL2 { get; set; }
-        public int COL3 { get; set; }
+        public string COL2 { get; set; }
+        public string COL3 { get; set; }
         public int COL4 { get; set; }
         public string COL5 { get; set; }
         public string COL6 { get; set; }
-        public int COL7 { get; set; }
+        public string COL7 { get; set; }
         public int COL8 { get; set; }
+        public int COL9 { get; set; }
+        public int COL10 { get; set; }
+        public string COL11 { get; set; }
+        public string COL12 { get; set; }
+        public string COL13 { get; set; }
+        public string COL14 { get; set; }
+        public string COL15 { get; set; }
+        public string COL16 { get; set; }
+        public string COL17 { get; set; }
+        public string COL18 { get; set; }
+        public string COL19 { get; set; }
+        public int COL20 { get; set; }
+        public int COL21 { get; set; }
+        public string COL22 { get; set; }
         //public string ID_LICENCIATARIOS_E
         //{
         //    get { return Utils.Encrypt(ID_LICENCIATARIOS); }
@@ -45,7 +59,7 @@ namespace PromPeru.Entities
         public ObservableCollection<Giros> ListGiros { get; set; }
         public ObservableCollection<Idiomas> ListIdiomas { get; set; }
         public List<Licenciatarios> ListLicenciatariosTePuedeInteresar { get; set; }
-        public string COL5_BD
+        public string COL16_BD
         {
             get
             {

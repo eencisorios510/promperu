@@ -53,6 +53,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Ambitos\Ambitos.cs" />
+    <Compile Include="Ambitos\Ambitos.partial.adm.cs" />
+    <Compile Include="Ambitos\Ambitos.partial.lnd.cs" />
     <Compile Include="BannerPrincipal\BannerPrincipal.cs" />
     <Compile Include="BannerPrincipal\BannerPrincipal.partial.adm.cs" />
     <Compile Include="BannerPrincipal\BannerPrincipal.partial.lnd.cs" />
@@ -97,6 +100,9 @@
     <Compile Include="Submenu\Submenu.cs" />
     <Compile Include="Submenu\Submenu.partial.adm.cs" />
     <Compile Include="Submenu\Submenu.partial.lnd.cs" />
+    <Compile Include="Tipousos\Tipousos.cs" />
+    <Compile Include="Tipousos\Tipousos.partial.adm.cs" />
+    <Compile Include="Tipousos\Tipousos.partial.lnd.cs" />
     <Compile Include="Traduccion\Traduccion.cs" />
     <Compile Include="Traduccion\Traduccion.partial.adm.cs" />
     <Compile Include="Traduccion\Traduccion.partial.lnd.cs" />

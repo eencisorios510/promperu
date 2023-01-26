@@ -278,6 +278,34 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
             return Json(result, JsonRequestBehavior.AllowGet);
         }
+
+        public JsonResult GetPaises()
+        {
+            var result = proxy.GetAllPaiss();
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetDepartamentos()
+        {
+            var result = proxy.GetAllDepartamentos();
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetProvincias()
+        {
+            var result = proxy.GetAllProvincias();
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetAmbitos()
+        {
+            var result = proxy.GetAllAmbitos();
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }

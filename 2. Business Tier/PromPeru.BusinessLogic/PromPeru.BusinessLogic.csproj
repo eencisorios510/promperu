@@ -59,6 +59,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Ambitos\BLAmbitos.cs" />
+    <Compile Include="Ambitos\BLAmbitos.partial.adm.cs" />
+    <Compile Include="Ambitos\BLAmbitos.partial.lnd.cs" />
+    <Compile Include="Ambitos\IBLAmbitos.cs" />
+    <Compile Include="Ambitos\IBLAmbitos.partial.adm.cs" />
+    <Compile Include="Ambitos\IBLAmbitos.partial.lnd.cs" />
     <Compile Include="BannerPrincipal\BLBannerPrincipal.cs" />
     <Compile Include="BannerPrincipal\BLBannerPrincipal.partial.adm.cs" />
     <Compile Include="BannerPrincipal\BLBannerPrincipal.partial.lnd.cs" />
@@ -132,6 +138,12 @@
     <Compile Include="Submenu\IBLSubmenu.cs" />
     <Compile Include="Submenu\IBLSubmenu.partial.adm.cs" />
     <Compile Include="Submenu\IBLSubmenu.partial.lnd.cs" />
+    <Compile Include="Tipousos\BLTipousos.cs" />
+    <Compile Include="Tipousos\BLTipousos.partial.adm.cs" />
+    <Compile Include="Tipousos\BLTipousos.partial.lnd.cs" />
+    <Compile Include="Tipousos\IBLTipousos.cs" />
+    <Compile Include="Tipousos\IBLTipousos.partial.adm.cs" />
+    <Compile Include="Tipousos\IBLTipousos.partial.lnd.cs" />
     <Compile Include="Traduccion\BLTraduccion.cs" />
     <Compile Include="Traduccion\BLTraduccion.partial.adm.cs" />
     <Compile Include="Traduccion\BLTraduccion.partial.lnd.cs" />

@@ -33,59 +33,173 @@
                             <legend>Filtros</legend>
                             <div class="form-group">
                                 <div class="row">
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*Nº DE LICENCIA*@
                                         <div class="col-md-3">
                                             <label>Nro Licencia </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia"  id="txtcol1" />
+                                            <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" id="txtcol1"  />
                                         </div>
                                     </div>
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*N° DOC*@
+                                        <div class="col-md-3">
+                                            <label>Nro Documento </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" placeholder="Nro Documento" id="txtcol2" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*LICENCIATARIO*@
                                         <div class="col-md-3">
                                             <label>Licenciatario </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)"  placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario"  id="txtcol2" />
+                                            <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_FullLicenciatario" id="txtcol3" />
                                         </div>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="click:$root.search"><i class="fa fa-search"></i>&nbsp;Buscar</a>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <div class="row">
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*GIRO*@
                                         <div class="col-md-3">
                                             <label>Giro </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol3"></select>
+                                            <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol4"></select>
                                         </div>
                                     </div>
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*@*@
                                         <div class="col-md-3">
-                                            <label>Tipo Uso </label>
+                                            <label>Email </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol4"></select>
+                                            <input class="form-control input-sm" type="text" placeholder="Email" id="txtcol5"  />
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
-
+                                    <div class="col-md-4">
+                                        @*WEB*@
+                                        <div class="col-md-3">
+                                            <label>Web </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Web" id="txtcol6" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <div class="row">
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*DOMICILIO*@
+                                        <div class="col-md-3">
+                                            <label>Domicilio </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Domicilio" id="txtcol7" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*PROVINCIA*@
+                                        <div class="col-md-3">
+                                            <label>Provincia </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_PROVINCIAS" id="txtcol8" data-bind="options:$root.listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*DEPARTAMENTO*@
+                                        <div class="col-md-3">
+                                            <label>Departamento </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_DEPARTAMENTOS" id="txtcol9" data-bind="options:$root.listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*PAIS*@
+                                        <div class="col-md-3">
+                                            <label>Pais </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_PAISES" id="txtcol10" data-bind="options:$root.listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*NUMTEL*@
+                                        <div class="col-md-3">
+                                            <label>Telefono </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Telefono" id="txtcol11" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*MARCA SOLICITADA*@
+                                        <div class="col-md-3">
+                                            <label>Marca Solicitada </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Marca Solicitada" id="txtcol12"  />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*TIPO DE USO*@
+                                        <div class="col-md-3">
+                                            <label>Tipo Uso </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol13"></select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*APLICA EN*@
+                                        <div class="col-md-3">
+                                            <label>Aplica En </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Aplica En" id="txtcol14"  />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*ÁMBITO*@
+                                        <div class="col-md-3">
+                                            <label>Ambito </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS',valueAllowUnset: true">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        @*VIGENCIA*@
                                         <div class="col-md-3">
                                             <label>Vigencia </label>
                                         </div>
                                         <div class="col-md-9">
                                             <div class="input-group">
-                                                <input class="form-control input-sm date" readonly="readonly" id="txtcol5" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
+                                                <input class="form-control input-sm date" readonly="readonly" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
                                                 <span class="input-group-addon">
                                                     <i class="icon-append fa fa-calendar"></i>
                                                 </span>
@@ -95,39 +209,80 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*LICENCIA*@
                                         <div class="col-md-3">
-                                            <label>Pais </label>
+                                            <label>Licencia </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <input class="form-control input-sm" type="text" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Pais"  id="txtcol6" />
+                                            <input class="form-control input-sm" type="text" placeholder="Licencia" id="txtcol17" />
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
-
+                                    <div class="col-md-4">
+                                        @*N° COMITÉ*@
+                                        <div class="col-md-3">
+                                            <label>Nro Comite </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Nro Comite" id="txtcol18" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <div class="row">
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*AÑO*@
+                                        <div class="col-md-3">
+                                            <label>Año </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" id="txtcol19" placeholder="Seleccione Año" />
+                                                <span class="input-group-addon">
+                                                    <i class="icon-append fa fa-calendar"></i>
+                                                </span>
+                                                <span class="input-group-addon">
+                                                    <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearAnio()}"></a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        @*CADUCADA*@
                                         <div class="col-md-3">
                                             <label>Caducadas </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol7"></select>
+                                            <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol20"></select>
                                         </div>
                                     </div>
-                                    <div class="col-md-5">
+                                    <div class="col-md-4">
+                                        @*RENOVACION*@
                                         <div class="col-md-3">
                                             <label>Renovadas </label>
                                         </div>
                                         <div class="col-md-9">
-                                            <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol8"></select>
+                                            <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtco21"></select>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
-
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="col-md-3">
+                                            <label>Descripcion </label>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input class="form-control input-sm" type="text" placeholder="Descripcion" id="txtcol22" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                     
+                                    </div>
+                                    <div class="col-md-4">
+                                    
                                     </div>
                                 </div>
                             </div>
@@ -140,6 +295,7 @@
                             <select class="form-control" data-bind="options:$root.listLength,value:length"></select>
                         </div>
                         <label class="col-md-1 col-sm-1">@Administrativo.General.Tabla.Lbl_Registros</label>
+                        <a class="btn pull-right" style="background-color: #da291c !important; border-color: #da291c !important; border-radius: 23px;color:white " data-bind="click:$root.search"><i class="fa fa-search"></i>&nbsp;Buscar</a>
                     </div>
                 </div>
                 <div style="overflow-x: auto;">
@@ -264,6 +420,38 @@
                 }
             });
 
+            vm.listPaises = ko.observableArray();
+            $.getJSON('@Url.Action("GetPaises", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listPaises.push({ ID_PAISES: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listPaises.push(data[i])
+                }
+            });
+
+            vm.listDepartamentos = ko.observableArray();
+            $.getJSON('@Url.Action("GetDepartamentos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listDepartamentos.push({ ID_DEPARTAMENTOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listDepartamentos.push(data[i])
+                }
+            });
+
+            vm.listProvincias = ko.observableArray();
+            $.getJSON('@Url.Action("GetProvincias", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listProvincias.push({ ID_PROVINCIAS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listProvincias.push(data[i])
+                }
+            });
+
+            vm.listAmbitos = ko.observableArray();
+            $.getJSON('@Url.Action("GetAmbitos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listAmbitos.push({ ID_AMBITOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listAmbitos.push(data[i])
+                }
+            });
+
             vm.listTipoUsos = ko.observableArray([
                 { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
                 { name: "Evento", id: "1" },
@@ -273,7 +461,11 @@
             ]);
 
             vm.clearVigencia = function () {
-                vm.col5('');
+                $("#txtcol16").val("");
+            };
+
+            vm.clearAnio = function () {
+                $("#txtcol19").val("");
             };
 
             vm.listCaducadas = ko.observableArray([
@@ -314,6 +506,20 @@
                 var col6 = $("#txtcol6").val();
                 var col7 = $("#txtcol7").val();
                 var col8 = $("#txtcol8").val();
+                var col9 = $("#txtcol9").val();
+                var col10 = $("#txtcol10").val();
+                var col11 = $("#txtcol11").val();
+                var col12 = $("#txtcol12").val();
+                var col13 = $("#txtcol13").val();
+                var col14 = $("#txtcol14").val();
+                var col15 = $("#txtcol15").val();
+                var col16 = $("#txtcol16").val();
+                var col17 = $("#txtcol17").val();
+                var col18 = $("#txtcol18").val();
+                var col19 = $("#txtcol19").val();
+                var col20 = $("#txtcol20").val();
+                var col21 = $("#txtcol21").val();
+                var col22 = $("#txtcol22").val();
                 vm.col1(col1);
                 vm.col2(col2);
                 vm.col3(col3);
@@ -322,7 +528,20 @@
                 vm.col6(col6);
                 vm.col7(col7);
                 vm.col8(col8);
-
+                vm.col9(col9);
+                vm.col10(col10);
+                vm.col11(col11);
+                vm.col12(col12);
+                vm.col13(col13);
+                vm.col14(col14);
+                vm.col15(col15);
+                vm.col16(col16);
+                vm.col17(col17);
+                vm.col18(col18);
+                vm.col19(col19);
+                vm.col20(col20);
+                vm.col21(col21);
+                vm.col22(col22);
             };
 
             vm.deleteLicenciatario = function (item) {
@@ -382,6 +601,18 @@
                 calendarWeeks: true,
                 autoclose: true,
                 format: 'yyyy-mm-dd',
+            });
+
+               $('.date-picker-YYYY').datepicker({
+                language: '@Request.UserLanguages[0]',
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                yearRange: true,
+                autoclose: true,
+                viewMode: "years",
+                minViewMode: "years",
+                format: 'yyyy',
             });
         });
 

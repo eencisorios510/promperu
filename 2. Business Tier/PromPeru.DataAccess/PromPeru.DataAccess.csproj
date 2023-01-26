@@ -65,6 +65,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Ambitos\DAAmbitos.cs" />
+    <Compile Include="Ambitos\DAAmbitos.partial.adm.cs" />
+    <Compile Include="Ambitos\DAAmbitos.partial.lnd.cs" />
+    <Compile Include="Ambitos\IDAAmbitos.cs" />
+    <Compile Include="Ambitos\IDAAmbitos.partial.adm.cs" />
+    <Compile Include="Ambitos\IDAAmbitos.partial.lnd.cs" />
     <Compile Include="BannerPrincipal\DABannerPrincipal.cs" />
     <Compile Include="BannerPrincipal\DABannerPrincipal.partial.adm.cs" />
     <Compile Include="BannerPrincipal\DABannerPrincipal.partial.lnd.cs" />
@@ -143,6 +149,12 @@
     <Compile Include="Submenu\IDASubmenu.cs" />
     <Compile Include="Submenu\IDASubmenu.partial.adm.cs" />
     <Compile Include="Submenu\IDASubmenu.partial.lnd.cs" />
+    <Compile Include="Tipousos\DATipousos.cs" />
+    <Compile Include="Tipousos\DATipousos.partial.adm.cs" />
+    <Compile Include="Tipousos\DATipousos.partial.lnd.cs" />
+    <Compile Include="Tipousos\IDATipousos.cs" />
+    <Compile Include="Tipousos\IDATipousos.partial.adm.cs" />
+    <Compile Include="Tipousos\IDATipousos.partial.lnd.cs" />
     <Compile Include="Traduccion\DATraduccion.cs" />
     <Compile Include="Traduccion\DATraduccion.partial.adm.cs" />
     <Compile Include="Traduccion\DATraduccion.partial.lnd.cs" />

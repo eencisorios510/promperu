@@ -54,6 +54,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Ambitos\IServiceProxyClient.Ambitos.cs" />
+    <Compile Include="Ambitos\IServiceProxyClient.Ambitos.partial.adm.cs" />
+    <Compile Include="Ambitos\IServiceProxyClient.Ambitos.partial.lnd.cs" />
+    <Compile Include="Ambitos\ServiceProxyClient.Ambitos.cs" />
+    <Compile Include="Ambitos\ServiceProxyClient.Ambitos.partial.adm.cs" />
+    <Compile Include="Ambitos\ServiceProxyClient.Ambitos.partial.lnd.cs" />
     <Compile Include="BannerPrincipal\IServiceProxyClient.BannerPrincipal.cs" />
     <Compile Include="BannerPrincipal\IServiceProxyClient.BannerPrincipal.partial.adm.cs" />
     <Compile Include="BannerPrincipal\IServiceProxyClient.BannerPrincipal.partial.lnd.cs" />
@@ -127,6 +133,12 @@
     <Compile Include="Submenu\ServiceProxyClient.Submenu.cs" />
     <Compile Include="Submenu\ServiceProxyClient.Submenu.partial.adm.cs" />
     <Compile Include="Submenu\ServiceProxyClient.Submenu.partial.lnd.cs" />
+    <Compile Include="Tipousos\IServiceProxyClient.Tipousos.cs" />
+    <Compile Include="Tipousos\IServiceProxyClient.Tipousos.partial.adm.cs" />
+    <Compile Include="Tipousos\IServiceProxyClient.Tipousos.partial.lnd.cs" />
+    <Compile Include="Tipousos\ServiceProxyClient.Tipousos.cs" />
+    <Compile Include="Tipousos\ServiceProxyClient.Tipousos.partial.adm.cs" />
+    <Compile Include="Tipousos\ServiceProxyClient.Tipousos.partial.lnd.cs" />
     <Compile Include="Traduccion\IServiceProxyClient.Traduccion.cs" />
     <Compile Include="Traduccion\IServiceProxyClient.Traduccion.partial.adm.cs" />
     <Compile Include="Traduccion\IServiceProxyClient.Traduccion.partial.lnd.cs" />
