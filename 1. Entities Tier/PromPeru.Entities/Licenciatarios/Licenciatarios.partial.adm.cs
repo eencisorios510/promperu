@@ -63,7 +63,7 @@ namespace PromPeru.Entities
         {
             get
             {
-                return Utils.Fec_User(COL5, Utils.Formato_Fecha.BaseDatos);
+                return Utils.Fec_User(COL16, Utils.Formato_Fecha.BaseDatos);
             }
         }
 
