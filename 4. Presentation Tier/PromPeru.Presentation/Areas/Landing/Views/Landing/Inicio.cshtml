@@ -295,7 +295,7 @@
          
 
            vm.listGiros = ko.observableArray();
-            $.getJSON('@Url.Action("GetGiros", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+            $.getJSON('@Url.Action("GetGiros", "Landing", new { Area = "Landing" })', function (data) {
                 vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listGiros.push(data[i])
@@ -303,7 +303,7 @@
             });
 
             vm.listPaises = ko.observableArray();
-            $.getJSON('@Url.Action("GetPaises", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+            $.getJSON('@Url.Action("GetPaises", "Landing", new { Area = "Landing" })', function (data) {
                 vm.listPaises.push({ ID_PAISES: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listPaises.push(data[i])
@@ -311,7 +311,7 @@
             });
 
             vm.listDepartamentos = ko.observableArray();
-            $.getJSON('@Url.Action("GetDepartamentos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+            $.getJSON('@Url.Action("GetDepartamentos", "Landing", new { Area = "Landing" })', function (data) {
                 vm.listDepartamentos.push({ ID_DEPARTAMENTOS: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listDepartamentos.push(data[i])
@@ -319,7 +319,7 @@
             });
 
             vm.listProvincias = ko.observableArray();
-            $.getJSON('@Url.Action("GetProvincias", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+            $.getJSON('@Url.Action("GetProvincias", "Landing", new { Area = "Landing" })', function (data) {
                 vm.listProvincias.push({ ID_PROVINCIAS: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listProvincias.push(data[i])
@@ -327,7 +327,7 @@
             });
 
             vm.listAmbitos = ko.observableArray();
-            $.getJSON('@Url.Action("GetAmbitos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+            $.getJSON('@Url.Action("GetAmbitos", "Landing", new { Area = "Landing" })', function (data) {
                 vm.listAmbitos.push({ ID_AMBITOS: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listAmbitos.push(data[i])
@@ -335,7 +335,7 @@
             });
 
          vm.listGiros = ko.observableArray();
-            $.getJSON('@Url.Action("GetGiros", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+            $.getJSON('@Url.Action("GetGiros", "Landing", new { Area = "Landing" })', function (data) {
                 vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listGiros.push(data[i])
