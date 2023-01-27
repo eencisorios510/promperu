@@ -19,19 +19,140 @@
         <h2 class="font-h6 font-lg-h5 text-gray mb-3" data-bind="text:$root.CAMPO_BUSQUEDA">Buscador de licencitarios</h2>
 
         <form action="">
-            <div class="d-md-flex pb-lg-6">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" id="txtcol1" />
 
-                <div class="mb-3 mb-lg-0 me-lg-3 position-relative">
-                    <input type="text" size="35" class="form-control" placeholder="Buscar razón social o documento" id="txtcol1" />
+                    </div>
 
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" placeholder="Nro Documento" id="txtcol2" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="Licenciatario" id="txtcol3" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol4"></select>
+
+                    </div>
                 </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Email" id="txtcol5" />
 
-                <div class="mb-3 mb-lg-0 me-lg-3">
-                    @*<input type="text" size="35" class="form-control" placeholder="Giro" id="txtcol2" />*@
-                    <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol2"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Web" id="txtcol6" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Domicilio" id="txtcol7" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <select class="form-control" name="ID_PROVINCIAS" id="txtcol8" data-bind="options:$root.listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',valueAllowUnset: true">
+                        </select>
+                    </div>
                 </div>
-                <div class="mb-3 mb-lg-0 me-lg-3">
-                    <button type="button" class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search"  style="background-color: #da291c !important; border-color: #da291c !important; ">
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-3">
+                        <select class="form-control" name="ID_DEPARTAMENTOS" id="txtcol9" data-bind="options:$root.listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',valueAllowUnset: true">
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select class="form-control" name="ID_PAISES" id="txtcol10" data-bind="options:$root.listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',valueAllowUnset: true">
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Telefono" id="txtcol11" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Marca Solicitada" id="txtcol12" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-3">
+                        <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol13"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Aplica En" id="txtcol14" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS',valueAllowUnset: true">
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <input class="form-control input-sm date" readonly="readonly" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
+                            <span class="input-group-addon" style="width:30px !important">
+                                <i class="icon-append fa fa-calendar"></i>
+                            </span>
+                            <span class="input-group-addon" style="width:30px !important">
+                                <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearVigencia()}"></a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Licencia" id="txtcol17" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Nro Comite" id="txtcol18" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="input-group" >
+                            <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" id="txtcol19" placeholder="Seleccione Año" />
+                            <span class="input-group-addon" style="width:30px !important">
+                                <i class="icon-append fa fa-calendar"></i>
+                            </span>
+                            <span class="input-group-addon" style="width:30px !important">
+                                <a class="icon-append fa fa-times" data-bind="click:function(data,event){$root.clearAnio()}"></a>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol20"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-3">
+                        <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol21"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <input class="form-control input-sm" type="text" placeholder="Descripcion" id="txtcol22" />
+                    </div>
+
+                    <div class="col-md-3">
+
+                    </div>
+
+                    <div class="col-md-3">
+                        <button  style="background-color: #da291c !important; border-color: #da291c !important;color:white " class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search">
 
                             <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
                                  xmlns="http://www.w3.org/2000/svg">
@@ -40,10 +161,13 @@
 
                             Buscar
                         </button>
+                    </div>
                 </div>
-
             </div>
+       
         </form>
+
+      
     </div>
     <div class="d-md-flex align-items-center mb-4">
         <h2 class="font-h4 font-lg-h3 mb-3 mb-lg-0">
@@ -169,6 +293,46 @@
          vm.SUBTITULO = ko.observable();
          vm.CAMPO_BUSQUEDA = ko.observable();
 
+           vm.listGiros = ko.observableArray();
+            $.getJSON('@Url.Action("GetGiros", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listGiros.push(data[i])
+                }
+            });
+
+            vm.listPaises = ko.observableArray();
+            $.getJSON('@Url.Action("GetPaises", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listPaises.push({ ID_PAISES: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listPaises.push(data[i])
+                }
+            });
+
+            vm.listDepartamentos = ko.observableArray();
+            $.getJSON('@Url.Action("GetDepartamentos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listDepartamentos.push({ ID_DEPARTAMENTOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listDepartamentos.push(data[i])
+                }
+            });
+
+            vm.listProvincias = ko.observableArray();
+            $.getJSON('@Url.Action("GetProvincias", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listProvincias.push({ ID_PROVINCIAS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listProvincias.push(data[i])
+                }
+            });
+
+            vm.listAmbitos = ko.observableArray();
+            $.getJSON('@Url.Action("GetAmbitos", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
+                vm.listAmbitos.push({ ID_AMBITOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                for (var i = 0; i < data.length; i++) {
+                    vm.listAmbitos.push(data[i])
+                }
+            });
+
          vm.listGiros = ko.observableArray();
             $.getJSON('@Url.Action("GetGiros", "Licenciatarios", new { Area = "Administrativo" })', function (data) {
                 vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
@@ -177,11 +341,79 @@
                 }
             });
 
+         vm.listTipoUsos = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "Evento", id: "1" },
+                { name: "Institucional", id: "2" },
+                { name: "Producto", id: "3" },
+                { name: "Servicio", id: "4" }
+         ]);
+
+      vm.listRenovados = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "SI", id: "1" },
+                { name: "NO", id: "0" }
+      ]);
+
+        vm.listCaducadas = ko.observableArray([
+                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "No Vigentes", id: "1" },
+                { name: "Vigentes", id: "2" }
+            ]);
+
+         vm.clearVigencia = function () {
+             $("#txtcol16").val("");
+         };
+
+         vm.clearAnio = function () {
+             $("#txtcol19").val("");
+         };
+
          vm.search = function () {
              var col1 = $("#txtcol1").val();
              var col2 = $("#txtcol2").val();
+             var col3 = $("#txtcol3").val();
+             var col4 = $("#txtcol4").val();
+             var col5 = $("#txtcol5").val();
+             var col6 = $("#txtcol6").val();
+             var col7 = $("#txtcol7").val();
+             var col8 = $("#txtcol8").val();
+             var col9 = $("#txtcol9").val();
+             var col10 = $("#txtcol10").val();
+             var col11 = $("#txtcol11").val();
+             var col12 = $("#txtcol12").val();
+             var col13 = $("#txtcol13").val();
+             var col14 = $("#txtcol14").val();
+             var col15 = $("#txtcol15").val();
+             var col16 = $("#txtcol16").val();
+             var col17 = $("#txtcol17").val();
+             var col18 = $("#txtcol18").val();
+             var col19 = $("#txtcol19").val();
+             var col20 = $("#txtcol20").val();
+             var col21 = $("#txtcol21").val();
+             var col22 = $("#txtcol22").val();
              vm.col1(col1);
              vm.col2(col2);
+             vm.col3(col3);
+             vm.col4(col4);
+             vm.col5(col5);
+             vm.col6(col6);
+             vm.col7(col7);
+             vm.col8(col8);
+             vm.col9(col9);
+             vm.col10(col10);
+             vm.col11(col11);
+             vm.col12(col12);
+             vm.col13(col13);
+             vm.col14(col14);
+             vm.col15(col15);
+             vm.col16(col16);
+             vm.col17(col17);
+             vm.col18(col18);
+             vm.col19(col19);
+             vm.col20(col20);
+             vm.col21(col21);
+             vm.col22(col22);
 
          }
 
@@ -206,6 +438,27 @@
         ko.applyBindings(vm, $('#index')[0]);
 
 
+           $('.date').datepicker({
+                language: '@Request.UserLanguages[0]',
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true,
+                format: 'yyyy-mm-dd',
+            });
+
+               $('.date-picker-YYYY').datepicker({
+                language: '@Request.UserLanguages[0]',
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                yearRange: true,
+                autoclose: true,
+                viewMode: "years",
+                minViewMode: "years",
+                format: 'yyyy',
+            });
 
     });
 
