@@ -99,6 +99,7 @@ namespace PromPeru.Entities
         public int REGISTROS_REPETIDOS { get; set; }
         public int REGISTROS_LEIDOS { get; set; }
         public string ACCION { get; set; }
+        public bool FLG_ART11 { get; set; }
         public ObservableCollection<Licenciatarios> ListLicenciatarioInicio { get; set; }
         public ObservableCollection<LicenciatariosIdiomas> ListLicenciatarioIdioma { get; set; }
 

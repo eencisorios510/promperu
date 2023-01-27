@@ -215,6 +215,7 @@
     <Compile Include="Areas\Administrativo\Controllers\ErrorController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\HomeController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\InportacionController.cs" />
+    <Compile Include="Areas\Administrativo\Controllers\AgregarSolicitudController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\TraduccionController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\LicenciatariosController.cs" />
     <Compile Include="Areas\Administrativo\Controllers\BannerPrincipalController.cs" />
@@ -1675,6 +1676,7 @@
     <Content Include="fonts\ClanOT-Bold.woff2" />
     <Content Include="fonts\ClanOT-Book.woff" />
     <Content Include="fonts\ClanOT-Book.woff2" />
+    <Content Include="Areas\Administrativo\Views\AgregarSolicitud\Crear.cshtml" />
     <None Include="Scripts\jquery-2.1.1.intellisense.js" />
     <Content Include="Scripts\jquery-2.1.1.js" />
     <Content Include="Scripts\jquery-2.1.1.min.js" />

@@ -95,6 +95,7 @@ namespace PromPeru.DataAccess
 						case InstanceEntity.New:
 							Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_INSERT");
                             Instance.DAAgregarParametro("@ID_LICENCIATARIOS", item.ID_LICENCIATARIOS, SqlDbType.Int, 4, ParameterDirection.Output);
+                            Instance.DAAgregarParametro("@FLG_ART11", item.FLG_ART11, SqlDbType.Bit, 4, ParameterDirection.Input);
                             break;
 						case InstanceEntity.Modify:
 							Instance.DAAsignarProcedure("PROMPERU_LICENCIATARIOS_UPDATE");
