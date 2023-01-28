@@ -94,7 +94,7 @@
                                     </div>
                                     <input type="hidden" name="ARCHIVO" id="hdArchivo" />
                                 </div>
-                                <div class="col-md-6" data-bind="if: (ID_BANNER_REGISTRO() != 0)">
+                                <div class="col-md-6" data-bind="if: (ID_BANNER_REGISTRO() != 0 && ARCHIVO())">
                                     <a data-bind="attr:{href: '@Url.Action("DownLoadFile_BannerRegistro","Home", new { Area = "Administrativo" })?doc=' + ARCHIVO()}">
                                         <i class="fa fa-download"></i>
                                     </a>
