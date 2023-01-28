@@ -219,24 +219,34 @@ namespace PromPeru.BusinessLogic
                                 break;
                             continue;
                         }
-           
+
+                        //OBETENER ID POR DESCRICPION
+                        var descGiro = Giros_Repository.GetOneGirosPorDescripcionLarga(cabs[3].ToUpper());
+                        var descProvincia = Provincias_Repository.GetOneProvinciasPorDescripcionLarga(cabs[7].ToUpper());
+                        var descDepartamento = Departamentos_Repository.GetOneDepartamentosPorDescripcionLarga(cabs[8].ToUpper());
+                        var descPais = Paises_Repository.GetOnePaisesPorDescripcionLarga(cabs[9].ToUpper());
+                        var descTipousos = Tipousos_Repository.GetOneTipousosPorDescripcionLarga(cabs[12].ToUpper());
+                        var descAmbitos = Ambitos_Repository.GetOneAmbitosPorDescripcionLarga(cabs[14].ToUpper());
+
+
+                        //OBETENER ID POR DESCRICPION
 
                         Licenciatarios licenciatario = new Licenciatarios();
                         licenciatario.NRO_LICENCIA = cabs[0].ToUpper();
                         licenciatario.NRO_DOCUMENTO = cabs[1].ToUpper();
                         licenciatario.NOMBRE_LICENCIATARIO = cabs[2].ToUpper();
-                        licenciatario.ID_GIROS = 1;
+                        licenciatario.ID_GIROS = descGiro == null?1: descGiro.ID_GIROS;
                         licenciatario.EMAIL = cabs[4].ToUpper();
                         licenciatario.PAGINA_WEB = cabs[5].ToUpper();
                         licenciatario.DOMICILIO = cabs[6].ToUpper();
-                        licenciatario.ID_PROVINCIAS = 1;
-                        licenciatario.ID_DEPARTAMENTOS = 1;
-                        licenciatario.ID_PAISES = 1;
+                        licenciatario.ID_PROVINCIAS = descProvincia == null ? 1 : descProvincia.ID_PROVINCIAS;
+                        licenciatario.ID_DEPARTAMENTOS = descDepartamento == null ? 1 : descDepartamento.ID_DEPARTAMENTOS;
+                        licenciatario.ID_PAISES = descPais == null ? 1 : descPais.ID_PAISES;
                         licenciatario.NRO_TELEFONO1 = cabs[10].ToUpper();
                         licenciatario.MARCA_SOLICITADA = cabs[11].ToUpper();
-                        licenciatario.ID_TIPOUSOS = 1;
+                        licenciatario.ID_TIPOUSOS = descTipousos == null ? 1 : descTipousos.ID_TIPOUSOS;
                         //licenciatario.APLICAR_EN = cabs[13].ToUpper();
-                        licenciatario.ID_AMBITOS = 1;
+                        licenciatario.ID_AMBITOS = descAmbitos == null ? 1 : descAmbitos.ID_AMBITOS;
                         licenciatario.VIGENCIA = cabs[14].ToUpper();
                         licenciatario.LICENCIA = cabs[15].ToUpper();
                         licenciatario.NRO_COMITE = cabs[16].ToUpper();

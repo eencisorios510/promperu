@@ -10,12 +10,12 @@ namespace PromPeru.DataAccess
 {
 	public partial interface IDADepartamentos
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
 
-		#endregion
+        #endregion
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #region [ Metodos ]
+        Departamentos GetOneDepartamentosPorDescripcionLarga(string DESCRIPCION_LARGO);
+        #endregion
+    }
 }

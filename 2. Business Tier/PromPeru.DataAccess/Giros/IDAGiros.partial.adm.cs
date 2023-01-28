@@ -10,12 +10,12 @@ namespace PromPeru.DataAccess
 {
 	public partial interface IDAGiros
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
 
-		#endregion
+        #endregion
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #region [ Metodos ]
+        Giros GetOneGirosPorDescripcionLarga(string DESCRIPCION_LARGO);
+        #endregion
+    }
 }

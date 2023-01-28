@@ -10,12 +10,12 @@ namespace PromPeru.DataAccess
 {
 	public partial interface IDATipousos
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
 
-		#endregion
+        #endregion
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #region [ Metodos ]
+        Tipousos GetOneTipousosPorDescripcionLarga(string DESCRIPCION_LARGO);
+        #endregion
+    }
 }

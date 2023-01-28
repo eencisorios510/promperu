@@ -10,12 +10,12 @@ namespace PromPeru.DataAccess
 {
 	public partial interface IDAPaises
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
 
-		#endregion
+        #endregion
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #region [ Metodos ]
+        Paises GetOnePaisesPorDescripcionLarga(string DESCRIPCION_LARGO);
+        #endregion
+    }
 }

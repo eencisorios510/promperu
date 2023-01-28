@@ -18,15 +18,35 @@ namespace PromPeru.BusinessLogic
 
 		[Dependency]
 		public IDALicenciatarios Repository { get; set; }
+        public IDAGiros Giros_Repository { get; set; }
+        public IDAProvincias Provincias_Repository { get; set; }
+        public IDADepartamentos Departamentos_Repository { get; set; }
+        public IDAPaises Paises_Repository { get; set; }
+        public IDATipousos Tipousos_Repository { get; set; }
+        public IDAAmbitos Ambitos_Repository { get; set; }
+        #endregion
 
-		#endregion
+        #region [ Constructores ]
 
-		#region [ Constructores ]
+        public BLLicenciatarios(IDALicenciatarios x_container
 
-		public BLLicenciatarios(IDALicenciatarios x_container)
+            , IDAGiros a_container
+               , IDAProvincias b_container
+               , IDADepartamentos c_container
+               , IDAPaises d_container
+               , IDATipousos e_container
+               , IDAAmbitos f_container
+
+            )
 		{
 			Repository = x_container;
-		}
+            Giros_Repository = a_container;
+            Provincias_Repository = b_container;
+            Departamentos_Repository = c_container;
+            Paises_Repository = d_container;
+            Tipousos_Repository = e_container;
+            Ambitos_Repository = f_container;
+        }
 
 		#endregion
 

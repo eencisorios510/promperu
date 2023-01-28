@@ -88,7 +88,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
                 byte[] fileContent = null;
 
                 string directorio_virtual = ConfigurationManager.AppSettings["RutaAdjuntoImport"];
-                var sFileLocation = Path.Combine(directorio_virtual, "Licenciatariosv1.xlsx");
+                var sFileLocation = Path.Combine(directorio_virtual, "PlantillaExporLicenciatarios.csv");
 
                 if (!System.IO.File.Exists(sFileLocation))
                 {
@@ -97,7 +97,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 
                 fileContent = System.IO.File.ReadAllBytes(sFileLocation);
 
-                return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, "Licenciatariosv1.xlsx");
+                return File(fileContent, System.Net.Mime.MediaTypeNames.Application.Octet, "PlantillaExporLicenciatarios.csv");
             }
             catch (Exception)
             {

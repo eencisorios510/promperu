@@ -13,12 +13,33 @@ namespace PromPeru.DataAccess
 {
 	public partial class DAPaises
 	{
-		#region [ Consultas ]
+        #region [ Consultas ]
 
-		#endregion
+        #endregion
 
-		#region [ Metodos ]
-
-		#endregion
-	}
+        #region [ Metodos ]
+        public Paises GetOnePaisesPorDescripcionLarga(string DESCRIPCION_LARGO)
+        {
+            try
+            {
+                var item = new Paises();
+                Instance.DAAsignarProcedure("PROMPERU_PAISES_SELECT_ONE_POR_DESC");
+                Instance.DAAgregarParametro("@DESCRIPCION_LARGO", DESCRIPCION_LARGO, SqlDbType.NVarChar, 50, ParameterDirection.Input);
+                using (IDataReader reader = Instance.DAExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        Loader.LoadEntity(reader, item);
+                        item.Instance = InstanceEntity.Unchanged;
+                    }
+                    else
+                    { return null; }
+                }
+                return item;
+            }
+            catch (Exception ex)
+            { throw ex; }
+        }
+        #endregion
+    }
 }
