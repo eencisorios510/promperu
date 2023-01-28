@@ -238,7 +238,6 @@
     <Compile Include="helpers\ErrorFilterAttribute.cs" />
     <Compile Include="helpers\Helpers.cs" />
     <Compile Include="helpers\MultiLanguageControllerActivator.cs" />
-    <Compile Include="helpers\SendNotification.cs" />
     <Compile Include="helpers\StreamExtensions.cs" />
     <Compile Include="helpers\UploadFiles.ashx.cs">
       <DependentUpon>UploadFiles.ashx</DependentUpon>
