@@ -25,7 +25,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
                 {
                     model.Message = ex.Message;
                     model.ErrorCode = errorCode + string.Empty;
-                 
+                    NLog.LogManager.GetCurrentClassLogger().Error(ex);
                 }
             }
             return View(model);

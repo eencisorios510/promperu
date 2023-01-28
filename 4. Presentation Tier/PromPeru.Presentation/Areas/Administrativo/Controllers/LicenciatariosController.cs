@@ -17,7 +17,7 @@ namespace PromPeru.Presentation.Areas.Administrativo.Controllers
 {
     [SessionFilter]
     [Authorize]
-    //[ErrorFilter]
+    [ErrorFilter]
     [AuthorizeUser]
     public class LicenciatariosController : Controller
     {
