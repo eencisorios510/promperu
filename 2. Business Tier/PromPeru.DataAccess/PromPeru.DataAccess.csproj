@@ -88,6 +88,12 @@
     <Compile Include="BDContext\IDataAccessEnterprise.cs" />
     <Compile Include="BDContext\IDbFactory.cs" />
     <Compile Include="BDContext\LoaderEntity.cs" />
+    <Compile Include="Configuracion\DAConfiguracion.cs" />
+    <Compile Include="Configuracion\DAConfiguracion.partial.adm.cs" />
+    <Compile Include="Configuracion\DAConfiguracion.partial.lnd.cs" />
+    <Compile Include="Configuracion\IDAConfiguracion.cs" />
+    <Compile Include="Configuracion\IDAConfiguracion.partial.adm.cs" />
+    <Compile Include="Configuracion\IDAConfiguracion.partial.lnd.cs" />
     <Compile Include="Departamentos\DADepartamentos.cs" />
     <Compile Include="Departamentos\DADepartamentos.partial.adm.cs" />
     <Compile Include="Departamentos\DADepartamentos.partial.lnd.cs" />

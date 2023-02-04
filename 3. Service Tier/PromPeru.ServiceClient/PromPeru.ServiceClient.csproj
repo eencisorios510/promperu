@@ -72,6 +72,12 @@
     <Compile Include="BannerRegistro\ServiceProxyClient.BannerRegistro.cs" />
     <Compile Include="BannerRegistro\ServiceProxyClient.BannerRegistro.partial.adm.cs" />
     <Compile Include="BannerRegistro\ServiceProxyClient.BannerRegistro.partial.lnd.cs" />
+    <Compile Include="Configuracion\IServiceProxyClient.Configuracion.cs" />
+    <Compile Include="Configuracion\IServiceProxyClient.Configuracion.partial.adm.cs" />
+    <Compile Include="Configuracion\IServiceProxyClient.Configuracion.partial.lnd.cs" />
+    <Compile Include="Configuracion\ServiceProxyClient.Configuracion.cs" />
+    <Compile Include="Configuracion\ServiceProxyClient.Configuracion.partial.adm.cs" />
+    <Compile Include="Configuracion\ServiceProxyClient.Configuracion.partial.lnd.cs" />
     <Compile Include="Departamentos\IServiceProxyClient.Departamentos.cs" />
     <Compile Include="Departamentos\IServiceProxyClient.Departamentos.partial.adm.cs" />
     <Compile Include="Departamentos\IServiceProxyClient.Departamentos.partial.lnd.cs" />

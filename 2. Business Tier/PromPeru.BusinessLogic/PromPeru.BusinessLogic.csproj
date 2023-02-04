@@ -77,6 +77,12 @@
     <Compile Include="BannerRegistro\IBLBannerRegistro.cs" />
     <Compile Include="BannerRegistro\IBLBannerRegistro.partial.adm.cs" />
     <Compile Include="BannerRegistro\IBLBannerRegistro.partial.lnd.cs" />
+    <Compile Include="Configuracion\BLConfiguracion.cs" />
+    <Compile Include="Configuracion\BLConfiguracion.partial.adm.cs" />
+    <Compile Include="Configuracion\BLConfiguracion.partial.lnd.cs" />
+    <Compile Include="Configuracion\IBLConfiguracion.cs" />
+    <Compile Include="Configuracion\IBLConfiguracion.partial.adm.cs" />
+    <Compile Include="Configuracion\IBLConfiguracion.partial.lnd.cs" />
     <Compile Include="Departamentos\BLDepartamentos.cs" />
     <Compile Include="Departamentos\BLDepartamentos.partial.adm.cs" />
     <Compile Include="Departamentos\BLDepartamentos.partial.lnd.cs" />

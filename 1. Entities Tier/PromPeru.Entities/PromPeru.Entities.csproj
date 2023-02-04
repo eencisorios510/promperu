@@ -62,6 +62,9 @@
     <Compile Include="BannerRegistro\BannerRegistro.cs" />
     <Compile Include="BannerRegistro\BannerRegistro.partial.adm.cs" />
     <Compile Include="BannerRegistro\BannerRegistro.partial.lnd.cs" />
+    <Compile Include="Configuracion\Configuracion.cs" />
+    <Compile Include="Configuracion\Configuracion.partial.adm.cs" />
+    <Compile Include="Configuracion\Configuracion.partial.lnd.cs" />
     <Compile Include="Context\ErrorDetail.cs" />
     <Compile Include="Context\InstanceEntity.cs" />
     <Compile Include="Context\Utils.cs" />
