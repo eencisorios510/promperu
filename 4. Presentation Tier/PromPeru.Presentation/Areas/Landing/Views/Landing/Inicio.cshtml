@@ -342,7 +342,7 @@
 
 
 
-           vm.listGiros = ko.observableArray();
+
          $.getJSON('@Url.Action("GetConfiguracion", "Landing", new { Area = "Landing" })', function (data) {
                 for (var i = 0; i < data.length; i++) {
                     if (data[i].ID_CONFIGURACION == 1) {
@@ -405,7 +405,7 @@
 
            vm.listGiros = ko.observableArray();
             $.getJSON('@Url.Action("GetGiros", "Landing", new { Area = "Landing" })', function (data) {
-                vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
+                vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'Giros' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listGiros.push(data[i])
                 }
@@ -413,7 +413,7 @@
 
             vm.listPaises = ko.observableArray();
             $.getJSON('@Url.Action("GetPaises", "Landing", new { Area = "Landing" })', function (data) {
-                vm.listPaises.push({ ID_PAISES: '', DESCRIPCION_LARGO: 'TODOS' });
+                vm.listPaises.push({ ID_PAISES: '', DESCRIPCION_LARGO: 'Países' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listPaises.push(data[i])
                 }
@@ -421,7 +421,7 @@
 
             vm.listDepartamentos = ko.observableArray();
             $.getJSON('@Url.Action("GetDepartamentos", "Landing", new { Area = "Landing" })', function (data) {
-                vm.listDepartamentos.push({ ID_DEPARTAMENTOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                vm.listDepartamentos.push({ ID_DEPARTAMENTOS: '', DESCRIPCION_LARGO: 'Departamentos' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listDepartamentos.push(data[i])
                 }
@@ -429,7 +429,7 @@
 
             vm.listProvincias = ko.observableArray();
             $.getJSON('@Url.Action("GetProvincias", "Landing", new { Area = "Landing" })', function (data) {
-                vm.listProvincias.push({ ID_PROVINCIAS: '', DESCRIPCION_LARGO: 'TODOS' });
+                vm.listProvincias.push({ ID_PROVINCIAS: '', DESCRIPCION_LARGO: 'Provincias' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listProvincias.push(data[i])
                 }
@@ -437,22 +437,22 @@
 
             vm.listAmbitos = ko.observableArray();
             $.getJSON('@Url.Action("GetAmbitos", "Landing", new { Area = "Landing" })', function (data) {
-                vm.listAmbitos.push({ ID_AMBITOS: '', DESCRIPCION_LARGO: 'TODOS' });
+                vm.listAmbitos.push({ ID_AMBITOS: '', DESCRIPCION_LARGO: 'Ámbitos' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listAmbitos.push(data[i])
                 }
             });
 
-         vm.listGiros = ko.observableArray();
+         @*vm.listGiros = ko.observableArray();
             $.getJSON('@Url.Action("GetGiros", "Landing", new { Area = "Landing" })', function (data) {
                 vm.listGiros.push({ ID_GIROS: '', DESCRIPCION_LARGO: 'TODOS' });
                 for (var i = 0; i < data.length; i++) {
                     vm.listGiros.push(data[i])
                 }
-            });
+            });*@
 
          vm.listTipoUsos = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "Tipo Usos", id: "" },
                 { name: "Evento", id: "1" },
                 { name: "Institucional", id: "2" },
                 { name: "Producto", id: "3" },
@@ -460,13 +460,13 @@
          ]);
 
       vm.listRenovados = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "Renovado", id: "" },
                 { name: "SI", id: "1" },
                 { name: "NO", id: "0" }
       ]);
 
         vm.listCaducadas = ko.observableArray([
-                { name: "@Administrativo.Licenciatarios.Index.item_Todos", id: "" },
+                { name: "Caducadas", id: "" },
                 { name: "No Vigentes", id: "1" },
                 { name: "Vigentes", id: "2" }
             ]);
