@@ -22,8 +22,8 @@
             <div class="form-group">
                 <div class="row">
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" id="txtcol1" />
 
+                        <input class="form-control input-sm" type="text" placeholder="Marca Solicitada" id="txtcol12" />
                     </div>
 
                     <div class="col-md-3">
@@ -42,61 +42,77 @@
             </div>
             <div class="form-group">
                 <div class="row">
+                    <!--ko if:EMAIL -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Email" id="txtcol5" />
 
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:PAGINA_WEB -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Web" id="txtcol6" />
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:DOMICILIO -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Domicilio" id="txtcol7" />
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:PROVINCIAS -->
                     <div class="col-md-3">
                         <select class="form-control" name="ID_PROVINCIAS" id="txtcol8" data-bind="options:$root.listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',valueAllowUnset: true">
                         </select>
                     </div>
+                    <!--/ko-->
+
                 </div>
             </div>
             <div class="form-group">
                 <div class="row">
+                    <!--ko if:DEPARTAMENTOS -->
                     <div class="col-md-3">
                         <select class="form-control" name="ID_DEPARTAMENTOS" id="txtcol9" data-bind="options:$root.listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',valueAllowUnset: true">
                         </select>
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:PAISES -->
                     <div class="col-md-3">
                         <select class="form-control" name="ID_PAISES" id="txtcol10" data-bind="options:$root.listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',valueAllowUnset: true">
                         </select>
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:NRO_TELEFONO -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Telefono" id="txtcol11" />
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:NRO_LICENCIA -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Marca Solicitada" id="txtcol12" />
+                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" id="txtcol1" />
                     </div>
+                    <!--/ko-->
+
                 </div>
             </div>
             <div class="form-group">
                 <div class="row">
+                    <!--ko if:TIPOUSOS -->
                     <div class="col-md-3">
                         <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol13"></select>
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:APLICAR_EN -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Aplica En" id="txtcol14" />
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:AMBITOS -->
                     <div class="col-md-3">
                         <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS',valueAllowUnset: true">
                         </select>
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:VIGENCIA -->
                     <div class="col-md-3">
                         <div class="input-group">
                             <input class="form-control input-sm date" readonly="readonly" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
@@ -108,20 +124,25 @@
                             </span>
                         </div>
                     </div>
+                    <!--/ko-->
+
                 </div>
             </div>
             <div class="form-group">
                 <div class="row">
+                    <!--ko if:LICENCIA -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Licencia" id="txtcol17" />
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:NRO_COMITE -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Nro Comite" id="txtcol18" />
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:ANIO -->
                     <div class="col-md-3">
-                        <div class="input-group" >
+                        <div class="input-group">
                             <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" id="txtcol19" placeholder="Seleccione Año" />
                             <span class="input-group-addon" style="width:30px !important">
                                 <i class="icon-append fa fa-calendar"></i>
@@ -131,28 +152,35 @@
                             </span>
                         </div>
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:CADUCADAS -->
                     <div class="col-md-3">
                         <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol20"></select>
                     </div>
+                    <!--/ko-->
+
                 </div>
             </div>
             <div class="form-group">
                 <div class="row">
+                    <!--ko if:RENOVADOS -->
                     <div class="col-md-3">
                         <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol21"></select>
                     </div>
-
+                    <!--/ko-->
+                    <!--ko if:DESCRIPCION -->
                     <div class="col-md-3">
                         <input class="form-control input-sm" type="text" placeholder="Descripcion" id="txtcol22" />
                     </div>
+                    <!--/ko-->
+
 
                     <div class="col-md-3">
 
                     </div>
 
                     <div class="col-md-3">
-                        <button  style="background-color: #da291c !important; border-color: #da291c !important;color:white " class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search,text:$root.BOTON_BUSQUEDA">
+                        <button style="background-color: #da291c !important; border-color: #da291c !important;color:white " class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search,text:$root.BOTON_BUSQUEDA">
 
                             <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
                                  xmlns="http://www.w3.org/2000/svg">
@@ -292,7 +320,88 @@
          vm.SUBTITULO = ko.observable();
          vm.CAMPO_BUSQUEDA = ko.observable();
          vm.BOTON_BUSQUEDA = ko.observable();
-         
+
+         vm.EMAIL = ko.observable();
+         vm.PAGINA_WEB = ko.observable();
+         vm.DOMICILIO = ko.observable();
+         vm.PROVINCIAS = ko.observable();
+         vm.DEPARTAMENTOS = ko.observable();
+         vm.PAISES = ko.observable();
+         vm.NRO_TELEFONO = ko.observable();
+         vm.NRO_LICENCIA = ko.observable();
+         vm.TIPOUSOS = ko.observable();
+         vm.APLICAR_EN = ko.observable();
+         vm.AMBITOS = ko.observable();
+         vm.VIGENCIA = ko.observable();
+         vm.LICENCIA = ko.observable();
+         vm.NRO_COMITE = ko.observable();
+         vm.ANIO = ko.observable();
+         vm.CADUCADAS = ko.observable();
+         vm.RENOVADOS = ko.observable();
+         vm.DESCRIPCION = ko.observable();
+
+
+
+           vm.listGiros = ko.observableArray();
+         $.getJSON('@Url.Action("GetConfiguracion", "Landing", new { Area = "Landing" })', function (data) {
+                for (var i = 0; i < data.length; i++) {
+                    if (data[i].ID_CONFIGURACION == 1) {
+                        vm.EMAIL(data[i].VALOR_CONFIGURACION == 1?true:false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 2) {
+                        vm.PAGINA_WEB(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 3) {
+                        vm.DOMICILIO(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 4) {
+                        vm.PROVINCIAS(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 5) {
+                        vm.DEPARTAMENTOS(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 6) {
+                        vm.PAISES(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 7) {
+                        vm.NRO_TELEFONO(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 8) {
+                        vm.NRO_LICENCIA(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 9) {
+                        vm.TIPOUSOS(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 10) {
+                        vm.APLICAR_EN(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 11) {
+                        vm.AMBITOS(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 12) {
+                        vm.VIGENCIA(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 13) {
+                        vm.LICENCIA(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 14) {
+                        vm.NRO_COMITE(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 15) {
+                        vm.ANIO(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 16) {
+                        vm.CADUCADAS(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 17) {
+                        vm.RENOVADOS(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                    if (data[i].ID_CONFIGURACION == 18) {
+                        vm.DESCRIPCION(data[i].VALOR_CONFIGURACION == 1 ? true : false);
+                    }
+                }
+            });
+
 
            vm.listGiros = ko.observableArray();
             $.getJSON('@Url.Action("GetGiros", "Landing", new { Area = "Landing" })', function (data) {

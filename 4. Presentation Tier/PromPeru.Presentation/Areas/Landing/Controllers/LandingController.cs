@@ -167,6 +167,14 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
 
             return Json(result, JsonRequestBehavior.AllowGet);
         }
+
+
+        public JsonResult GetConfiguracion()
+        {
+            var result = proxy.GetAllConfiguracions();
+
+            return Json(result, JsonRequestBehavior.AllowGet);
+        }
         #endregion
 
     }
