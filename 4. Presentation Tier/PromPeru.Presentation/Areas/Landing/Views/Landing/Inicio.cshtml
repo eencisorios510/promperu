@@ -23,19 +23,19 @@
                 <div class="row">
                     <div class="col-md-3">
 
-                        <input class="form-control input-sm" type="text" placeholder="Marca Solicitada" id="txtcol12" />
+                        <input class="form-control input-sm" type="text" placeholder="Marca Solicitada" data-bind="value:col12,valueUpdate:'afterkeydown'" id="txtcol12" />
                     </div>
 
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" placeholder="Nro Documento" id="txtcol2" />
+                        <input class="form-control input-sm" type="text" onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))" placeholder="Nro Documento" data-bind="value:col2,valueUpdate:'afterkeydown'" id="txtcol2" />
                     </div>
 
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="Licenciatario" id="txtcol3" />
+                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="Licenciatario" data-bind="value:col3,valueUpdate:'afterkeydown'" id="txtcol3" />
                     </div>
 
                     <div class="col-md-3">
-                        <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS',valueAllowUnset: true" id="txtcol4"></select>
+                        <select class="form-control" data-bind="options:$root.listGiros, optionsText: 'DESCRIPCION_LARGO', optionsValue: 'ID_GIROS', value:col4,valueAllowUnset: true" id="txtcol4"></select>
 
                     </div>
                 </div>
@@ -44,23 +44,23 @@
                 <div class="row">
                     <!--ko if:EMAIL -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Email" id="txtcol5" />
+                        <input class="form-control input-sm" type="text" placeholder="Email" data-bind="value:col5,valueUpdate:'afterkeydown'" id="txtcol5" />
 
                     </div>
                     <!--/ko-->
                     <!--ko if:PAGINA_WEB -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Web" id="txtcol6" />
+                        <input class="form-control input-sm" type="text" placeholder="Web" data-bind="value:col6,valueUpdate:'afterkeydown'" id="txtcol6" />
                     </div>
                     <!--/ko-->
                     <!--ko if:DOMICILIO -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Domicilio" id="txtcol7" />
+                        <input class="form-control input-sm" type="text" placeholder="Domicilio" data-bind="value:col7,valueUpdate:'afterkeydown'" id="txtcol7" />
                     </div>
                     <!--/ko-->
                     <!--ko if:PROVINCIAS -->
                     <div class="col-md-3">
-                        <select class="form-control" name="ID_PROVINCIAS" id="txtcol8" data-bind="options:$root.listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS',valueAllowUnset: true">
+                        <select class="form-control" name="ID_PROVINCIAS" id="txtcol8" data-bind="options:$root.listProvincias, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PROVINCIAS', value:col8,valueAllowUnset: true">
                         </select>
                     </div>
                     <!--/ko-->
@@ -71,24 +71,24 @@
                 <div class="row">
                     <!--ko if:DEPARTAMENTOS -->
                     <div class="col-md-3">
-                        <select class="form-control" name="ID_DEPARTAMENTOS" id="txtcol9" data-bind="options:$root.listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS',valueAllowUnset: true">
+                        <select class="form-control" name="ID_DEPARTAMENTOS" id="txtcol9" data-bind="options:$root.listDepartamentos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_DEPARTAMENTOS', value:col9,valueAllowUnset: true">
                         </select>
                     </div>
                     <!--/ko-->
                     <!--ko if:PAISES -->
                     <div class="col-md-3">
-                        <select class="form-control" name="ID_PAISES" id="txtcol10" data-bind="options:$root.listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES',valueAllowUnset: true">
+                        <select class="form-control" name="ID_PAISES" id="txtcol10" data-bind="options:$root.listPaises, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_PAISES', value:col10,valueAllowUnset: true">
                         </select>
                     </div>
                     <!--/ko-->
                     <!--ko if:NRO_TELEFONO -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Telefono" id="txtcol11" />
+                        <input class="form-control input-sm" type="text" placeholder="Telefono" data-bind="value:col11,valueUpdate:'afterkeydown'" id="txtcol11" />
                     </div>
                     <!--/ko-->
                     <!--ko if:NRO_LICENCIA -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" id="txtcol1" />
+                        <input class="form-control input-sm" type="text" onkeypress="return /[0-9a-zA-Z]/i.test(event.key)" placeholder="@Administrativo.Licenciatarios.Index.Tblh_NroLicencia" data-bind="value:col1,valueUpdate:'afterkeydown'" id="txtcol1" />
                     </div>
                     <!--/ko-->
 
@@ -98,24 +98,24 @@
                 <div class="row">
                     <!--ko if:TIPOUSOS -->
                     <div class="col-md-3">
-                        <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol13"></select>
+                        <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col13,valueAllowUnset: true"  id="txtcol13"></select>
                     </div>
                     <!--/ko-->
                     <!--ko if:APLICAR_EN -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Aplica En" id="txtcol14" />
+                        <input class="form-control input-sm" type="text" placeholder="Aplica En" data-bind="value:col14,valueUpdate:'afterkeydown'" id="txtcol14" />
                     </div>
                     <!--/ko-->
                     <!--ko if:AMBITOS -->
                     <div class="col-md-3">
-                        <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS',valueAllowUnset: true">
+                        <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS', value:col15,valueAllowUnset: true">
                         </select>
                     </div>
                     <!--/ko-->
                     <!--ko if:VIGENCIA -->
                     <div class="col-md-3">
                         <div class="input-group">
-                            <input class="form-control input-sm date" readonly="readonly" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
+                            <input class="form-control input-sm date" readonly="readonly" data-bind="value:col16,valueUpdate:'afterkeydown'" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
                             <span class="input-group-addon" style="width:30px !important">
                                 <i class="icon-append fa fa-calendar"></i>
                             </span>
@@ -132,18 +132,18 @@
                 <div class="row">
                     <!--ko if:LICENCIA -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Licencia" id="txtcol17" />
+                        <input class="form-control input-sm" type="text" placeholder="Licencia" data-bind="value:col17,valueUpdate:'afterkeydown'" id="txtcol17" />
                     </div>
                     <!--/ko-->
                     <!--ko if:NRO_COMITE -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Nro Comite" id="txtcol18" />
+                        <input class="form-control input-sm" type="text" placeholder="Nro Comite" data-bind="value:col18,valueUpdate:'afterkeydown'" id="txtcol18" />
                     </div>
                     <!--/ko-->
                     <!--ko if:ANIO -->
                     <div class="col-md-3">
                         <div class="input-group">
-                            <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" id="txtcol19" placeholder="Seleccione Año" />
+                            <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" data-bind="value:col19,valueUpdate:'afterkeydown'" id="txtcol19" placeholder="Seleccione Año" />
                             <span class="input-group-addon" style="width:30px !important">
                                 <i class="icon-append fa fa-calendar"></i>
                             </span>
@@ -155,7 +155,7 @@
                     <!--/ko-->
                     <!--ko if:CADUCADAS -->
                     <div class="col-md-3">
-                        <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol20"></select>
+                        <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id', value:col20,valueAllowUnset: true" id="txtcol20"></select>
                     </div>
                     <!--/ko-->
 
@@ -165,12 +165,12 @@
                 <div class="row">
                     <!--ko if:RENOVADOS -->
                     <div class="col-md-3">
-                        <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id',valueAllowUnset: true" id="txtcol21"></select>
+                        <select class="form-control" data-bind="options:$root.listRenovados, optionsText: 'name', optionsValue: 'id', value:col21,valueAllowUnset: true" id="txtcol21"></select>
                     </div>
                     <!--/ko-->
                     <!--ko if:DESCRIPCION -->
                     <div class="col-md-3">
-                        <input class="form-control input-sm" type="text" placeholder="Descripcion" id="txtcol22" />
+                        <input class="form-control input-sm" type="text" placeholder="Descripcion" data-bind="value:col22,valueUpdate:'afterkeydown'" id="txtcol22" />
                     </div>
                     <!--/ko-->
 
@@ -180,14 +180,14 @@
                     </div>
 
                     <div class="col-md-3">
-                        <button style="background-color: #da291c !important; border-color: #da291c !important;color:white " class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search,text:$root.BOTON_BUSQUEDA">
+                        @*<button style="background-color: #da291c !important; border-color: #da291c !important;color:white " class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search,text:$root.BOTON_BUSQUEDA">
 
                             <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
                                  xmlns="http://www.w3.org/2000/svg">
                                 <path d="M6.5 12.5C7.83123 12.4997 9.1241 12.0541 10.1728 11.234L13.4697 14.531L14.5303 13.4705L11.2333 10.1735C12.0538 9.12475 12.4997 7.83158 12.5 6.5C12.5 3.19175 9.80825 0.5 6.5 0.5C3.19175 0.5 0.5 3.19175 0.5 6.5C0.5 9.80825 3.19175 12.5 6.5 12.5ZM6.5 2C8.98175 2 11 4.01825 11 6.5C11 8.98175 8.98175 11 6.5 11C4.01825 11 2 8.98175 2 6.5C2 4.01825 4.01825 2 6.5 2Z" />
                             </svg>
 
-                        </button>
+                        </button>*@
                     </div>
                 </div>
             </div>
@@ -479,53 +479,53 @@
              $("#txtcol19").val("");
          };
 
-         vm.search = function () {
-             var col1 = $("#txtcol1").val();
-             var col2 = $("#txtcol2").val();
-             var col3 = $("#txtcol3").val();
-             var col4 = $("#txtcol4").val();
-             var col5 = $("#txtcol5").val();
-             var col6 = $("#txtcol6").val();
-             var col7 = $("#txtcol7").val();
-             var col8 = $("#txtcol8").val();
-             var col9 = $("#txtcol9").val();
-             var col10 = $("#txtcol10").val();
-             var col11 = $("#txtcol11").val();
-             var col12 = $("#txtcol12").val();
-             var col13 = $("#txtcol13").val();
-             var col14 = $("#txtcol14").val();
-             var col15 = $("#txtcol15").val();
-             var col16 = $("#txtcol16").val();
-             var col17 = $("#txtcol17").val();
-             var col18 = $("#txtcol18").val();
-             var col19 = $("#txtcol19").val();
-             var col20 = $("#txtcol20").val();
-             var col21 = $("#txtcol21").val();
-             var col22 = $("#txtcol22").val();
-             vm.col1(col1);
-             vm.col2(col2);
-             vm.col3(col3);
-             vm.col4(col4);
-             vm.col5(col5);
-             vm.col6(col6);
-             vm.col7(col7);
-             vm.col8(col8);
-             vm.col9(col9);
-             vm.col10(col10);
-             vm.col11(col11);
-             vm.col12(col12);
-             vm.col13(col13);
-             vm.col14(col14);
-             vm.col15(col15);
-             vm.col16(col16);
-             vm.col17(col17);
-             vm.col18(col18);
-             vm.col19(col19);
-             vm.col20(col20);
-             vm.col21(col21);
-             vm.col22(col22);
+         //vm.search = function () {
+         //    var col1 = $("#txtcol1").val();
+         //    var col2 = $("#txtcol2").val();
+         //    var col3 = $("#txtcol3").val();
+         //    var col4 = $("#txtcol4").val();
+         //    var col5 = $("#txtcol5").val();
+         //    var col6 = $("#txtcol6").val();
+         //    var col7 = $("#txtcol7").val();
+         //    var col8 = $("#txtcol8").val();
+         //    var col9 = $("#txtcol9").val();
+         //    var col10 = $("#txtcol10").val();
+         //    var col11 = $("#txtcol11").val();
+         //    var col12 = $("#txtcol12").val();
+         //    var col13 = $("#txtcol13").val();
+         //    var col14 = $("#txtcol14").val();
+         //    var col15 = $("#txtcol15").val();
+         //    var col16 = $("#txtcol16").val();
+         //    var col17 = $("#txtcol17").val();
+         //    var col18 = $("#txtcol18").val();
+         //    var col19 = $("#txtcol19").val();
+         //    var col20 = $("#txtcol20").val();
+         //    var col21 = $("#txtcol21").val();
+         //    var col22 = $("#txtcol22").val();
+         //    vm.col1(col1);
+         //    vm.col2(col2);
+         //    vm.col3(col3);
+         //    vm.col4(col4);
+         //    vm.col5(col5);
+         //    vm.col6(col6);
+         //    vm.col7(col7);
+         //    vm.col8(col8);
+         //    vm.col9(col9);
+         //    vm.col10(col10);
+         //    vm.col11(col11);
+         //    vm.col12(col12);
+         //    vm.col13(col13);
+         //    vm.col14(col14);
+         //    vm.col15(col15);
+         //    vm.col16(col16);
+         //    vm.col17(col17);
+         //    vm.col18(col18);
+         //    vm.col19(col19);
+         //    vm.col20(col20);
+         //    vm.col21(col21);
+         //    vm.col22(col22);
 
-         }
+         //}
 
             $.getJSON('@Url.Action("GetTraduccion", "Landing", new { Area = "Landing" })', function (data) {
                 vm.TITULO(data.TITULO);
