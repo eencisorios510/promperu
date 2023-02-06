@@ -1,0 +1,17 @@
+2023-02-06 11:01:05.5313|ERROR|PromPeru.Presentation.Areas.Administrativo.Controllers.ErrorController|System.Data.SqlClient.SqlException (0x80131904): The DELETE statement conflicted with the REFERENCE constraint "FK_BANNER_REGISTRO_IDIOMAS". The conflict occurred in database "PromPeruDB", table "dbo.BANNER_REGISTRO", column 'ID_IDIOMAS'.
+The statement has been terminated.
+   en PromPeru.ServiceProxyClient.DeleteIdioma(Idiomas& item) en D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\3. Service Tier\PromPeru.ServiceClient\Idiomas\ServiceProxyClient.Idiomas.cs:línea 75
+   en PromPeru.Presentation.Areas.Administrativo.Controllers.IdiomasController.DeleteIdioma(Idiomas model) en D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\Areas\Administrativo\Controllers\IdiomasController.cs:línea 57
+   en lambda_method(Closure , ControllerBase , Object[] )
+   en System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c.<BeginInvokeSynchronousActionMethod>b__9_0(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   en System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_0.<InvokeActionMethodFilterAsynchronouslyRecursive>b__0()
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass11_2.<InvokeActionMethodFilterAsynchronouslyRecursive>b__2()
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_6.<BeginInvokeAction>b__4()
+   en System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass3_1.<BeginInvokeAction>b__1(IAsyncResult asyncResult)
+ClientConnectionId:9a78ffb4-7d09-4314-801e-ddf66acdf0a4
+Error Number:547,State:0,Class:16

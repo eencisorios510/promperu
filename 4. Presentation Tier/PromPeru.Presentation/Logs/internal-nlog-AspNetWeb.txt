@@ -266,3 +266,8 @@
 2023-01-28 15:31:22.4983 Info Validating config: TargetNames=allfile, ConfigItems=14, FilePath=D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\NLog.config
 2023-01-28 15:31:22.5174 Info Configuration initialized.
 2023-01-28 15:31:22.5174 Info NLog, Version=5.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 5.1.1.1522. Product version: 5.1.1+b1175f1ad0ce4a4a9d1f4b61538202071d7be513. GlobalAssemblyCache: False
+2023-02-06 11:01:05.3319 Info Message Template Auto Format enabled
+2023-02-06 11:01:05.4750 Info Registered target NLog.Targets.FileTarget(Name=allfile)
+2023-02-06 11:01:05.5134 Info Validating config: TargetNames=allfile, ConfigItems=14, FilePath=D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\4. Presentation Tier\PromPeru.Presentation\NLog.config
+2023-02-06 11:01:05.5293 Info Configuration initialized.
+2023-02-06 11:01:05.5313 Info NLog, Version=5.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c. File version: 5.1.1.1522. Product version: 5.1.1+b1175f1ad0ce4a4a9d1f4b61538202071d7be513. GlobalAssemblyCache: False
