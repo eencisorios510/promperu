@@ -107,13 +107,13 @@
                     </div>
                     <!--/ko-->
                     <!--ko if:AMBITOS -->
-                    <div class="col-md-3">
+                    <div class="col-md-3" >
                         <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS', value:col15,valueAllowUnset: true">
                         </select>
                     </div>
                     <!--/ko-->
-                    <!--ko if:VIGENCIA -->
-                    <div class="col-md-3">
+              
+                    <div class="col-md-3" data-bind="style:{visibility: VIGENCIA() ? 'visible' : 'hidden'}">
                         <div class="input-group">
                             <input class="form-control input-sm date" readonly="readonly" data-bind="value:col16,valueUpdate:'afterkeydown'" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
                             <span class="input-group-addon" style="width:30px !important">
@@ -124,7 +124,7 @@
                             </span>
                         </div>
                     </div>
-                    <!--/ko-->
+                
 
                 </div>
             </div>
@@ -140,8 +140,8 @@
                         <input class="form-control input-sm" type="text" placeholder="Nro Comite" data-bind="value:col18,valueUpdate:'afterkeydown'" id="txtcol18" />
                     </div>
                     <!--/ko-->
-                    <!--ko if:ANIO -->
-                    <div class="col-md-3">
+    
+                    <div class="col-md-3" data-bind="style:{visibility: ANIO() ? 'visible' : 'hidden'}">
                         <div class="input-group">
                             <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" data-bind="value:col19,valueUpdate:'afterkeydown'" id="txtcol19" placeholder="Seleccione Año" />
                             <span class="input-group-addon" style="width:30px !important">
@@ -152,7 +152,7 @@
                             </span>
                         </div>
                     </div>
-                    <!--/ko-->
+            
                     <!--ko if:CADUCADAS -->
                     <div class="col-md-3">
                         <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id', value:col20,valueAllowUnset: true" id="txtcol20"></select>
