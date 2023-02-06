@@ -28,3 +28,12 @@ D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CopyComplete
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.dll
 D:\EMERSON\PROMPERU\SOURCE\PromPeru\PromPeru\PromPeru\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.pdb
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\PromPeru.Entities.dll
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\PromPeru.Entities.pdb
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\Newtonsoft.Json.dll
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\bin\Debug\Newtonsoft.Json.xml
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.AssemblyReference.cache
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CoreCompileInputs.cache
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.csproj.CopyComplete
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.dll
+D:\EMERSON\PROMPERU\SOURCE\Promperu_Landing\promperu\1. Entities Tier\PromPeru.Entities\obj\Debug\PromPeru.Entities.pdb
