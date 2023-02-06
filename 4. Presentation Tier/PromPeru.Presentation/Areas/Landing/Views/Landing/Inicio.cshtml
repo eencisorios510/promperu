@@ -40,7 +40,7 @@
                     </div>
                 </div>
             </div>
-            <div class="form-group">
+            <div class="form-group" data-bind="if:(EMAIL || PAGINA_WEB|| DOMICILIO || PROVINCIAS)">
                 <div class="row">
                     <!--ko if:EMAIL -->
                     <div class="col-md-3">
@@ -67,7 +67,7 @@
 
                 </div>
             </div>
-            <div class="form-group">
+            <div class="form-group" data-bind="if:(DEPARTAMENTOS || PAISES|| NRO_TELEFONO || NRO_LICENCIA)">
                 <div class="row">
                     <!--ko if:DEPARTAMENTOS -->
                     <div class="col-md-3">
@@ -98,7 +98,7 @@
                 <div class="row">
                     <!--ko if:TIPOUSOS -->
                     <div class="col-md-3">
-                        <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col13,valueAllowUnset: true"  id="txtcol13"></select>
+                        <select class="form-control" data-bind="options:$root.listTipoUsos, optionsText: 'name', optionsValue: 'id', value:col13,valueAllowUnset: true" id="txtcol13"></select>
                     </div>
                     <!--/ko-->
                     <!--ko if:APLICAR_EN -->
@@ -107,12 +107,12 @@
                     </div>
                     <!--/ko-->
                     <!--ko if:AMBITOS -->
-                    <div class="col-md-3" >
+                    <div class="col-md-3">
                         <select class="form-control" name="ID_AMBITOS" id="txtcol15" data-bind="options:$root.listAmbitos, optionsText:'DESCRIPCION_LARGO', optionsValue:'ID_AMBITOS', value:col15,valueAllowUnset: true">
                         </select>
                     </div>
                     <!--/ko-->
-              
+
                     <div class="col-md-3" data-bind="style:{visibility: VIGENCIA() ? 'visible' : 'hidden'}">
                         <div class="input-group">
                             <input class="form-control input-sm date" readonly="readonly" data-bind="value:col16,valueUpdate:'afterkeydown'" id="txtcol16" placeholder="@Administrativo.Licenciatarios.Index.Tblh_Vigencia" />
@@ -124,7 +124,7 @@
                             </span>
                         </div>
                     </div>
-                
+
 
                 </div>
             </div>
@@ -140,7 +140,7 @@
                         <input class="form-control input-sm" type="text" placeholder="Nro Comite" data-bind="value:col18,valueUpdate:'afterkeydown'" id="txtcol18" />
                     </div>
                     <!--/ko-->
-    
+
                     <div class="col-md-3" data-bind="style:{visibility: ANIO() ? 'visible' : 'hidden'}">
                         <div class="input-group">
                             <input class="form-control input-sm date-picker-YYYY" name="ANIO" readonly="readonly" data-bind="value:col19,valueUpdate:'afterkeydown'" id="txtcol19" placeholder="Seleccione Año" />
@@ -152,7 +152,7 @@
                             </span>
                         </div>
                     </div>
-            
+
                     <!--ko if:CADUCADAS -->
                     <div class="col-md-3">
                         <select class="form-control" data-bind="options:$root.listCaducadas, optionsText: 'name', optionsValue: 'id', value:col20,valueAllowUnset: true" id="txtcol20"></select>
@@ -161,7 +161,7 @@
 
                 </div>
             </div>
-            <div class="form-group">
+            <div class="form-group" data-bind="if:(RENOVADOS || DESCRIPCION)">
                 <div class="row">
                     <!--ko if:RENOVADOS -->
                     <div class="col-md-3">
@@ -182,16 +182,16 @@
                     <div class="col-md-3">
                         @*<button style="background-color: #da291c !important; border-color: #da291c !important;color:white " class="btn btn-danger rounded-4 fw-bold mb-0 font-h7 px-4" data-bind="click:$root.search,text:$root.BOTON_BUSQUEDA">
 
-                            <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
-                                 xmlns="http://www.w3.org/2000/svg">
-                                <path d="M6.5 12.5C7.83123 12.4997 9.1241 12.0541 10.1728 11.234L13.4697 14.531L14.5303 13.4705L11.2333 10.1735C12.0538 9.12475 12.4997 7.83158 12.5 6.5C12.5 3.19175 9.80825 0.5 6.5 0.5C3.19175 0.5 0.5 3.19175 0.5 6.5C0.5 9.80825 3.19175 12.5 6.5 12.5ZM6.5 2C8.98175 2 11 4.01825 11 6.5C11 8.98175 8.98175 11 6.5 11C4.01825 11 2 8.98175 2 6.5C2 4.01825 4.01825 2 6.5 2Z" />
-                            </svg>
+                        <svg class="me-1" width="15" height="15" viewBox="0 0 15 15" fill="currentColor"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.5 12.5C7.83123 12.4997 9.1241 12.0541 10.1728 11.234L13.4697 14.531L14.5303 13.4705L11.2333 10.1735C12.0538 9.12475 12.4997 7.83158 12.5 6.5C12.5 3.19175 9.80825 0.5 6.5 0.5C3.19175 0.5 0.5 3.19175 0.5 6.5C0.5 9.80825 3.19175 12.5 6.5 12.5ZM6.5 2C8.98175 2 11 4.01825 11 6.5C11 8.98175 8.98175 11 6.5 11C4.01825 11 2 8.98175 2 6.5C2 4.01825 4.01825 2 6.5 2Z" />
+                        </svg>
 
-                        </button>*@
+                    </button>*@
                     </div>
                 </div>
             </div>
-       
+
         </form>
 
       
