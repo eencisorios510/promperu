@@ -9,7 +9,6 @@ using System.Reflection;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
-using static PromPeru.Presentation.Controllers.MasterController;
 
 namespace PromPeru.Presentation.Areas.Landing.Controllers
 {
