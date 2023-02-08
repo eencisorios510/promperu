@@ -118,7 +118,7 @@ namespace PromPeru.Presentation.Areas.Landing.Controllers
             foreach (var item in result)
             {
                 if (item.ARCHIVO_LOGO == null)
-                    item.ARCHIVO_LOGO = "DefaulEnterprise.jpeg";
+                    item.ARCHIVO_LOGO = "DefaulEnterprise.png";
                 item.ARCHIVO_LOGO = "/images/ArchivosPromPeru/Logo/"+ item.ARCHIVO_LOGO;
             }
             return Json(new { data = result, model.COUNT }, JsonRequestBehavior.AllowGet);

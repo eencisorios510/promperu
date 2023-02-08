@@ -54,9 +54,7 @@ namespace PromPeru.Presentation
             bundles.Add(new ScriptBundle("~/bundles/jqueryui").Include(
                         "~/Scripts/plugins/jquery-ui/jquery-ui.min.js"));
 
-            // iCheck-bootstrap css styles
-            bundles.Add(new StyleBundle("~/Content/plugins/iCheck-bootstrap/iCheckBootstrapStyles").Include(
-                      "~/Content/plugins/iCheck-bootstrap/icheck-bootstrap.css"));
+
 
             // Bootstrap
             bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
@@ -135,14 +133,6 @@ namespace PromPeru.Presentation
             bundles.Add(new ScriptBundle("~/plugins/iCheck").Include(
                       "~/Scripts/plugins/iCheck/icheck.min.js"));
 
-
-            // dataTables css styles
-            bundles.Add(new StyleBundle("~/Content/plugins/dataTables/dataTablesStyles").Include(
-                      "~/Content/plugins/dataTables/datatables.min.css"));
-
-            // dataTables 
-            bundles.Add(new ScriptBundle("~/plugins/dataTables").Include(
-                      "~/Scripts/plugins/dataTables/datatables.min.js"));
 
             // tabletranspose 
             bundles.Add(new ScriptBundle("~/plugins/tabletranspose").Include(
@@ -338,24 +328,6 @@ namespace PromPeru.Presentation
             bundles.Add(new StyleBundle("~/plugins/awesomeCheckboxStyles").Include(
                       "~/Content/plugins/awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css"));
 
-            // Clockpicker styles
-            bundles.Add(new StyleBundle("~/plugins/clockpickerStyles").Include(
-                      "~/Content/plugins/clockpicker/clockpicker.css"));
-
-            // Clockpicker
-            bundles.Add(new ScriptBundle("~/plugins/clockpicker").Include(
-                      "~/Scripts/plugins/clockpicker/clockpicker.js"));
-
-            // ClockpickerSecond styles
-            bundles.Add(new StyleBundle("~/plugins/clockpickerSecondStyles").Include(
-            "~/Content/plugins/clockpickerSecond/clockpicker.css",
-            "~/Content/plugins/clockpickerSecond/standalone.css"
-            ));
-
-            // ClockpickerSecond
-            bundles.Add(new ScriptBundle("~/plugins/clockpickerSecond").Include(
-            "~/Scripts/plugins/clockpickerSecond/clockpicker.js"
-            ));
 
             // Date range picker Styless
             bundles.Add(new StyleBundle("~/plugins/dateRangeStyles").Include(
@@ -366,14 +338,6 @@ namespace PromPeru.Presentation
                       // Date range use moment.js same as full calendar plugin 
                       "~/Scripts/plugins/fullcalendar/moment.min.js",
                       "~/Scripts/plugins/daterangepicker/daterangepicker.js"));
-
-            // Sweet alert Styless
-            bundles.Add(new StyleBundle("~/plugins/sweetAlertStyles").Include(
-                      "~/Content/plugins/sweetalert/sweetalert.css"));
-
-            // Sweet alert
-            bundles.Add(new ScriptBundle("~/plugins/sweetAlert").Include(
-                      "~/Scripts/plugins/sweetalert/sweetalert.min.js"));
 
             // Footable Styless
             bundles.Add(new StyleBundle("~/plugins/footableStyles").Include(
@@ -539,14 +503,6 @@ namespace PromPeru.Presentation
             // global configurations(custom) 
             bundles.Add(new ScriptBundle("~/plugins/global-configs").Include(
                         "~/Scripts/global-configs.js"));
-
-            // fullCalendar styles
-            bundles.Add(new StyleBundle("~/plugins/paginationStyles").Include(
-                      "~/Content/plugins/pagination/pagination.css"));
-
-            // fullCalendar 
-            bundles.Add(new ScriptBundle("~/plugins/pagination").Include(
-                      "~/Scripts/plugins/pagination/pagination.js"));
 
             // Searchers
             bundles.Add(new ScriptBundle("~/plugins/searchers").Include(
